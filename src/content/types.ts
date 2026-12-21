@@ -204,3 +204,17 @@ export type About = {
     leads: number;
   };
 };
+
+/** Services overview page (/our-services/). `service` indexes home.platforms.services for the image. */
+export type ServicesPage = {
+  meta: { title: string; description: string };
+  hero: { eyebrow: string; heading: string; sub: string[]; jump: string };
+  why: { eyebrow: string; text: string; highlight: string[] };
+  list: {
+    eyebrow: string;
+    heading: [string, string];
+    more: string;
+    items: { service: number; title: string; body: string; href: string }[];
+  };
+  cta: { heading: string; body: string; button: string };
+};

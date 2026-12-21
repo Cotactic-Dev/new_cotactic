@@ -1,17 +1,17 @@
 import * as assets from "@/content/assets";
-import type { About, Home, Img, Locale } from "@/content/types";
+import type { About, Home, Img, Locale, ServicesPage } from "@/content/types";
 import en from "./messages/en.json";
 import th from "./messages/th.json";
 
 /**
- * i18n: every translatable string lives in `messages/{locale}.json` (`home` + `about` pages).
+ * i18n: every translatable string lives in `messages/{locale}.json` (`home`, `about`, `services` pages).
  * Images stay in `content/assets.ts` (paths, sizes, default alt); the JSON points at them:
  *   { "$img": "serviceImages.seo", "alt": "…" }  → that asset, alt overridden when given
  *   { "$imgs": "clients" }                       → the whole asset array
  * Thai is the source language. Anything missing (or "") in another locale falls back to the Thai
  * value, key by key, so a half-translated en.json still renders. `npm run i18n:check` lists the gaps.
  */
-type Messages = { home: Home; about: About };
+type Messages = { home: Home; about: About; services: ServicesPage };
 
 const lookup = (path: string): unknown =>
   path.split(".").reduce<unknown>((node, key) => (node as Record<string, unknown> | undefined)?.[key], assets);

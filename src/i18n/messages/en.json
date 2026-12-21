@@ -13,7 +13,7 @@
         },
         {
           "label": "Services",
-          "href": "#platforms",
+          "href": "/en/our-services/",
           "menu": true
         },
         {
@@ -45,7 +45,7 @@
         "channels": "Channels",
         "all": {
           "label": "All services",
-          "href": "#platforms"
+          "href": "/en/our-services/"
         }
       },
       "langLabel": "Change language",
@@ -886,7 +886,7 @@
       "clientsLabel": "Trusted by",
       "all": {
         "label": "All services",
-        "href": "/en/#platforms"
+        "href": "/en/our-services/"
       }
     },
     "team": {
@@ -1033,6 +1033,98 @@
         }
       ],
       "leads": 4
+    }
+  },
+  "services": {
+    "meta": {
+      "title": "Digital Marketing Services | Cotactic Media",
+      "description": "Full-service online marketing from Cotactic Media: SEO, Google Ads, Facebook Ads, e-commerce, lead generation, creative and WordPress websites."
+    },
+    "hero": {
+      "eyebrow": "Our services",
+      "heading": "Digital Marketing Services",
+      "sub": [
+        "Why businesses",
+        "choose us"
+      ],
+      "jump": "Jump to"
+    },
+    "why": {
+      "eyebrow": "Why us?",
+      "text": "We are ready to advise you and solve your online marketing problems, because we know your time is valuable. COTACTIC treats your business like your own IN-HOUSE team.",
+      "highlight": [
+        "IN-HOUSE",
+        "COTACTIC"
+      ]
+    },
+    "list": {
+      "eyebrow": "All services",
+      "heading": [
+        "All of our",
+        "Digital Marketing Services"
+      ],
+      "more": "View service",
+      "items": [
+        {
+          "service": 0,
+          "title": "SEO",
+          "body": "Optimise your website to reach the first page of Google, and keep growing your visitor numbers steadily over the long term.",
+          "href": "#"
+        },
+        {
+          "service": 1,
+          "title": "Google Ads",
+          "body": "Create “Search Marketing” campaigns that promote your products and services on Google Search results through effective keyword selection.",
+          "href": "#"
+        },
+        {
+          "service": 2,
+          "title": "Facebook Ads",
+          "body": "Build proactive social media campaigns that put your products and services in front of the audiences most likely to become your customers.",
+          "href": "#"
+        },
+        {
+          "service": 4,
+          "title": "E-Commerce Marketing",
+          "body": "Push your sales past target with Meta Ads and Google Ads. Our digital e-commerce experts design an e-commerce strategy made specifically for you.",
+          "href": "#"
+        },
+        {
+          "service": 5,
+          "title": "Lead Generation Marketing",
+          "body": "Lead generation campaigns that find the people interested in your products and services. Quality forms take the load off your sales team, so they spend their time on the right customers.",
+          "href": "#"
+        },
+        {
+          "service": 6,
+          "title": "Lead Combo",
+          "body": "A CRM that manages your leads: Meta and Google form leads in one place, alerts when a lead comes in, and real-time tracking of your sales team.",
+          "href": "#"
+        },
+        {
+          "service": 7,
+          "title": "Creative Asset",
+          "body": "Images and video eye-catching enough to stop the scroll, and that get the meaning and feeling of your product across in a split second.",
+          "href": "#"
+        },
+        {
+          "service": 8,
+          "title": "Website WordPress",
+          "body": "We specialise in WordPress websites. Our professional design team builds a site that looks good and earns trust.",
+          "href": "#"
+        },
+        {
+          "service": 9,
+          "title": "Marketing Consultant",
+          "body": "We analyse your marketing, set the strategy and define a marketing roadmap, so every channel and every team pulls in the same direction as your business goals.",
+          "href": "#"
+        }
+      ]
+    },
+    "cta": {
+      "heading": "Start growing your business today",
+      "body": "Let Cotactic be your business consultant, like having your own team.",
+      "button": "Get a free consultation"
     }
   }
 }

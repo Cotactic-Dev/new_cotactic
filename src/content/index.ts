@@ -1,5 +1,5 @@
 import { getMessages } from "@/i18n";
-import type { About, Home, Locale } from "./types";
+import type { About, Home, Locale, ServicesPage } from "./types";
 
 export const locales = ["th", "en"] as const satisfies readonly Locale[];
 export const defaultLocale: Locale = "th";
@@ -16,5 +16,6 @@ export const localePath = (locale: Locale, path = "/"): string => (locale === de
 /** Page dictionaries, loaded from `src/i18n/messages/{locale}.json`. */
 export const getHome = (locale: Locale): Home => getMessages(locale).home;
 export const getAbout = (locale: Locale): About => getMessages(locale).about;
+export const getServices = (locale: Locale): ServicesPage => getMessages(locale).services;
 
-export type { About, Home, Locale } from "./types";
+export type { About, Home, Locale, ServicesPage } from "./types";

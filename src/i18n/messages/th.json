@@ -13,7 +13,7 @@
         },
         {
           "label": "บริการ",
-          "href": "#platforms",
+          "href": "/our-services/",
           "menu": true
         },
         {
@@ -45,7 +45,7 @@
         "channels": "ช่องทาง",
         "all": {
           "label": "ดูบริการทั้งหมด",
-          "href": "#platforms"
+          "href": "/our-services/"
         }
       },
       "langLabel": "เปลี่ยนภาษา",
@@ -887,7 +887,7 @@
       "clientsLabel": "ได้รับความไว้วางใจจาก",
       "all": {
         "label": "ดูบริการทั้งหมด",
-        "href": "/#platforms"
+        "href": "/our-services/"
       }
     },
     "team": {
@@ -1034,6 +1034,98 @@
         }
       ],
       "leads": 4
+    }
+  },
+  "services": {
+    "meta": {
+      "title": "บริการ Digital Marketing | Cotactic Media",
+      "description": "บริการการตลาดออนไลน์ครบวงจรจาก Cotactic Media: SEO, Google Ads, Facebook Ads, E-Commerce, Lead Generation, Creative และเว็บไซต์ WordPress"
+    },
+    "hero": {
+      "eyebrow": "บริการของเรา",
+      "heading": "Digital Marketing Services",
+      "sub": [
+        "เหตุผลที่หลากหลายธุรกิจ",
+        "“เลือกเรา”"
+      ],
+      "jump": "ดูบริการ"
+    },
+    "why": {
+      "eyebrow": "Why us?",
+      "text": "เราพร้อมให้คำปรึกษาและแก้ไขปัญหาการตลาดออนไลน์ให้คุณ เพราะเรารู้ว่าเวลาของคุณมีค่า COTACTIC ดูแลธุรกิจของคุณเหมือนทีม IN-HOUSE ส่วนตัว",
+      "highlight": [
+        "IN-HOUSE",
+        "COTACTIC"
+      ]
+    },
+    "list": {
+      "eyebrow": "บริการทั้งหมด",
+      "heading": [
+        "Digital Marketing Service",
+        "ทั้งหมดของเรา"
+      ],
+      "more": "ดูรายละเอียดบริการ",
+      "items": [
+        {
+          "service": 0,
+          "title": "SEO",
+          "body": "ปรับแต่งเว็บไซต์ของคุณให้ “ติดหน้าแรก Google” เพิ่มจำนวนคนเข้าเว็บไซต์อย่างต่อเนื่องในระยะยาว",
+          "href": "#"
+        },
+        {
+          "service": 1,
+          "title": "Google Ads",
+          "body": "สร้างแคมเปญ “Search Marketing” โปรโมทสินค้า/บริการของคุณผ่านหน้าผลการค้นหาบน Google ด้วยการเลือก Keyword ที่มีประสิทธิภาพ",
+          "href": "#"
+        },
+        {
+          "service": 2,
+          "title": "Facebook Ads",
+          "body": "“สร้างแคมเปญรุกตลาด Social Media” โปรโมทสินค้าและบริการให้เป็นที่รู้จักต่อกลุ่มเป้าหมายที่มีแนวโน้มเป็นลูกค้าของคุณมากที่สุด",
+          "href": "#"
+        },
+        {
+          "service": 4,
+          "title": "E-Commerce Marketing",
+          "body": "ดันยอดทะลุเป้าผ่าน Facebook และ Google Ads ด้วยทีม Digital E-Commerce Expert ออกแบบกลยุทธ์ E-Commerce เพื่อคุณโดยเฉพาะ",
+          "href": "#"
+        },
+        {
+          "service": 5,
+          "title": "Lead Generation Marketing",
+          "body": "เริ่มแคมเปญ Lead Generation “ค้นหารายชื่อลูกค้า” ที่สนใจในสินค้าและบริการ ลดภาระทีม Sale ให้ได้ใช้เวลากับลูกค้าที่ใช่ ผ่านแบบฟอร์มคุณภาพ",
+          "href": "#"
+        },
+        {
+          "service": 6,
+          "title": "Lead Combo",
+          "body": "“ระบบ CRM ช่วยบริหาร Lead” เชื่อมต่อ Facebook Form และ Google Form ครบจบในที่เดียว แจ้งเตือน Lead ที่เข้ามา และติดตามการทำงานของ Sale แบบ Real-time",
+          "href": "#"
+        },
+        {
+          "service": 7,
+          "title": "Creative Asset",
+          "body": "“สร้างสรรค์รูปภาพและวิดีโอ” ให้สะดุดตาจนต้องหยุดคลิก ไม่ได้มีดีแค่ความสวย แต่สื่อความหมายและความรู้สึกต่อสินค้าให้เข้าใจในเสี้ยววินาที",
+          "href": "#"
+        },
+        {
+          "service": 8,
+          "title": "Website WordPress",
+          "body": "ทีมออกแบบเว็บไซต์มืออาชีพที่เชี่ยวชาญ WordPress ช่วยคุณสร้างเว็บไซต์ที่สวยงาม น่าเชื่อถือ",
+          "href": "#"
+        },
+        {
+          "service": 9,
+          "title": "Marketing Consultant",
+          "body": "วิเคราะห์ วางกลยุทธ์ และกำหนด Marketing Roadmap ให้ทุกช่องทางและทุกทีมทำงานไปในทิศทางเดียวกัน ขับเคลื่อนการตลาดให้สอดคล้องกับเป้าหมายธุรกิจ",
+          "href": "#"
+        }
+      ]
+    },
+    "cta": {
+      "heading": "เริ่มต้นการเติบโตของธุรกิจวันนี้",
+      "body": "ให้ Cotactic เป็นที่ปรึกษาดูแลธุรกิจเหมือนทีมส่วนตัวของคุณ",
+      "button": "รับคำปรึกษาฟรี"
     }
   }
 }
