@@ -21,7 +21,7 @@ function StepCopy({ step }: { step: Props["steps"][number] }) {
   return (
     <>
       <h3 className="text-2xl lg:text-3xl">{step.title}</h3>
-      <p className="mt-3 max-w-[52ch] font-light text-white/85 lg:text-[1.0625rem]">{step.body}</p>
+      <p className="mt-3 max-w-[52ch] font-light text-ink/75 lg:text-[1.0625rem]">{step.body}</p>
     </>
   );
 }
@@ -44,10 +44,10 @@ function PinnedSteps({ children, steps, locale }: Props) {
       <div className="sticky top-0 grid h-svh grid-cols-12 items-center gap-6">
         <div className="relative col-span-4 pr-10">
           {children}
-          <p aria-hidden className="mt-10 font-display text-3xl text-fog tabular-nums">
-            <span className="text-5xl text-gold">{number(index + 1)}</span> / {number(steps.length)}
+          <p aria-hidden className="mt-10 font-display text-3xl text-stone tabular-nums">
+            <span className="text-5xl text-navy">{number(index + 1)}</span> / {number(steps.length)}
           </p>
-          <div aria-hidden className="absolute inset-y-0 right-0 w-px bg-line-dark">
+          <div aria-hidden className="absolute inset-y-0 right-0 w-px bg-line">
             <motion.div className="h-full origin-top bg-gold" style={{ scaleY: scrollYProgress }} />
           </div>
         </div>
@@ -81,10 +81,10 @@ export function ProcessSteps(props: Props) {
   return (
     <div className="pt-18 lg:pt-24">
       {props.children}
-      <ol className="mt-12 divide-y divide-line-dark border-t border-line-dark">
+      <ol className="mt-12 divide-y divide-line border-t border-line">
         {props.steps.map((step, i) => (
           <li key={step.latin} className="py-10">
-            <p className="font-display text-xl text-gold tabular-nums">{number(i + 1)}</p>
+            <p className="font-display text-xl text-navy tabular-nums">{number(i + 1)}</p>
             <div lang="en" aria-hidden={props.locale === "en"} className="my-5 font-display text-[clamp(3rem,16vw,7rem)] leading-none uppercase">
               <FlipLetters text={step.latin} />
             </div>
