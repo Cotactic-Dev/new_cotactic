@@ -10,7 +10,7 @@ export const th: Home = {
   },
   nav: {
     links: [
-      { label: "เกี่ยวกับเรา", href: "#about" },
+      { label: "เกี่ยวกับเรา", href: "/th/about" },
       { label: "บริการ", href: "#platforms", menu: true },
       { label: "ผลงาน", href: "#results" },
       { label: "บทความ", href: "#insights" },

@@ -10,7 +10,7 @@ export const en: Home = {
   },
   nav: {
     links: [
-      { label: "About", href: "#about" },
+      { label: "About", href: "/en/about" },
       { label: "Services", href: "#platforms", menu: true },
       { label: "Results", href: "#results" },
       { label: "Insights", href: "#insights" },
