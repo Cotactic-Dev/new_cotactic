@@ -8,6 +8,8 @@ import { createPortal } from "react-dom";
 import type { Home } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
+import { SocialIcon, type SocialName } from "@/components/shared/social-icon";
+import { site } from "@/content/site";
 
 type Props = {
   label: string;
@@ -16,7 +18,8 @@ type Props = {
   services: Home["platforms"];
 };
 
-const channels = ["Facebook", "Google", "TikTok", "LINE", "YouTube", "Instagram"];
+// Real Cotactic accounts (same as the old site's footer), LINE first.
+const socials = [{ label: "LINE", href: site.line.href }, ...site.social] as { label: SocialName; href: string }[];
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
@@ -154,12 +157,21 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
           {/* Footer row */}
           <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
             <span className="mr-1 text-sm text-stone">{copy.channels}</span>
-            {channels.map((channel) => (
-              <a key={channel} href={href} onClick={() => setOpen(false)}
-                className="rounded-full border border-line px-4 py-1.5 text-sm transition-colors duration-300 hover:border-ink">
-                {channel}
-              </a>
-            ))}
+            <ul className="flex items-center gap-2">
+              {socials.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.label}
+                    className="grid size-10 place-items-center rounded-full border border-line text-ink transition-colors duration-300 hover:border-navy hover:bg-navy hover:text-gold"
+                  >
+                    <SocialIcon name={social.label} className="size-4" />
+                  </a>
+                </li>
+              ))}
+            </ul>
             <a href={copy.all.href} onClick={() => setOpen(false)} className="btn-ink ml-auto min-h-11 px-6 text-base">
               {copy.all.label}
             </a>
@@ -171,20 +183,26 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
 
   return (
     <div onPointerEnter={show} onPointerLeave={hide}>
-      <button
-        ref={trigger}
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((value) => !value)}
+      <div
         className={cn(
           "relative flex items-center gap-1 py-1 text-white after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:bg-gold motion-safe:after:transition-transform motion-safe:after:duration-500 motion-safe:after:ease-[var(--ease-expo)]",
           open ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100",
         )}
       >
-        {label}
-        <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
-      </button>
+        {/* The label goes to the services overview; hover or the chevron opens the panel. */}
+        <a href={href} onClick={() => setOpen(false)}>{label}</a>
+        <button
+          ref={trigger}
+          type="button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          aria-label={label}
+          onClick={() => setOpen((value) => !value)}
+          className="-m-1 grid p-1"
+        >
+          <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
+        </button>
+      </div>
       {mounted && createPortal(panel, document.body)}
     </div>
   );

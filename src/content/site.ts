@@ -9,6 +9,7 @@ export const site = {
     { label: "Facebook", href: "https://www.facebook.com/cotactic" },
     { label: "Instagram", href: "https://www.instagram.com/cotactic/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/company/cotactic/about/" },
+    { label: "X", href: "https://x.com/cotactic" },
   ],
   address: {
     th: ["1211 BB Building 54", "ซอยสุขุมวิท 21 แขวงคลองเตยเหนือ", "เขตวัฒนา กรุงเทพมหานคร 10110"],

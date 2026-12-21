@@ -42,7 +42,7 @@
         ],
         "view": "View service",
         "featured": "Featured",
-        "channels": "Channels",
+        "channels": "Follow us",
         "all": {
           "label": "All services",
           "href": "/en/our-services/"
@@ -131,7 +131,7 @@
             "Content",
             "Technical"
           ],
-          "href": "#",
+          "href": "/en/our-services/seo/",
           "image": {
             "$img": "serviceImages.seo",
             "alt": "Tiger mascot with Google search"
@@ -145,7 +145,7 @@
             "YouTube",
             "PMax"
           ],
-          "href": "#",
+          "href": "/en/our-services/sem/",
           "image": {
             "$img": "serviceImages.googleAds",
             "alt": "Tiger mascot with Google Ads"
@@ -159,7 +159,7 @@
             "Instagram",
             "Meta"
           ],
-          "href": "#",
+          "href": "/en/our-services/facebook-ads-service/",
           "image": {
             "$img": "serviceImages.facebookAds",
             "alt": "Tiger mascot with a Facebook ad"
@@ -187,7 +187,7 @@
             "Shop Ads",
             "ROAS"
           ],
-          "href": "#",
+          "href": "/en/our-services/ecommerce-solution/",
           "image": {
             "$img": "serviceImages.ecommerce",
             "alt": "Tiger mascot with an online store"
@@ -201,7 +201,7 @@
             "Real Estate",
             "CPL"
           ],
-          "href": "#",
+          "href": "/en/our-services/lead-generation/",
           "image": {
             "$img": "serviceImages.leadGen",
             "alt": "Tiger mascot with a lead funnel"
@@ -229,7 +229,7 @@
             "Video",
             "Branding"
           ],
-          "href": "#",
+          "href": "/en/our-services/content-creation/",
           "image": {
             "$img": "serviceImages.creative",
             "alt": "Tiger mascot with design work"
@@ -243,7 +243,7 @@
             "UX/UI",
             "Speed"
           ],
-          "href": "#",
+          "href": "/en/our-services/wordpress-webservice/",
           "image": {
             "$img": "serviceImages.wordpress",
             "alt": "Tiger mascot with a WordPress site"
@@ -257,7 +257,7 @@
             "KPI",
             "Planning"
           ],
-          "href": "#",
+          "href": "/en/our-services/marketing-consultant/",
           "image": {
             "$img": "serviceImages.consultant",
             "alt": "Tiger mascot with a growth chart"
@@ -747,27 +747,27 @@
           "links": [
             {
               "label": "SEO",
-              "href": "#"
+              "href": "/en/our-services/seo/"
             },
             {
               "label": "Google Ads",
-              "href": "#"
+              "href": "/en/our-services/sem/"
             },
             {
               "label": "Facebook Ads",
-              "href": "#"
+              "href": "/en/our-services/facebook-ads-service/"
             },
             {
               "label": "E‑Commerce Marketing",
-              "href": "#"
+              "href": "/en/our-services/ecommerce-solution/"
             },
             {
               "label": "Lead Generation",
-              "href": "#"
+              "href": "/en/our-services/lead-generation/"
             },
             {
               "label": "WordPress websites",
-              "href": "#"
+              "href": "/en/our-services/wordpress-webservice/"
             }
           ]
         },
@@ -1092,31 +1092,31 @@
           "service": 0,
           "title": "SEO",
           "body": "Optimise your website to reach the first page of Google, and keep growing your visitor numbers steadily over the long term.",
-          "href": "#"
+          "href": "/en/our-services/seo/"
         },
         {
           "service": 1,
           "title": "Google Ads",
           "body": "Create “Search Marketing” campaigns that promote your products and services on Google Search results through effective keyword selection.",
-          "href": "#"
+          "href": "/en/our-services/sem/"
         },
         {
           "service": 2,
           "title": "Facebook Ads",
           "body": "Build proactive social media campaigns that put your products and services in front of the audiences most likely to become your customers.",
-          "href": "#"
+          "href": "/en/our-services/facebook-ads-service/"
         },
         {
           "service": 4,
           "title": "E-Commerce Marketing",
           "body": "Push your sales past target with Meta Ads and Google Ads. Our digital e-commerce experts design an e-commerce strategy made specifically for you.",
-          "href": "#"
+          "href": "/en/our-services/ecommerce-solution/"
         },
         {
           "service": 5,
           "title": "Lead Generation Marketing",
           "body": "Lead generation campaigns that find the people interested in your products and services. Quality forms take the load off your sales team, so they spend their time on the right customers.",
-          "href": "#"
+          "href": "/en/our-services/lead-generation/"
         },
         {
           "service": 6,
@@ -1128,19 +1128,19 @@
           "service": 7,
           "title": "Creative Asset",
           "body": "Images and video eye-catching enough to stop the scroll, and that get the meaning and feeling of your product across in a split second.",
-          "href": "#"
+          "href": "/en/our-services/content-creation/"
         },
         {
           "service": 8,
           "title": "Website WordPress",
           "body": "We specialise in WordPress websites. Our professional design team builds a site that looks good and earns trust.",
-          "href": "#"
+          "href": "/en/our-services/wordpress-webservice/"
         },
         {
           "service": 9,
           "title": "Marketing Consultant",
           "body": "We analyse your marketing, set the strategy and define a marketing roadmap, so every channel and every team pulls in the same direction as your business goals.",
-          "href": "#"
+          "href": "/en/our-services/marketing-consultant/"
         }
       ]
     },
@@ -1148,6 +1148,106 @@
       "heading": "Start growing your business today",
       "body": "Let Cotactic be your business consultant, like having your own team.",
       "button": "Get a free consultation"
+    }
+  },
+  "servicePage": {
+    "back": "All services",
+    "structure": "Page structure",
+    "placeholder": "Content in progress",
+    "pages": {
+      "seo": {
+        "service": 0,
+        "heading": "SEO agency Bangkok. First page of Google and AI Search, with results in three months.",
+        "sections": [
+          "Our clients",
+          "Client results",
+          "Types of businesses that should use SEO services",
+          "SEO services",
+          "Reasons why “business owners” choose COTACTIC as their SEO agency",
+          "SEO pricing",
+          "Build a brand above your competitors with white-hat SEO based on E-E-A-T",
+          "Our SEO service: what are the steps?",
+          "How does Cotactic measure SEO results?"
+        ]
+      },
+      "sem": {
+        "service": 1,
+        "heading": "Google Ads agency Bangkok",
+        "sections": [
+          "Cotactic has run digital marketing on these channels since 2016",
+          "It's time to scale your business with Google Ads",
+          "Experience working with leading businesses"
+        ]
+      },
+      "facebook-ads-service": {
+        "service": 2,
+        "heading": "Meta Ads agency Bangkok",
+        "sections": [
+          "What kinds of business are Meta Ads right for?",
+          "4 reasons business owners choose COTACTIC for Meta Ads",
+          "Cotactic has run digital marketing on these channels since 2016",
+          "Start now. Turn Meta Ads into profit for your business",
+          "What makes Meta Ads the better choice?",
+          "Experience working with leading businesses"
+        ]
+      },
+      "ecommerce-solution": {
+        "service": 4,
+        "heading": "E-Commerce Marketing"
+      },
+      "lead-generation": {
+        "service": 5,
+        "heading": "Lead Generation",
+        "sections": [
+          "Which types of businesses is Lead Generation suitable for?",
+          "How is Lead Generation with COTACTIC different?",
+          "Cotactic has run digital marketing on these channels since 2016",
+          "What is TACT Lead Generation?",
+          "Why choose our Lead Generation service?",
+          "Experience working with leading businesses"
+        ]
+      },
+      "content-creation": {
+        "service": 7,
+        "heading": "Creative Asset Service",
+        "sections": [
+          "What kind of business is Content Creation suitable for?",
+          "4 reasons why “business owners” choose COTACTIC’s Creative Asset Service",
+          "Cotactic has run digital marketing on these channels since 2016",
+          "Ad design techniques to boost sales",
+          "How Creative Asset Service supports online marketing",
+          "Experience working with leading businesses"
+        ]
+      },
+      "wordpress-webservice": {
+        "service": 8,
+        "heading": "WordPress web design Bangkok",
+        "sections": [
+          "What is WordPress?",
+          "WordPress web design by Cotactic Media",
+          "What makes a good WordPress website?",
+          "Businesses that trust us",
+          "Website features",
+          "COTACTIC MEDIA: professionals in WordPress website development",
+          "Why do customers trust Cotactic with their WordPress website?",
+          "Experience working with leading businesses",
+          "Working process",
+          "Frequently asked questions about WordPress website development"
+        ]
+      },
+      "marketing-consultant": {
+        "service": 9,
+        "heading": "Marketing Consultant in Bangkok: strategy for business growth",
+        "sections": [
+          "What is a Marketing Consultant?",
+          "When does a business need a Marketing Consultant?",
+          "What Cotactic's Marketing Consultant service covers",
+          "Already have a marketing team or an agency?",
+          "Business results from those who trust us",
+          "Why Cotactic",
+          "Frequently asked questions about Marketing Consultant services"
+        ]
+      }
     }
   }
 }

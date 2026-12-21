@@ -42,7 +42,7 @@
         ],
         "view": "ดูรายละเอียดบริการ",
         "featured": "บริการแนะนำ",
-        "channels": "ช่องทาง",
+        "channels": "ติดตามเรา",
         "all": {
           "label": "ดูบริการทั้งหมด",
           "href": "/our-services/"
@@ -131,7 +131,7 @@
             "Content",
             "Technical"
           ],
-          "href": "#",
+          "href": "/our-services/seo/",
           "image": {
             "$img": "serviceImages.seo",
             "alt": "น้องเสือกับหน้าค้นหา Google"
@@ -145,7 +145,7 @@
             "YouTube",
             "PMax"
           ],
-          "href": "#",
+          "href": "/our-services/sem/",
           "image": {
             "$img": "serviceImages.googleAds",
             "alt": "น้องเสือกับโฆษณา Google"
@@ -159,7 +159,7 @@
             "Instagram",
             "Meta"
           ],
-          "href": "#",
+          "href": "/our-services/facebook-ads-service/",
           "image": {
             "$img": "serviceImages.facebookAds",
             "alt": "น้องเสือกับโฆษณา Facebook"
@@ -187,7 +187,7 @@
             "Shop Ads",
             "ROAS"
           ],
-          "href": "#",
+          "href": "/our-services/ecommerce-solution/",
           "image": {
             "$img": "serviceImages.ecommerce",
             "alt": "น้องเสือกับร้านค้าออนไลน์"
@@ -201,7 +201,7 @@
             "Real Estate",
             "CPL"
           ],
-          "href": "#",
+          "href": "/our-services/lead-generation/",
           "image": {
             "$img": "serviceImages.leadGen",
             "alt": "น้องเสือกับ funnel สร้าง lead"
@@ -229,7 +229,7 @@
             "Video",
             "Branding"
           ],
-          "href": "#",
+          "href": "/our-services/content-creation/",
           "image": {
             "$img": "serviceImages.creative",
             "alt": "น้องเสือกับงานออกแบบ"
@@ -243,7 +243,7 @@
             "UX/UI",
             "Speed"
           ],
-          "href": "#",
+          "href": "/our-services/wordpress-webservice/",
           "image": {
             "$img": "serviceImages.wordpress",
             "alt": "น้องเสือกับเว็บไซต์ WordPress"
@@ -257,7 +257,7 @@
             "KPI",
             "Planning"
           ],
-          "href": "#",
+          "href": "/our-services/marketing-consultant/",
           "image": {
             "$img": "serviceImages.consultant",
             "alt": "น้องเสือกับกราฟการเติบโต"
@@ -747,27 +747,27 @@
           "links": [
             {
               "label": "รับทำ SEO",
-              "href": "#"
+              "href": "/our-services/seo/"
             },
             {
               "label": "รับทำโฆษณา Google",
-              "href": "#"
+              "href": "/our-services/sem/"
             },
             {
               "label": "รับทำโฆษณา Facebook",
-              "href": "#"
+              "href": "/our-services/facebook-ads-service/"
             },
             {
               "label": "E‑Commerce Marketing",
-              "href": "#"
+              "href": "/our-services/ecommerce-solution/"
             },
             {
               "label": "Lead Generation",
-              "href": "#"
+              "href": "/our-services/lead-generation/"
             },
             {
               "label": "รับทำเว็บไซต์ WordPress",
-              "href": "#"
+              "href": "/our-services/wordpress-webservice/"
             }
           ]
         },
@@ -1093,31 +1093,31 @@
           "service": 0,
           "title": "SEO",
           "body": "ปรับแต่งเว็บไซต์ของคุณให้ “ติดหน้าแรก Google” เพิ่มจำนวนคนเข้าเว็บไซต์อย่างต่อเนื่องในระยะยาว",
-          "href": "#"
+          "href": "/our-services/seo/"
         },
         {
           "service": 1,
           "title": "Google Ads",
           "body": "สร้างแคมเปญ “Search Marketing” โปรโมทสินค้า/บริการของคุณผ่านหน้าผลการค้นหาบน Google ด้วยการเลือก Keyword ที่มีประสิทธิภาพ",
-          "href": "#"
+          "href": "/our-services/sem/"
         },
         {
           "service": 2,
           "title": "Facebook Ads",
           "body": "“สร้างแคมเปญรุกตลาด Social Media” โปรโมทสินค้าและบริการให้เป็นที่รู้จักต่อกลุ่มเป้าหมายที่มีแนวโน้มเป็นลูกค้าของคุณมากที่สุด",
-          "href": "#"
+          "href": "/our-services/facebook-ads-service/"
         },
         {
           "service": 4,
           "title": "E-Commerce Marketing",
           "body": "ดันยอดทะลุเป้าผ่าน Facebook และ Google Ads ด้วยทีม Digital E-Commerce Expert ออกแบบกลยุทธ์ E-Commerce เพื่อคุณโดยเฉพาะ",
-          "href": "#"
+          "href": "/our-services/ecommerce-solution/"
         },
         {
           "service": 5,
           "title": "Lead Generation Marketing",
           "body": "เริ่มแคมเปญ Lead Generation “ค้นหารายชื่อลูกค้า” ที่สนใจในสินค้าและบริการ ลดภาระทีม Sale ให้ได้ใช้เวลากับลูกค้าที่ใช่ ผ่านแบบฟอร์มคุณภาพ",
-          "href": "#"
+          "href": "/our-services/lead-generation/"
         },
         {
           "service": 6,
@@ -1129,19 +1129,19 @@
           "service": 7,
           "title": "Creative Asset",
           "body": "“สร้างสรรค์รูปภาพและวิดีโอ” ให้สะดุดตาจนต้องหยุดคลิก ไม่ได้มีดีแค่ความสวย แต่สื่อความหมายและความรู้สึกต่อสินค้าให้เข้าใจในเสี้ยววินาที",
-          "href": "#"
+          "href": "/our-services/content-creation/"
         },
         {
           "service": 8,
           "title": "Website WordPress",
           "body": "ทีมออกแบบเว็บไซต์มืออาชีพที่เชี่ยวชาญ WordPress ช่วยคุณสร้างเว็บไซต์ที่สวยงาม น่าเชื่อถือ",
-          "href": "#"
+          "href": "/our-services/wordpress-webservice/"
         },
         {
           "service": 9,
           "title": "Marketing Consultant",
           "body": "วิเคราะห์ วางกลยุทธ์ และกำหนด Marketing Roadmap ให้ทุกช่องทางและทุกทีมทำงานไปในทิศทางเดียวกัน ขับเคลื่อนการตลาดให้สอดคล้องกับเป้าหมายธุรกิจ",
-          "href": "#"
+          "href": "/our-services/marketing-consultant/"
         }
       ]
     },
@@ -1149,6 +1149,113 @@
       "heading": "เริ่มต้นการเติบโตของธุรกิจวันนี้",
       "body": "ให้ Cotactic เป็นที่ปรึกษาดูแลธุรกิจเหมือนทีมส่วนตัวของคุณ",
       "button": "รับคำปรึกษาฟรี"
+    }
+  },
+  "servicePage": {
+    "back": "บริการทั้งหมด",
+    "structure": "โครงสร้างหน้า",
+    "placeholder": "กำลังจัดทำเนื้อหา",
+    "pages": {
+      "seo": {
+        "service": 0,
+        "heading": "รับทำ SEO ติดหน้าแรก Google และ AI Search เห็นผลใน 3 เดือน",
+        "sections": [
+          "ลูกค้าที่ใช้บริการรับทำ SEO กับเรา",
+          "ผลลัพธ์ธุรกิจที่ใช้บริการรับทำ SEO กับเรา",
+          "ประเภทธุรกิจที่ควรใช้บริการรับทำ SEO",
+          "บริการรับทำ SEO ของเรา มีอะไรบ้าง",
+          "เหตุผลที่ “เจ้าของธุรกิจ” เลือก COTACTIC เป็นบริษัทรับทำ SEO",
+          "ราคาบริการรับทำ SEO",
+          "สร้างแบรนด์ให้อยู่เหนือคู่แข่งขันด้วยการทำ SEO สายขาว ตามหลัก E-E-A-T",
+          "บริการรับทำ SEO ของเรา มีขั้นตอนอะไรบ้าง?",
+          "บริการรับทำ SEO ของ Cotactic มีวิธีการวัดผลอย่างไร?"
+        ]
+      },
+      "sem": {
+        "service": 1,
+        "heading": "รับทำ Google Ads",
+        "sections": [
+          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า 9 ปี",
+          "ถึงเวลาขยายธุรกิจให้เติบโตด้วยบริการรับทำ Google Ads",
+          "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ"
+        ]
+      },
+      "facebook-ads-service": {
+        "service": 2,
+        "heading": "Meta Ads agency Bangkok",
+        "sections": [
+          "Facebook Advertising เหมาะกับธุรกิจแบบไหนบ้าง?",
+          "4 เหตุผลที่ “เจ้าของธุรกิจ” เลือก COTACTIC เป็น Facebook Ads Expert",
+          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า 9 ปี",
+          "อย่ารอช้า! โอกาสสร้างกำไรให้ธุรกิจด้วยโฆษณา Facebook",
+          "เลือกบริการ Facebook Advertising ดีกว่าอย่างไร?",
+          "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ"
+        ]
+      },
+      "ecommerce-solution": {
+        "service": 4,
+        "heading": "E-Commerce Marketing ดูแลครบตั้งแต่เปิดร้าน สร้างคอนเทนต์ ไปจนถึง Live Commerce",
+        "sections": [
+          "ธุรกิจของคุณกำลังติดปัญหา E-Commerce ตรงไหน?",
+          "E-Commerce Marketing ของ Cotactic ช่วยอะไรธุรกิจคุณได้บ้าง?",
+          "เลือก E-Commerce Service ไหนดีให้เหมาะกับ Stage ของธุรกิจ",
+          "ทำไมต้องเลือก E-Commerce Agency ที่ดูแลได้มากกว่าแค่เปิดร้าน?",
+          "เริ่มก่อน พร้อมขายก่อน ให้ Cotactic ช่วยวางระบบ E-Commerce Marketing"
+        ]
+      },
+      "lead-generation": {
+        "service": 5,
+        "heading": "Lead Generation",
+        "sections": [
+          "Lead Generation เหมาะกับธุรกิจแบบไหนบ้าง?",
+          "ทำ Lead Generation กับ COTACTIC แตกต่างจากที่อื่นอย่างไร",
+          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า 9 ปี",
+          "TACT Lead Generation คืออะไร?",
+          "เลือกบริการ Lead Generation ดีกว่าอย่างไร?",
+          "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ"
+        ]
+      },
+      "content-creation": {
+        "service": 7,
+        "heading": "Creative Asset Service",
+        "sections": [
+          "Content Creation เหมาะกับธุรกิจแบบไหนบ้าง?",
+          "4 เหตุผลที่ “เจ้าของธุรกิจ” ควรทำ Creative Asset Service กับ COTACTIC",
+          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า 9 ปี",
+          "เทคนิคออกแบบสื่อโฆษณาเพื่อเพิ่มยอดขาย",
+          "ทำ Creative Asset Service ช่วย Online Marketing ได้อย่างไร",
+          "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ"
+        ]
+      },
+      "wordpress-webservice": {
+        "service": 8,
+        "heading": "รับทำเว็บไซต์ WordPress",
+        "sections": [
+          "WordPress คืออะไร?",
+          "บริการรับทำเว็บไซต์ WordPress ของ Cotactic Media",
+          "เว็บไซต์ WordPress ที่ดี มีอะไรบ้าง?",
+          "ตัวอย่างเว็บไซต์ธุรกิจที่ไว้ใจให้เราดูแล",
+          "ฟังก์ชั่นการใช้งานบนเว็บไซต์",
+          "COTACTIC MEDIA มืออาชีพด้านการรับทำเว็บไซต์ WordPress",
+          "ทำไมลูกค้าวางใจใช้บริการรับทำเว็บไซต์ WordPress กับ Cotactic?",
+          "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ",
+          "ขั้นตอนกระบวนการทำงาน",
+          "คำถามที่พบบ่อย การรับทำเว็บไซต์ WordPress"
+        ]
+      },
+      "marketing-consultant": {
+        "service": 9,
+        "heading": "ที่ปรึกษาการตลาดออนไลน์ วางกลยุทธ์เพื่อการเติบโตของธุรกิจ",
+        "sections": [
+          "Marketing Consultant คืออะไร และช่วยธุรกิจอย่างไร?",
+          "เมื่อไหร่ที่ธุรกิจควรมีที่ปรึกษาการตลาด?",
+          "บริการ Marketing Consultant ของ Cotactic ครอบคลุมอะไรบ้าง?",
+          "มีทีม In-house หรือ Agency อยู่แล้ว ทำงานกับ Cotactic ได้อย่างไร?",
+          "ผลลัพธ์ของธุรกิจที่ไว้ใจให้เราดูแล",
+          "ทำไมต้องเลือก Cotactic เป็นที่ปรึกษาด้านการตลาด?",
+          "คำถามที่พบบ่อยเกี่ยวกับ Marketing Consultant"
+        ]
+      }
     }
   }
 }

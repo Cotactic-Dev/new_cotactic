@@ -219,3 +219,11 @@ export type ServicesPage = {
   };
   cta: { heading: string; body: string; button: string };
 };
+
+/** Service detail pages (/our-services/{slug}/): placeholders that outline each page's sections. */
+export type ServiceDetail = {
+  back: string;
+  structure: string;
+  placeholder: string;
+  pages: Record<string, { service: number; heading: string; sections: string[] }>;
+};
