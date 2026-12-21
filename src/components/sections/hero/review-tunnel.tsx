@@ -9,8 +9,8 @@ import styles from "./review-tunnel.module.css";
 
 type Card = { src: string; width: number; height: number };
 
-const EDGE = 0.9; // t at the screen edge (rad) → edge scale sec²(0.9) ≈ 2.6
-const GAP = 0.14; // gap between cards, in centre-card heights
+const EDGE = 1.08; // t at the screen edge (rad) → edge scale sec²(1.08) ≈ 4.4
+const GAP = 0.06; // gap between cards, in centre-card heights
 const SPEED = 0.05; // t units per second
 
 /** Cotactic creatives on a curved, slowly drifting strip (decorative, aria-hidden). */
@@ -27,9 +27,10 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
   useEffect(() => {
     const node = stage.current!;
     const observer = new ResizeObserver(([entry]) => {
-      const w = entry.contentRect.width;
+      const { width: w, height: h } = entry.contentRect;
       const a = w / 2 / Math.tan(EDGE);
-      const h0 = Math.min(112, Math.max(64, w * 0.07));
+      // Reference (horizonx tunnel-fold-slider): small centre cards, edge cards ≈4× and as tall as the stage.
+      const h0 = Math.max(48, Math.min(w * 0.065, h / 4));
       geometry.current = { a, h0 };
       node.style.setProperty("--h0", `${h0}px`);
     });
@@ -53,18 +54,25 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
       if (t > total / 2) t -= total;
       if (t < -total / 2) t += total;
       const off = Math.abs(t);
-      if (off > EDGE + 0.3) {
+      if (off > EDGE * 1.25) {
         card.toggleAttribute("data-off", true);
         return;
       }
       card.toggleAttribute("data-off", false);
-      const sec = 1 / Math.cos(Math.min(off, 1.3));
+      const sec = 1 / Math.cos(Math.min(off, 1.25));
       card.style.setProperty("--x", `${a * Math.tan(t)}px`);
       card.style.setProperty("--s", `${sec * sec}`);
-      card.style.setProperty("--ry", `${-t * 34}deg`);
-      card.style.setProperty("--blur", `${Math.max(0, off - 0.55) * 14}px`);
+      const u = Math.min(1.3, off / EDGE); // 0 centre → 1 screen edge
+      // Door fold: cards turn toward the lens, gently at first, hard near the edge.
+      card.style.setProperty("--ry", `${-Math.sign(t) * Math.min(72, 70 * u ** 1.6)}deg`);
+      // Exit stretch + spectral fringe once a card is on its way out.
+      const exit = Math.max(0, (u - 0.7) / 0.5);
+      card.style.setProperty("--sx", `${1 + exit * exit * 1.6}`);
+      card.style.setProperty("--fr", `${exit * 10}px`);
+      card.style.setProperty("--fa", `${Math.min(0.75, exit * 1.2)}`);
+      card.style.setProperty("--blur", `${exit * 6}px`);
       // Soft fade into the page at the far edges instead of a hard cut.
-      const fade = Math.min(1, Math.max(0, (off - 0.72) / 0.4));
+      const fade = Math.min(1, Math.max(0, (u - 0.95) / 0.25));
       card.style.setProperty("--o", `${1 - fade * fade * (3 - 2 * fade)}`);
     });
   });
