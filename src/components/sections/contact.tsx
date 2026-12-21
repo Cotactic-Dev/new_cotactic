@@ -1,45 +1,49 @@
 import { ButtonLink } from "@/components/shared/button-link";
 import { Section } from "@/components/shared/section";
-import { serviceImages } from "@/content/assets";
+import { Marquee } from "@/components/ui/marquee";
 import { site } from "@/content/site";
 import type { SectionProps } from "@/content/types";
 import { ContactForm } from "./contact/contact-form";
 import { ContactStage } from "./contact/contact-stage";
 
 export function Contact({ t, locale }: SectionProps<"contact">) {
+  const ticker = [t.display, site.phone.display, `LINE ${site.line.display}`, t.eyebrow];
+
   return (
     <Section id="contact" lang={locale} aria-labelledby="contact-title" contained={false} padded={false}
-      className="bg-gold text-navy">
+      className="bg-navy">
       <ContactStage
-        eyebrow={t.eyebrow}
-        display={t.display}
-        images={[
-          serviceImages.seo, serviceImages.creative, serviceImages.googleAds,
-          serviceImages.facebookAds, serviceImages.ecommerce, serviceImages.leadGen,
-        ]}
+        marquee={
+          <div aria-hidden className="border-b border-navy/15 py-5 lg:py-7">
+            <Marquee repeat={3} className="[--duration:32s] [--gap:2.5rem] p-0">
+              {ticker.map((item) => (
+                <span key={item} className="flex items-center gap-10 font-display text-[clamp(2.5rem,6vw,6rem)] leading-none whitespace-nowrap">
+                  {item}
+                  <span className="text-[0.5em] text-navy/40">✦</span>
+                </span>
+              ))}
+            </Marquee>
+          </div>
+        }
       >
-        <div className="mx-auto max-w-3xl px-5 text-center lg:w-[56vw]">
-          <p className="eyebrow inline-flex items-center gap-3 rounded-full border border-line-dark px-5 py-2 text-white">
-            <span aria-hidden className="size-2 rounded-full bg-gold" />
-            {t.eyebrow}
-          </p>
-          <h2 id="contact-title" className="my-6 text-[clamp(2.25rem,min(5vw,9svh),5.5rem)] text-white">
-            {t.heading}
-          </h2>
-          <p className="mx-auto max-w-[60ch] text-balance text-fog lg:text-lg">{t.body}</p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <ButtonLink href={site.phone.href}>{t.phoneLabel}</ButtonLink>
-            <ButtonLink variant="ghost" href={site.line.href}>{t.lineLabel}</ButtonLink>
+        <div className="container-page grid w-full gap-10 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+          <div className="lg:col-span-5 lg:self-center">
+            <p className="eyebrow inline-flex items-center gap-3 rounded-full border border-navy/20 px-4 py-2 text-navy">
+              <span aria-hidden className="size-2 rounded-full bg-navy" />
+              {t.eyebrow}
+            </p>
+            <h2 id="contact-title" className="mt-6 text-[clamp(2.25rem,4vw,4rem)] leading-[1.35]">{t.heading}</h2>
+            <p className="mt-5 max-w-[46ch] text-ink/75 lg:text-lg">{t.body}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <ButtonLink variant="ink" href={site.phone.href}>{t.phoneLabel} · {site.phone.display}</ButtonLink>
+              <ButtonLink variant="ink" href={site.line.href}>{t.lineLabel}</ButtonLink>
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <ContactForm form={t.form} />
           </div>
         </div>
       </ContactStage>
-      <div className="container-page grid gap-10 py-24 lg:grid-cols-12 lg:gap-6 lg:pt-12 lg:pb-32">
-        <div className="lg:col-span-5 lg:pt-8">
-          <h3 className="text-[clamp(1.875rem,3.4vw,3.25rem)]">{t.heading}</h3>
-          <p className="mt-6 max-w-[48ch] text-ink/75">{t.body}</p>
-        </div>
-        <ContactForm form={t.form} />
-      </div>
     </Section>
   );
 }

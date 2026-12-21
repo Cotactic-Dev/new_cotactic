@@ -15,7 +15,7 @@ export function ContactForm({ form }: { form: Home["contact"]["form"] }) {
   const [submitted, setSubmitted] = useState(false);
   return (
     <form
-      className="min-w-0 rounded-lg bg-navy p-5 text-sm text-white sm:p-9 lg:col-span-6 lg:col-start-7"
+      className="min-w-0 rounded-3xl bg-navy p-5 text-sm text-white shadow-2xl shadow-navy/25 sm:p-9"
       onChange={() => setSubmitted(false)}
       onSubmit={(event) => {
         event.preventDefault();
