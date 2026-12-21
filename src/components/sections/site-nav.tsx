@@ -1,6 +1,49 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ButtonLink } from "@/components/shared/button-link";
+import { logoWhite } from "@/content/assets";
 import type { SectionProps } from "@/content/types";
+import { NavHeader, MobileMenu } from "./site-nav/navigation";
 
-/** STUB — ticket H. */
-export function SiteNav({ t }: SectionProps<"nav">) {
-  return <header className="fixed inset-x-0 top-0 z-50 h-16 text-xs text-fog">{t.cta.label}</header>;
+export function SiteNav({ t, locale }: SectionProps<"nav">) {
+  const languages = (
+    <nav aria-label={t.langLabel} className="flex gap-3 text-sm font-medium">
+      {(["th", "en"] as const).map((code) => (
+        <Link
+          key={code}
+          href={`/${code}`}
+          hrefLang={code}
+          aria-current={locale === code ? "true" : undefined}
+          className="border-b border-transparent py-1 uppercase text-white/80 hover:text-white aria-[current=true]:border-gold aria-[current=true]:text-white"
+        >
+          {code}
+        </Link>
+      ))}
+    </nav>
+  );
+  const cta = <ButtonLink href={t.cta.href} className="min-h-10 px-5">{t.cta.label}</ButtonLink>;
+
+  return (
+    <NavHeader>
+      <a href="#top">
+        <Image {...logoWhite} alt={logoWhite.alt} preload sizes="126px" className="h-7 w-auto" />
+      </a>
+      <div className="hidden items-center gap-8 lg:flex xl:gap-12">
+        <nav className="flex gap-7 text-sm xl:gap-9">
+          {t.links.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              className="relative py-1 text-white/80 hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold motion-safe:after:transition-transform motion-safe:after:duration-500 motion-safe:after:ease-[var(--ease-expo)] hover:after:scale-x-100"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        {languages}
+        {cta}
+      </div>
+      <MobileMenu t={t}>{languages}{cta}</MobileMenu>
+    </NavHeader>
+  );
 }
