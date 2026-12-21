@@ -45,8 +45,7 @@ export const en: Home = {
     ],
     badge: "Digital Marketing Agency • Bangkok • 9 years • ",
     paragraphs: [
-      "Our strategy follows your budget, your challenges and your goals — Brand Awareness, Lead Generation or B2B Marketing — on a timeline that fits your business.",
-      "We build strategies that fit each kind of business, across the channels people actually use: Facebook, Instagram, Google Ads, YouTube, LINE, LinkedIn and X.",
+      "Strategy shaped to your budget, goals and timeline.",
     ],
     highlights: ["Brand Awareness", "Lead Generation", "B2B Marketing"],
     cta: { label: "Talk to our experts", href: "#contact" },

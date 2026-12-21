@@ -45,8 +45,7 @@ export const th: Home = {
     ],
     badge: "Digital Marketing Agency • Bangkok • 9 ปี • ",
     paragraphs: [
-      "กลยุทธ์ของเราขึ้นอยู่กับงบประมาณ ความท้าทาย และเป้าหมายของคุณ ไม่ว่าจะเป็น Brand Awareness, Lead Generation หรือ B2B Marketing พร้อมกรอบเวลาที่เหมาะกับแต่ละธุรกิจ",
-      "เราสร้างกลยุทธ์ที่ตอบโจทย์ธุรกิจแต่ละประเภท ผ่านสื่อออนไลน์ยอดนิยมอย่าง Facebook, Instagram, Google Ads, YouTube, LINE, LinkedIn และ X",
+      "กลยุทธ์ออกแบบตามงบ เป้าหมาย และกรอบเวลาของแต่ละธุรกิจ",
     ],
     highlights: ["Brand Awareness", "Lead Generation", "B2B Marketing"],
     cta: { label: "ปรึกษาผู้เชี่ยวชาญของเรา", href: "#contact" },
