@@ -4,6 +4,8 @@
   text-align: center;
   background: var(--navy);
 }
+
+/* Static (mobile / reduced motion): the photo lives in the resting wordmark, copy below. */
 .photo {
   position: relative;
   margin-block: 2rem;
@@ -17,6 +19,16 @@
   -webkit-mask-position: center;
   mask-position: center;
 }
+.image { position: absolute; inset: 0; }
+/* Navy veil keeps the photo from overpowering the page (user: photo too loud). */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--navy);
+  opacity: var(--veil, 0.25);
+  pointer-events: none;
+}
 .reveal {
   margin-top: 4rem;
   padding-top: 3rem;
@@ -26,7 +38,7 @@
 .progress { display: none; }
 
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  .track { height: 260svh; }
+  .track { height: 300svh; }
   .frame {
     position: sticky;
     top: 0;
@@ -40,28 +52,39 @@
     inset: 0;
     height: auto;
     margin: 0;
-    -webkit-mask-size: var(--ms) auto;
-    mask-size: var(--ms) auto;
-    -webkit-mask-position: var(--mx) var(--my);
-    mask-position: var(--mx) var(--my);
+    --full-bleed: linear-gradient(rgb(0 0 0 / var(--fb, 1)), rgb(0 0 0 / var(--fb, 1)));
+    -webkit-mask-image: url(/images/brand/cotactic-word.svg), var(--full-bleed);
+    mask-image: url(/images/brand/cotactic-word.svg), var(--full-bleed);
+    -webkit-mask-size: var(--ms) auto, 100% 100%;
+    mask-size: var(--ms) auto, 100% 100%;
+    -webkit-mask-position: var(--mx) var(--my), 0 0;
+    mask-position: var(--mx) var(--my), 0 0;
   }
-  .kicker, .copy {
+  /* Opening copy sits centred on the full-bleed photo, then lifts away. */
+  .copy {
     position: absolute;
     inset-inline: 0;
+    top: 50%;
+    translate: 0 -50%;
     opacity: calc(1 - var(--exit));
     transform: translateY(calc(-40px * var(--exit)));
     filter: blur(calc(6px * var(--exit)));
     visibility: var(--copy-visibility, visible);
   }
-  .kicker { bottom: calc(50% + var(--half-word) + 4svh); }
-  .copy { top: calc(50% + var(--half-word) + 4svh); }
+  /* Kicker + reveal arrive once the word has formed. */
+  .kicker {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(50% + var(--half-word) + 4svh);
+    opacity: var(--enter);
+    transform: translateY(calc(16px * (1 - var(--enter))));
+  }
   .reveal {
     position: absolute;
     inset: auto 0 0;
     border: 0;
     margin: 0;
-    padding-block: 24svh 9svh;
-    background: linear-gradient(transparent, var(--navy) 80%);
+    padding-block: 0 9svh;
     opacity: var(--enter);
     transform: translateY(calc(30px * (1 - var(--enter))));
     pointer-events: none;
@@ -72,8 +95,11 @@
     inset: auto 0 0;
     height: 1px;
   }
-  @media (max-height: 48rem) {
-    .copy { top: calc(50% + var(--half-word) + 2svh); }
-    .copy h1 { font-size: min(6vw, 9svh); }
+  /* Keyboard users tabbing to the CTA always see it. */
+  .frame:has(.copy :focus-visible) .copy {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    visibility: visible;
   }
 }
