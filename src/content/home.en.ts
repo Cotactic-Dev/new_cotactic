@@ -30,6 +30,11 @@ export const en: Home = {
     scrollHint: "Scroll to step inside",
     revealEyebrow: "9 years · one team · every platform",
     revealLine: "We run your marketing like your own team.",
+    intro: {
+      eyebrow: "Why Cotactic",
+      line: "We don't just run ads. We build sales you can measure.",
+      points: ["9 years in the agency game", "Every platform, one team", "Clear reports, every month"],
+    },
   },
   about: {
     eyebrow: "What is Cotactic Media?",

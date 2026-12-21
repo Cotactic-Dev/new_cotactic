@@ -44,7 +44,15 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
           </div>
         }
       >
-        {null}
+        <p className="eyebrow text-current/70">{t.intro.eyebrow}</p>
+        <p className="mx-auto mt-5 max-w-[20ch] font-display text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.15] text-balance">
+          {t.intro.line}
+        </p>
+        <ul className="mt-10 flex flex-wrap justify-center gap-3">
+          {t.intro.points.map((point) => (
+            <li key={point} className="rounded-full border border-current/25 px-5 py-2.5 text-sm lg:text-base">{point}</li>
+          ))}
+        </ul>
       </PhotoScene>
     </Section>
   );

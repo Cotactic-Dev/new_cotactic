@@ -52,6 +52,8 @@ export type Home = {
     /** Caption shown when the photo has opened to full-bleed. */
     revealEyebrow: string;
     revealLine: string;
+    /** Intro shown on the full-bleed gold fill before it contracts into the wordmark. */
+    intro: { eyebrow: string; line: string; points: string[] };
   };
   about: {
     eyebrow: string;

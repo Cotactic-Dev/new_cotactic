@@ -35,7 +35,7 @@ export function PhotoScene({ kicker, photo, children, reveal }: SceneProps) {
   }, [width, height]);
 
   // 1 = zoomed into the I stem (photo fills the screen), 0 = resting wordmark.
-  const zoom = useTransform(progress, [0.18, 0.8], [1, 0]);
+  const zoom = useTransform(progress, [0.24, 0.82], [1, 0]);
   const size = useTransform(() => {
     const w = width.get();
     const h = height.get();
@@ -54,10 +54,12 @@ export function PhotoScene({ kicker, photo, children, reveal }: SceneProps) {
   const my = useTransform(() => (size.get() ? `${(height.get() - size.get() / ASPECT) / 2}px` : "50%"));
 
   // Solid full-bleed mask layer fades out so the letter gaps open gradually instead of flashing navy.
-  const fullBleed = useTransform(progress, [0.18, 0.42], [1, 0]);
-  const exit = useTransform(progress, [0, 0.16], [0, 1]);
+  // Short crossfade: a long one muddies the solid gold fill into olive over navy.
+  const fullBleed = useTransform(progress, [0.26, 0.31], [1, 0]);
+  // Intro copy holds on the fill for the first stretch, then lifts away before the contraction.
+  const exit = useTransform(progress, [0.08, 0.22], [0, 1]);
   const visibility = useTransform(exit, (value) => (value === 1 ? "hidden" : "visible"));
-  const scale = useTransform(progress, [0, 0.25], [1.06, 1]);
+  const scale = useTransform(progress, [0, 0.3], [1.06, 1]);
   const enter = useTransform(progress, [0.8, 0.98], [0, 1]);
 
   return (
