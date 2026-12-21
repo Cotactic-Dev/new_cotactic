@@ -144,7 +144,9 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         camera.updateProjectionMatrix();
         a = w / 2 / Math.tan(EDGE);
         // Centre cards ≈ 1/3 of the stage: edge walls (≈4.4×) overflow it like the reference.
-        h0 = Math.max(64, Math.min(w * 0.11, h / 3));
+        // Narrow screens get proportionally bigger cards, or the centre shrinks to thumbnails.
+        const share = w < 640 ? 0.3 : w < 1024 ? 0.16 : 0.11;
+        h0 = Math.max(64, Math.min(w * share, h / 3));
         dirty = true;
       };
       const observer = new ResizeObserver(resize);
