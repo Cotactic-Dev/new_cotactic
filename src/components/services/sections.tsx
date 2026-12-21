@@ -42,26 +42,27 @@ function TileColumn({ images, duration, reverse }: { images: Img[]; duration: nu
 
 /** Navy hero: copy + CTAs left, three columns of service tiles drifting in opposite directions right. */
 export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: Img[] }) {
-  // Four columns, each starting at a different service so neighbours never match.
-  const columns = [0, 1, 2, 3].map((c) => images.map((_, i) => images[(i * 4 + c * 2) % images.length]).slice(0, 5));
+  const columns = [0, 1, 2].map((c) => images.filter((_, i) => i % 3 === c));
   return (
     <section aria-labelledby="services-title" className="relative isolate overflow-hidden bg-navy text-white lg:min-h-[92svh]">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(255_255_255/.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_30%_40%,#000_10%,transparent_65%)]" />
 
-      {/* Tile wall: tilted, faded at the edges; sits behind the copy on small screens. */}
+      {/* Tile wall: tilted and faded on every edge (left fade lets the first column slip softly under
+          the copy); sits behind the copy, dimmed, on small screens. */}
       <div
         aria-hidden
-        className="absolute inset-y-0 right-[-12%] -z-10 w-[85%] opacity-30 mask-[linear-gradient(transparent,#000_18%,#000_82%,transparent)] sm:right-[-6%] sm:w-[70%] lg:right-[-4%] lg:w-[72%] lg:opacity-100"
+        style={{
+          maskImage: "linear-gradient(90deg, transparent, #000 22%), linear-gradient(transparent, #000 16%, #000 84%, transparent)",
+          maskComposite: "intersect",
+        }}
+        className="absolute inset-y-0 right-[-12%] -z-10 w-[85%] opacity-30 sm:right-[-6%] sm:w-[60%] lg:right-[-2%] lg:w-[56%] lg:opacity-100"
       >
-        <div className="grid h-[140%] -translate-y-[12%] rotate-[-8deg] grid-cols-4 items-start gap-4">
+        <div className="grid h-[140%] -translate-y-[12%] rotate-[-8deg] grid-cols-3 items-start gap-4 px-[6%]">
           <TileColumn images={columns[0]} duration={38} />
           <TileColumn images={columns[1]} duration={30} reverse />
           <TileColumn images={columns[2]} duration={42} />
-          <TileColumn images={columns[3]} duration={34} reverse />
         </div>
       </div>
-      {/* Shade under the copy: tiles stay visible behind the text but never compete with it. */}
-      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-[62%] bg-linear-to-r from-navy from-30% via-navy/75 to-transparent lg:block" />
 
       <div className="container-page flex min-h-[inherit] flex-col justify-center pt-40 pb-24 lg:pt-36">
         <Reveal><p className="eyebrow mb-5">{t.eyebrow}</p></Reveal>
@@ -125,7 +126,7 @@ export function WhyUs({ t }: { t: ServicesPage["why"] }) {
           {t.stats.map((stat, i) => (
             <li key={stat.label}>
               <Reveal delay={i * 0.1} y={30} className="h-full">
-                <div className="flex h-full flex-col items-center rounded-xl bg-mist px-6 py-10 text-center lg:px-8 lg:py-12">
+                <div className="flex h-full flex-col items-center rounded-xl bg-[linear-gradient(148deg,#FFFFFF_0%,#C7D2DB_100%)] px-6 py-10 text-center lg:px-8 lg:py-12">
                   <p className="font-display text-[clamp(3.5rem,6vw,5.5rem)] leading-none text-gold">
                     <CountUp to={stat.value} />{stat.suffix}
                   </p>
