@@ -50,16 +50,22 @@
   background-clip: text;
   -webkit-background-clip: text;
   color: #0000;
-  animation: sweep 4s linear infinite;
+  animation: sweep-lead 4.5s linear infinite;
 }
 .sweepRest {
   display: block;
   width: fit-content;
-  animation-delay: 0.3s;
+  animation-name: sweep-rest;
 }
-@keyframes sweep {
-  from { background-position: 100% 0; }
-  to { background-position: 0% 0; }
+/* One shared 4.5s cycle, lines run in sequence: line 1 crosses during 0–38%, line 2 picks up at 38–76%,
+   then a short rest. Band (gradient centre) is over the text while background-position runs 90% → 10% (colour stops 40–60% enter and leave the text exactly). */
+@keyframes sweep-lead {
+  0% { background-position: 90% 0; }
+  38%, 100% { background-position: 10% 0; }
+}
+@keyframes sweep-rest {
+  0%, 38% { background-position: 90% 0; }
+  76%, 100% { background-position: 10% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sweep { animation: none; }
