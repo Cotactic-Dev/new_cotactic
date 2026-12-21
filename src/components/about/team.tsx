@@ -1,27 +1,17 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import Image from "next/image";
-import { useState } from "react";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
 import type { About } from "@/content/about";
-import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
-import { cn } from "@/lib/utils";
-
-const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
  * "The team behind every result": everyone visible at once in a portrait grid.
- * Team filter chips re-flow the grid (Motion layout); cards zoom + lift on hover.
+ * Cards fade up in sequence; photo zooms and caption lifts on hover.
  */
 export function Team({ t }: { t: About["team"] }) {
-  const reduce = usePrefersReducedMotion();
-  const [filter, setFilter] = useState<string | null>(null);
-  const people = t.groups.flatMap((group) => group.members.map((member) => ({ ...member, group: group.name })));
-  const shown = filter ? people.filter((person) => person.group === filter) : people;
-  const chips = [{ label: t.all, value: null }, ...t.groups.map((group) => ({ label: group.name, value: group.name }))];
+  const people = t.groups.flatMap((group) => group.members);
 
   return (
     <Section id="team" aria-labelledby="team-title" className="bg-navy py-24 text-white lg:py-36">
@@ -51,48 +41,9 @@ export function Team({ t }: { t: About["team"] }) {
         </div>
       </header>
 
-      <LayoutGroup>
-        <Reveal delay={0.1}>
-          <div role="group" aria-label={t.filterLabel} className="mt-16 -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
-            {chips.map((chip) => {
-              const on = chip.value === filter;
-              return (
-                <button
-                  key={chip.label}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => setFilter(chip.value)}
-                  className={cn(
-                    "relative shrink-0 rounded-full px-5 py-2.5 text-sm transition-colors duration-300",
-                    on ? "text-navy" : "text-white/75 shadow-[inset_0_0_0_1px_var(--line-dark)] hover:text-white",
-                  )}
-                >
-                  {on && (
-                    <motion.span
-                      layoutId="team-chip"
-                      aria-hidden
-                      className="absolute inset-0 rounded-full bg-gold"
-                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 32 }}
-                    />
-                  )}
-                  <span className="relative">{chip.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </Reveal>
-
-        <motion.ul layout className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {shown.map((person, i) => (
-              <motion.li
-                key={person.name}
-                layout={!reduce}
-                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.55, delay: reduce ? 0 : Math.min(i, 8) * 0.035, ease }}
-              >
+      <ul className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
+          {people.map((person, i) => (
+            <li key={person.name}>
                 <Reveal delay={(i % 5) * 0.06} y={24}>
                   <figure className="group relative aspect-4/5 overflow-hidden rounded-3xl bg-mist">
                     <Image
@@ -109,11 +60,9 @@ export function Team({ t }: { t: About["team"] }) {
                     </figcaption>
                   </figure>
                 </Reveal>
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </motion.ul>
-      </LayoutGroup>
+            </li>
+          ))}
+      </ul>
     </Section>
   );
 }

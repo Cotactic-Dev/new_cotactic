@@ -10,8 +10,6 @@ export type About = {
     eyebrow: string;
     heading: [string, string];
     blurb: string;
-    all: string;
-    filterLabel: string;
     stats: { value: string; label: string }[];
     groups: TeamGroup[];
   };
@@ -58,8 +56,6 @@ const th: About = {
     eyebrow: "ทีมของเรา",
     heading: ["ทีมงานผู้อยู่เบื้องหลัง", "ความสำเร็จ"],
     blurb: "ผู้เชี่ยวชาญแต่ละด้านที่ทำงานร่วมกันเป็นทีมเดียว ตั้งแต่วางกลยุทธ์ ยิงโฆษณา ทำคอนเทนต์ ไปจนถึงพัฒนาเว็บไซต์",
-    all: "ทั้งหมด",
-    filterLabel: "เลือกทีม",
     stats: [
       { value: "15", label: "ผู้เชี่ยวชาญ" },
       { value: "6", label: "ทีม" },
@@ -90,8 +86,6 @@ const en: About = {
     eyebrow: "Our people",
     heading: ["The team behind", "every result"],
     blurb: "Specialists who work as one team, from strategy and paid media to content and web development.",
-    all: "Everyone",
-    filterLabel: "Filter by team",
     stats: [
       { value: "15", label: "Specialists" },
       { value: "6", label: "Teams" },
