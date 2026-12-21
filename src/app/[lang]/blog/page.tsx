@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogIndex } from "@/components/blog/index-page";
 import { getBlog, hasLocale, localePath } from "@/content";
-import { getCategories, getPosts } from "@/lib/wp";
+import { getCategories, getPosts, summarise } from "@/lib/wp";
 import { BlogShell } from "./shell";
 
 export const revalidate = 300;
@@ -24,7 +24,7 @@ export default async function BlogPage({ params }: PageProps<"/[lang]/blog">) {
   const [posts, categories] = await Promise.all([getPosts(lang), getCategories(lang)]);
   return (
     <BlogShell locale={lang} page="/blog/">
-      <BlogIndex t={getBlog(lang)} locale={lang} posts={posts} categories={categories} active={null} />
+      <BlogIndex t={getBlog(lang)} posts={posts.map((p) => summarise(p, lang))} categories={categories} />
     </BlogShell>
   );
 }

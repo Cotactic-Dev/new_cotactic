@@ -1,5 +1,6 @@
 import snapshot from "@/content/blog/snapshot.json";
 import type { Locale } from "@/content/types";
+import { formatDate, type PostSummary } from "./blog-format";
 
 /**
  * Blog data from WordPress (the CMS that stays at cotactic.com).
@@ -28,6 +29,8 @@ export type Post = {
 };
 
 type RawPost = (typeof snapshot)["th"]["posts"][number];
+
+export type { PostSummary };
 
 const API = process.env.WP_API_URL?.replace(/\/$/, "");
 const REVALIDATE = 300;
@@ -117,6 +120,17 @@ export async function getPost(locale: Locale, slug: string): Promise<Post | null
   return raw ? normalise(raw, categories, locale) : null;
 }
 
-export function formatDate(iso: string, locale: Locale) {
-  return new Intl.DateTimeFormat(locale === "th" ? "th-TH" : "en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(iso));
+/** Card data for client lists (no article HTML). */
+export function summarise(post: Post, locale: Locale): PostSummary {
+  return {
+    id: post.id,
+    href: `${locale === "th" ? "" : "/en"}/blog/${post.slug}/`,
+    title: post.title,
+    excerpt: post.excerpt,
+    date: post.date,
+    dateLabel: formatDate(post.date, locale),
+    readMinutes: post.readMinutes,
+    category: post.category && { slug: post.category.slug, name: post.category.name },
+    cover: post.cover,
+  };
 }

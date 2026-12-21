@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Article } from "@/components/blog/article";
 import { getBlog, hasLocale, localePath, locales } from "@/content";
-import { getPost, getPosts } from "@/lib/wp";
+import { getPost, getPosts, summarise } from "@/lib/wp";
 import { BlogShell } from "../shell";
 
 export const revalidate = 300;
@@ -34,7 +34,7 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/blog/[s
   const related = pool.filter((p) => p.id !== post.id).slice(0, 3);
   return (
     <BlogShell locale={lang} page="/blog/">
-      <Article post={post} related={related} t={getBlog(lang)} locale={lang} />
+      <Article post={post} summary={summarise(post, lang)} related={related.map((p) => summarise(p, lang))} t={getBlog(lang)} locale={lang} />
     </BlogShell>
   );
 }

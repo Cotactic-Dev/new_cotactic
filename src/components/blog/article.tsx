@@ -4,12 +4,13 @@ import Link from "next/link";
 import { Reveal } from "@/components/shared/reveal";
 import { localePath } from "@/content";
 import type { BlogCopy, Locale } from "@/content/types";
+import type { PostSummary } from "@/lib/blog-format";
 import type { Post } from "@/lib/wp";
 import { ReadingProgress, Share, Toc } from "./article-tools";
 import { PostGrid, PostMeta } from "./cards";
 
 /** One article: navy header, cover overlapping onto paper, sticky contents + share beside the body, related posts. */
-export function Article({ post, related, t, locale }: { post: Post; related: Post[]; t: BlogCopy; locale: Locale }) {
+export function Article({ post, summary, related, t, locale }: { post: Post; summary: PostSummary; related: PostSummary[]; t: BlogCopy; locale: Locale }) {
   return (
     <>
       <ReadingProgress />
@@ -20,7 +21,7 @@ export function Article({ post, related, t, locale }: { post: Post; related: Pos
               <ArrowLeft aria-hidden className="size-4" />{t.back}
             </Link>
           </Reveal>
-          <Reveal delay={0.05}><PostMeta post={post} t={t} locale={locale} tone="dark" /></Reveal>
+          <Reveal delay={0.05}><PostMeta post={summary} t={t} tone="dark" /></Reveal>
           <Reveal delay={0.1}>
             <h1 className="mt-5 font-sans text-[clamp(2rem,4.4vw,3.75rem)] normal-case leading-[1.15] font-semibold text-balance">{post.title}</h1>
           </Reveal>
@@ -65,7 +66,7 @@ export function Article({ post, related, t, locale }: { post: Post; related: Pos
         <section aria-labelledby="related-title" className="bg-mist py-20 lg:py-24">
           <div className="container-page">
             <h2 id="related-title" className="mb-10 font-sans normal-case text-[clamp(1.75rem,3vw,2.5rem)] font-semibold text-ink">{t.related}</h2>
-            <PostGrid posts={related} t={t} locale={locale} />
+            <PostGrid posts={related} t={t} />
           </div>
         </section>
       )}
