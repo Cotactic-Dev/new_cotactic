@@ -5,7 +5,9 @@
   position: relative;
   height: clamp(16rem, min(30vw, 46svh), 27rem);
   perspective: 1400px;
-  overflow: hidden;
+  /* Clip sideways only: edge cards grow taller than the stage and must not be cut flat top/bottom. */
+  overflow-x: clip;
+  overflow-y: visible;
 }
 .card {
   position: absolute;
@@ -15,6 +17,7 @@
   width: calc(var(--h0, 130px) * var(--k));
   transform: translate(-50%, -50%) translateX(var(--x, 0px)) rotateY(var(--ry, 0deg)) scale(var(--s, 1));
   filter: blur(var(--blur, 0px));
+  opacity: var(--o, 1);
   will-change: transform;
 }
 .card[data-off] { visibility: hidden; }

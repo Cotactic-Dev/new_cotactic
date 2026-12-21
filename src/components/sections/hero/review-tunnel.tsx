@@ -53,7 +53,7 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
       if (t > total / 2) t -= total;
       if (t < -total / 2) t += total;
       const off = Math.abs(t);
-      if (off > EDGE + 0.25) {
+      if (off > EDGE + 0.3) {
         card.toggleAttribute("data-off", true);
         return;
       }
@@ -62,7 +62,10 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
       card.style.setProperty("--x", `${a * Math.tan(t)}px`);
       card.style.setProperty("--s", `${sec * sec}`);
       card.style.setProperty("--ry", `${-t * 34}deg`);
-      card.style.setProperty("--blur", `${Math.max(0, off - 0.6) * 9}px`);
+      card.style.setProperty("--blur", `${Math.max(0, off - 0.55) * 14}px`);
+      // Soft fade into the page at the far edges instead of a hard cut.
+      const fade = Math.min(1, Math.max(0, (off - 0.72) / 0.4));
+      card.style.setProperty("--o", `${1 - fade * fade * (3 - 2 * fade)}`);
     });
   });
 
