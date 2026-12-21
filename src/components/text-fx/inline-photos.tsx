@@ -44,18 +44,33 @@ export function InlinePlatformPills({ parts, as: Tag = "p", className }: Props) 
       >
         {chunks.map((part, i) => {
           if ("platform" in part) {
-            const Icon = icons[part.platform];
-            const reveal = nextReveal();
+            // Consecutive platform pills render as one unbreakable group (rendered at the first pill).
+            if (i > 0 && "platform" in chunks[i - 1]) return null;
+            const run: PlatformKey[] = [];
+            for (let k = i; k < chunks.length; k++) {
+              const next = chunks[k];
+              if (!("platform" in next)) break;
+              run.push(next.platform);
+            }
             return (
               <Fragment key={i}>
                 {i > 0 && " "}
-                <span
-                  className="inline-flex h-[0.8em] min-w-[1.1em] items-center justify-center rounded-full bg-navy align-middle text-white"
-                  style={{ transform: `scale(${reveal})`, opacity: `calc(0.2 + 0.8 * ${reveal})` }}
-                >
-                  {Icon ? <Icon size="0.48em" /> : (
-                    <span className="px-2 font-sans text-[0.32em] uppercase">{part.platform}</span>
-                  )}
+                <span className="inline-flex items-center gap-[0.22em] whitespace-nowrap align-middle">
+                  {run.map((platform) => {
+                    const Icon = icons[platform];
+                    const reveal = nextReveal();
+                    return (
+                      <span
+                        key={platform}
+                        className="inline-flex h-[0.8em] min-w-[1.1em] items-center justify-center rounded-full bg-navy text-white"
+                        style={{ transform: `scale(${reveal})`, opacity: `calc(0.2 + 0.8 * ${reveal})` }}
+                      >
+                        {Icon ? <Icon size="0.48em" /> : (
+                          <span className="px-2 font-sans text-[0.32em] uppercase">{platform}</span>
+                        )}
+                      </span>
+                    );
+                  })}
                 </span>
               </Fragment>
             );
