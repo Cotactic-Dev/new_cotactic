@@ -62,11 +62,14 @@ export function PostCard({ post, t }: { post: PostSummary; t: BlogCopy }) {
 export function FeaturedPost({ post, t }: { post: PostSummary; t: BlogCopy }) {
   return (
     <Link href={post.href} className={cn(card, "lg:grid lg:grid-cols-12")}>
-      <Cover post={post} sizes="(min-width: 1024px) 760px, 92vw" className="lg:col-span-7 lg:aspect-auto lg:min-h-[26rem]" />
-      <div className="flex flex-col p-6 lg:col-span-5 lg:p-10">
+      {/* Cover keeps its 1200:630 ratio (no cropping); if the text runs taller, the cell fills with navy like the covers. */}
+      <div className="grid place-items-center bg-navy lg:col-span-7">
+        <Cover post={post} sizes="(min-width: 1024px) 760px, 92vw" className="w-full" />
+      </div>
+      <div className="flex flex-col p-6 lg:col-span-5 lg:p-8 xl:p-10">
         <PostMeta post={post} t={t} />
         <h2 className="mt-4 font-sans text-[clamp(1.5rem,2.4vw,2.125rem)] leading-tight font-semibold normal-case text-ink">{post.title}</h2>
-        <p className="mt-4 line-clamp-4 leading-relaxed text-stone">{post.excerpt}</p>
+        <p className="mt-4 line-clamp-4 leading-relaxed text-stone lg:line-clamp-3">{post.excerpt}</p>
         <span className="btn-ink mt-auto self-start max-lg:mt-8">{t.read}</span>
       </div>
     </Link>
