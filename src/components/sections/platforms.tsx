@@ -39,20 +39,22 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
               <div className={index % 2 ? "lg:order-last" : undefined}>
                 <Reveal><SweepHeading lead={lead} rest={rest} /></Reveal>
                 <Reveal delay={0.1}><p className="mt-5 max-w-[45ch] text-fog lg:text-lg">{blurb}</p></Reveal>
-                <Reveal delay={0.2}>
                 <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white">
-                  {items.map(({ title, href }) => (
+                  {items.map(({ title, href }, j) => (
                     <li key={title}>
+                      <Reveal delay={0.25 + j * 0.08} y={16}>
                       <a {...serviceLink(href)} className="inline-flex items-center gap-1 border-b border-line-dark py-1 hover:border-gold">
                         {title}
                         <ArrowUpRight aria-hidden className="size-4" />
                       </a>
+                      </Reveal>
                     </li>
                   ))}
                 </ul>
-                </Reveal>
               </div>
-              <ServicePanel services={items} />
+              <Reveal delay={0.15} y={48} className="w-full">
+                <ServicePanel services={items} />
+              </Reveal>
             </ServiceRow>
           );
         })}

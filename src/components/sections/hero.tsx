@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Section } from "@/components/shared/section";
@@ -39,10 +38,10 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
         </div>
       </div>
 
-      {/* Brand reveal: the photo contracts into the COTACTIC wordmark. */}
+      {/* Brand reveal: a solid gold→white fill contracts into the COTACTIC wordmark (no photo). */}
       <PhotoScene
         kicker={t.kicker}
-        photo={<Image src={t.image.src} alt={t.image.alt} fill sizes="100vw" className="object-cover" />}
+        photo={<div className="size-full bg-[linear-gradient(115deg,var(--gold)_0%,var(--gold)_35%,var(--paper)_100%)]" />}
         reveal={
           <div className="container-page">
             <p className="eyebrow text-white/85">{t.revealEyebrow}</p>

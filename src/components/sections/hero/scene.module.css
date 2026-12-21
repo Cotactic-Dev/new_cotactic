@@ -20,27 +20,6 @@
   mask-position: center;
 }
 .image { position: absolute; inset: 0; }
-/* Navy veil keeps the photo from overpowering the page (user: photo too loud). */
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--navy);
-  opacity: 0.1;
-  pointer-events: none;
-}
-/* Readability: once the photo lives inside the letters, a paper wash turns the word into a light,
-   solid-reading COTACTIC with the photo as texture (busy colours alone break the letterforms). */
-.photo::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: var(--paper);
-  opacity: 0.55;
-  pointer-events: none;
-}
 .reveal {
   margin-top: 4rem;
   padding-top: 3rem;
@@ -101,8 +80,6 @@
     transform: translateY(calc(30px * (1 - var(--enter))));
     pointer-events: none;
   }
-  .photo::after { opacity: var(--veil); }
-  .photo::before { opacity: var(--tint); }
   .progress {
     display: block;
     position: absolute;

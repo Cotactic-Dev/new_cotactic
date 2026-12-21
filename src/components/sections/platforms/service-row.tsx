@@ -4,23 +4,12 @@ import { motion, useInView } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-export function ServiceRow({ index, children }: { index: number; children: ReactNode }) {
-  const ref = useRef<HTMLLIElement>(null);
-  const visible = useInView(ref, { once: true, amount: 0.4 });
-  const reduced = usePrefersReducedMotion();
-
+/** One service group: plain grid row. Its pieces fade in up on their own (Reveal in platforms.tsx). */
+export function ServiceRow({ children }: { index?: number; children: ReactNode }) {
   return (
-    <motion.li
-      ref={ref}
-      initial={{ opacity: 1, y: 0 }}
-      animate={visible || reduced ? { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } } : { opacity: 0, y: 24, filter: "blur(12px)" }}
-      transition={visible && !reduced
-        ? { duration: 0.65, delay: Math.min(index, 4) * 0.06, ease: [0.16, 1, 0.3, 1] }
-        : { duration: 0 }}
-      className="grid items-center gap-9 lg:grid-cols-2 lg:gap-16 focus-within:opacity-100! focus-within:transform-none! motion-reduce:opacity-100! motion-reduce:transform-none!"
-    >
+    <li className="grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
       {children}
-    </motion.li>
+    </li>
   );
 }
 

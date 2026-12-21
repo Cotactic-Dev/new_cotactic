@@ -12,7 +12,8 @@ const STEM_X = 0.8354;
 const STEM_W = 0.0292;
 
 /**
- * Ellis-style hero (lg+, motion allowed): opens on the full-bleed photo with the copy on top and no
+* Ellis-style brand reveal (lg+, motion allowed): opens on the full-bleed fill (now a solid gold→white
+ * gradient, no photo) with no
  * wordmark in sight. Scrolling contracts the photo into the COTACTIC letters: the mask starts zoomed
  * so far into the I stem that it covers the screen, then shrinks to the resting wordmark while the
  * focal point slides from the stem to the word's centre. Only mask size/position move; the photo stays.
@@ -56,9 +57,6 @@ export function PhotoScene({ kicker, photo, children, reveal }: SceneProps) {
   const fullBleed = useTransform(progress, [0.18, 0.42], [1, 0]);
   const exit = useTransform(progress, [0, 0.16], [0, 1]);
   const visibility = useTransform(exit, (value) => (value === 1 ? "hidden" : "visible"));
-  // Navy veil: heavy while copy sits on the photo, light once the photo lives inside the letters.
-  const veil = useTransform(progress, [0, 0.2, 0.6, 0.85], [0.62, 0.45, 0.3, 0]);
-  const tint = useTransform(progress, [0.45, 0.85], [0, 0.55]);
   const scale = useTransform(progress, [0, 0.25], [1.06, 1]);
   const enter = useTransform(progress, [0.8, 0.98], [0, 1]);
 
@@ -67,7 +65,7 @@ export function PhotoScene({ kicker, photo, children, reveal }: SceneProps) {
       <motion.div
         ref={frame}
         className={styles.frame}
-        style={{ "--exit": exit, "--enter": enter, "--veil": veil, "--tint": tint, "--copy-visibility": visibility } as MotionStyle}
+        style={{ "--exit": exit, "--enter": enter, "--copy-visibility": visibility } as MotionStyle}
       >
         <motion.div className={styles.photo} style={{ "--ms": ms, "--mx": mx, "--my": my, "--fb": fullBleed } as MotionStyle}>
           <motion.div className={styles.image} style={{ scale }}>{photo}</motion.div>
