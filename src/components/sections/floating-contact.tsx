@@ -1,6 +1,6 @@
 import type { SectionProps } from "@/content/types";
+import { ContactMenu } from "./floating-contact/contact-menu";
 
-/** STUB — ticket C2. */
-export function FloatingContact({ t }: SectionProps<"floating">) {
-  return <span className="sr-only">{t.label}</span>;
+export function FloatingContact({ t, locale }: SectionProps<"floating">) {
+  return <ContactMenu t={t} locale={locale} />;
 }
