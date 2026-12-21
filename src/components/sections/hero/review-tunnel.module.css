@@ -1,0 +1,35 @@
+/* Concave "tunnel" carousel (reference: horizonx.so hero). Viewer sits inside a cylinder of cards:
+   centre cards are far (small), edge cards close (large). JS sets each card's angle in --a. */
+.stage {
+  --r: 1150px;     /* cylinder radius */
+  --shift: 700px;  /* pushes the cylinder towards the viewer so we stand inside it */
+  --w: 220px;
+  --h: 184px;
+  position: relative;
+  height: clamp(14rem, min(30vw, 42svh), 26rem);
+  perspective: 900px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+}
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--shift));
+}
+.card {
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: calc(var(--w) / -2);
+  top: calc(var(--h) / -2);
+  transform: rotateY(var(--a, 0deg)) translateZ(calc(var(--r) * -1));
+  backface-visibility: hidden;
+}
+.card[data-off] { visibility: hidden; }
+
+@media (width < 64rem) {
+  .stage { --r: 640px; --shift: 380px; --w: 180px; --h: 150px; perspective: 520px; }
+}
