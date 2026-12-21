@@ -1,0 +1,57 @@
+"use client";
+
+import { useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { graphemes } from "@/lib/split-text";
+import { cn } from "@/lib/utils";
+
+type Props = {
+  value: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  className?: string;
+};
+
+export function NumberRoll({ value, decimals = 0, prefix = "", suffix = "", className }: Props) {
+  const root = useRef<HTMLSpanElement>(null);
+  const visible = useInView(root, { once: true, amount: 0.4 });
+  const reduced = useReducedMotion();
+  const formatted = value.toFixed(decimals);
+
+  // The underlying transform always holds the final digit, including before hydration.
+  useEffect(() => {
+    if (!visible || reduced || !root.current) return;
+    const strips = root.current.querySelectorAll<HTMLElement>("[data-digit]");
+    const animations = Array.from(strips, (strip, index) =>
+      strip.animate([{ transform: "translateY(0)" }, { transform: strip.style.transform }], {
+        duration: 1150,
+        delay: (strips.length - index - 1) * 55,
+        easing: "cubic-bezier(0.16,1,0.3,1)",
+        fill: "backwards",
+      }),
+    );
+    return () => animations.forEach((animation) => animation.cancel());
+  }, [visible, reduced, formatted]);
+
+  return (
+    <span ref={root} className={cn("inline-block tabular-nums", className)}>
+      <span className="sr-only">{prefix}{formatted}{suffix}</span>
+      <span aria-hidden className="flex leading-none">
+        {prefix}
+        {graphemes(formatted).map((char, index) =>
+          /[0-9]/.test(char) ? (
+            <span key={index} className="h-[1em] overflow-hidden text-center">
+              <span data-digit className="block" style={{ transform: `translateY(-${char}em)` }}>
+                {Array.from({ length: 10 }, (_, digit) => (
+                  <span key={digit} className="block h-[1em]">{digit}</span>
+                ))}
+              </span>
+            </span>
+          ) : char,
+        )}
+        <span className="text-gold">{suffix}</span>
+      </span>
+    </span>
+  );
+}
