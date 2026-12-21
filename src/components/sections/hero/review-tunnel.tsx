@@ -131,6 +131,7 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
       });
 
       let a = 1;
+      let edge = EDGE;
       let h0 = 1;
       let dirty = true;
       const resize = () => {
@@ -142,10 +143,12 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         camera.top = ch / 2;
         camera.bottom = -ch / 2;
         camera.updateProjectionMatrix();
-        a = w / 2 / Math.tan(EDGE);
+        // Flatter curve on narrow screens: full EDGE stretches the side walls into smears on a phone.
+        edge = w < 640 ? 0.78 : w < 1024 ? 0.95 : EDGE;
+        a = w / 2 / Math.tan(edge);
         // Centre cards ≈ 1/3 of the stage: edge walls (≈4.4×) overflow it like the reference.
         // Narrow screens get proportionally bigger cards, or the centre shrinks to thumbnails.
-        const share = w < 640 ? 0.3 : w < 1024 ? 0.16 : 0.11;
+        const share = w < 640 ? 0.36 : w < 1024 ? 0.16 : 0.11;
         h0 = Math.max(64, Math.min(w * share, h / 3));
         dirty = true;
       };
@@ -230,10 +233,11 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
           let t = (centre + offset) % total;
           if (t > total / 2) t -= total;
           if (t < -total / 2) t += total;
-          mesh.visible = Math.abs(t) - spans[i] / 2 < EDGE * 1.25;
+          mesh.visible = Math.abs(t) - spans[i] / 2 < edge * 1.25;
           material.uniforms.uT0.value = t;
           material.uniforms.uSpan.value = spans[i];
           material.uniforms.uA.value = a;
+          material.uniforms.uEdge.value = edge;
           material.uniforms.uH0.value = h0;
           material.uniforms.uSize.value.set(widths[i] * h0, h0);
           material.uniforms.uTilt.value = tilt;

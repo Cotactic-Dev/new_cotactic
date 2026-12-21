@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Lightbulb, Megaphone, Search, TrendingUp, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
@@ -16,18 +16,17 @@ type Props = {
   services: Home["platforms"];
 };
 
-const groupIcons: LucideIcon[] = [Megaphone, Search, TrendingUp, Lightbulb];
 const channels = ["Facebook", "Google", "TikTok", "LINE", "YouTube", "Instagram"];
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
  * Desktop services mega-menu (layout after horizonx.so's Tools panel):
- * group tabs left, featured service card centre, numbered service list right, channel chips + CTA below.
+ * numbered service list left, featured image centre, service details right, channel chips + CTA below.
  * Opens on hover or click; Escape / outside click closes. Rendered in a portal because the nav pill clips overflow.
  */
 export function ServicesMenu({ label, href, copy, services }: Props) {
   const [open, setOpen] = useState(false);
-  const [group, setGroup] = useState(0);
+  const [pick, setPick] = useState(0);
   const [mounted, setMounted] = useState(false);
   const closeTimer = useRef<number | undefined>(undefined);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -63,9 +62,9 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
     closeTimer.current = window.setTimeout(() => setOpen(false), 160);
   };
 
-  const active = services.groups[group];
-  const items = active.services.map((index) => services.services[index]);
-  const featured = items[0];
+  const items = copy.items.map((index) => services.services[index]).filter(Boolean);
+  const featured = items[pick] ?? items[0];
+  const link = (target: string) => (target === "#" ? href : target);
 
   const panel = (
     <AnimatePresence>
@@ -82,85 +81,74 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
           transition={{ duration: reduce ? 0.15 : 0.45, ease }}
           className="fixed inset-x-4 top-[5.25rem] z-[60] mx-auto hidden max-w-[1200px] origin-top rounded-[2rem] bg-paper p-6 text-ink shadow-[0_30px_80px_rgb(4_25_54/.35)] lg:block"
         >
-          <div className="grid grid-cols-[14rem_1fr_22rem] gap-6">
-            {/* Groups */}
-            <ul className="flex flex-col gap-1" role="tablist" aria-orientation="vertical">
-              {services.groups.map((item, index) => {
-                const Icon = groupIcons[index] ?? Lightbulb;
-                const selected = index === group;
+          <div className="grid grid-cols-[17rem_1fr_19rem] gap-6">
+            {/* Services: hover or focus previews, click opens the service page. */}
+            <ol className="flex flex-col">
+              {items.map((item, index) => {
+                const selected = index === pick;
                 return (
-                  <li key={item.lead}>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onPointerEnter={() => setGroup(index)}
-                      onFocus={() => setGroup(index)}
-                      onClick={() => setGroup(index)}
+                  <li key={item.title}>
+                    <a
+                      href={link(item.href)}
+                      onPointerEnter={() => setPick(index)}
+                      onFocus={() => setPick(index)}
+                      onClick={() => setOpen(false)}
                       className={cn(
-                        "flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left text-[0.95rem] leading-snug transition-colors duration-300",
+                        "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-300",
                         selected ? "bg-mist text-ink" : "text-ink/70 hover:text-ink",
                       )}
                     >
-                      <Icon aria-hidden className={cn("size-5 shrink-0", selected ? "text-navy" : "text-stone")} strokeWidth={1.6} />
-                      <span>
-                        <span className="font-semibold">{item.lead}</span> {item.rest}
-                      </span>
-                    </button>
+                      <span className="w-6 text-xs text-stone tabular-nums">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="flex-1 font-semibold">{item.title}</span>
+                      <ChevronRight aria-hidden className={cn("size-4 transition-[opacity,translate] duration-300", selected ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0")} />
+                    </a>
                   </li>
                 );
               })}
-            </ul>
-
-            {/* Featured */}
-            <div className="min-w-0">
-              <div className="mb-4">
-                <p className="font-display text-2xl uppercase">{active.lead} <span className="text-stone">{active.rest}</span></p>
-                <p className="mt-1 text-sm text-ink/70">{active.blurb}</p>
-              </div>
-              <AnimatePresence mode="wait" initial={false}>
-                <motion.a
-                  key={featured.title}
-                  href={featured.href === "#" ? href : featured.href}
-                  onClick={() => setOpen(false)}
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35, ease }}
-                  className="group relative block aspect-[16/9] overflow-hidden rounded-3xl bg-mist"
-                >
-                  <Image {...featured.image} alt={featured.image.alt} sizes="560px"
-                    className="absolute inset-0 size-full object-contain p-6 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]" />
-                  <span className="absolute top-4 left-4 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium shadow-sm">{copy.featured}</span>
-                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 via-navy/40 to-transparent px-6 pt-16 pb-5 text-white">
-                    <span className="block text-xl font-semibold">{featured.title}</span>
-                    <span className="mt-1 block text-sm text-white/75">{featured.tags.join(" · ")}</span>
-                  </span>
-                </motion.a>
-              </AnimatePresence>
-            </div>
-
-            {/* Service list */}
-            <ol className="flex flex-col gap-2 self-end">
-              {items.map((item, index) => (
-                <li key={item.title}>
-                  <a
-                    href={item.href === "#" ? href : item.href}
-                    onClick={() => setOpen(false)}
-                    className="group flex items-center gap-4 rounded-2xl p-2 pr-3 transition-colors duration-300 hover:bg-mist"
-                  >
-                    <span className="w-6 text-sm text-stone tabular-nums">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="grid h-16 w-20 shrink-0 place-items-center overflow-hidden rounded-xl bg-mist">
-                      <Image {...item.image} alt="" sizes="80px" className="size-full object-contain p-1.5" />
-                    </span>
-                    <span className="min-w-0">
-                      <span className="block truncate font-semibold">{item.title}</span>
-                      <span className="block truncate text-sm text-stone">{item.tags.slice(0, 2).join(" · ")}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
             </ol>
+
+            {/* Featured image */}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.a
+                key={featured.title}
+                href={link(featured.href)}
+                onClick={() => setOpen(false)}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease }}
+                className="group relative block min-h-full overflow-hidden rounded-3xl bg-mist"
+              >
+                <Image {...featured.image} alt={featured.image.alt} sizes="520px"
+                  className="absolute inset-0 size-full object-contain p-8 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]" />
+                <span className="absolute top-4 left-4 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium shadow-sm">{copy.featured}</span>
+              </motion.a>
+            </AnimatePresence>
+
+            {/* Details */}
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={featured.title}
+                initial={reduce ? { opacity: 0 } : { opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, ease }}
+                className="flex flex-col py-2"
+              >
+                <p className="text-2xl leading-snug font-semibold">{featured.title}</p>
+                <p className="mt-3 text-[0.95rem] leading-relaxed text-ink/75">{featured.body}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {featured.tags.map((tag) => (
+                    <li key={tag} className="rounded-full border border-line px-3 py-1 text-sm text-ink/80">{tag}</li>
+                  ))}
+                </ul>
+                <a href={link(featured.href)} onClick={() => setOpen(false)}
+                  className="group mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-navy">
+                  <span className="border-b border-current pb-0.5">{copy.view}</span>
+                  <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           {/* Footer row */}

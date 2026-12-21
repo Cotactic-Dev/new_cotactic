@@ -36,7 +36,8 @@ export type Home = {
   nav: {
     /** `menu: true` turns that link into the services mega-menu trigger (desktop). */
     links: (Link & { menu?: true })[];
-    servicesMenu: { featured: string; channels: string; all: Link };
+    /** `items` = indexes into platforms.services, in menu order (the 8 services cotactic.com lists). */
+    servicesMenu: { items: number[]; view: string; featured: string; channels: string; all: Link };
     cta: Link;
     langLabel: string; // aria-label for the TH/EN switch
     menuLabel: string;
