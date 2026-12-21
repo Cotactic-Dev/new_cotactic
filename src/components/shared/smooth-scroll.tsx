@@ -1,0 +1,44 @@
+"use client";
+
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
+import { useEffect } from "react";
+
+/**
+ * Weighted wheel/trackpad scrolling (Lenis). The window still scrolls natively underneath,
+ * so `position: sticky` and Motion's `useScroll` keep working unchanged.
+ *
+ * - Touch keeps the platform's own scrolling (syncTouch off).
+ * - Disabled entirely for prefers-reduced-motion.
+ * - Anchor links are smoothed and honour each target's `scroll-margin-top`.
+ * - autoToggle pauses Lenis while the page sets `overflow: hidden` (e.g. the mobile menu).
+ */
+export function SmoothScroll() {
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lenis: Lenis | null = null;
+
+    const start = () => {
+      lenis?.destroy();
+      lenis = reduce.matches
+        ? null
+        : new Lenis({
+            lerp: 0.085, // lower = heavier glide (default 0.1)
+            wheelMultiplier: 0.9,
+            syncTouch: false,
+            anchors: true,
+            autoToggle: true,
+            autoRaf: true,
+          });
+    };
+
+    start();
+    reduce.addEventListener("change", start);
+    return () => {
+      reduce.removeEventListener("change", start);
+      lenis?.destroy();
+    };
+  }, []);
+
+  return null;
+}

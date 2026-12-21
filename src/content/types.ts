@@ -1,0 +1,155 @@
+/**
+ * Content contract for the home page (lead-owned, read-only for builders).
+ *
+ * SEO heading outline (the only one allowed on the page):
+ *   h1  hero.h1                                  — exactly one per page
+ *   h2  each section's `heading`
+ *   h3  step titles, belief titles, case brands, article titles, testimonial names
+ * Eyebrows / kickers / captions are <p>. Wordmarks + decorative copies are aria-hidden.
+ *
+ * Every visible string comes from here. Two dictionaries with the same shape: home.th.ts, home.en.ts.
+ */
+
+export type Locale = "th" | "en";
+
+export type Img = { src: string; alt: string; width: number; height: number };
+export type Link = { label: string; href: string };
+
+/** A headline split into parts; `photo` parts render as inline photo pills (technique: inline photos). */
+export type RichPart = { text: string; tone?: "gold" | "muted" } | { photo: Img };
+
+export type Metric = {
+  /** Rendered with the number-roll: prefix + rolling digits + suffix. `value` is the target number. */
+  prefix?: string;
+  value: number;
+  /** decimals shown while rolling, e.g. 1 for 8.2 */
+  decimals?: number;
+  suffix?: string;
+  /** use instead of a number when the metric is not numeric (e.g. "TOP 1") */
+  text?: string;
+  label: string;
+  note: string;
+};
+
+export type Home = {
+  meta: { title: string; description: string; ogLocale: string };
+  nav: {
+    links: Link[];
+    cta: Link;
+    langLabel: string; // aria-label for the TH/EN switch
+    menuLabel: string;
+    closeLabel: string;
+  };
+  hero: {
+    /** The giant masked word. Decorative (aria-hidden); always Latin. */
+    maskWord: string;
+    image: Img;
+    kicker: string;
+    h1: string;
+    sub: string;
+    cta: Link;
+    scrollHint: string;
+    /** Caption shown when the photo has opened to full-bleed. */
+    revealEyebrow: string;
+    revealLine: string;
+  };
+  about: {
+    eyebrow: string;
+    heading: string;
+    /** Big statement under the h2 with inline photo pills. */
+    statement: RichPart[];
+    /** Read with the scroll-lit effect (word by word). */
+    paragraphs: string[];
+    /** Phrases inside `paragraphs` to tint gold when lit (matched as substrings). */
+    highlights: string[];
+    cta: Link;
+    mediaLabel: string;
+    media: Img[];
+  };
+  platforms: {
+    eyebrow: string;
+    heading: string;
+    quote: string;
+    /** Kinetic rows. Each row is a list of platform keys + words. */
+    rows: { items: ({ word: string } | { platform: PlatformKey })[]; direction: 1 | -1; outlineIndex?: number }[];
+  };
+  process: {
+    eyebrow: string;
+    heading: string;
+    steps: { title: string; body: string; latin: string }[];
+    cta: Link;
+  };
+  beliefs: {
+    eyebrow: string;
+    heading: string;
+    /** Outline-fill statement lines (fills as you scroll). */
+    statement: string[];
+    items: { title: string; body: string }[];
+    closingHeading: string;
+    closingBody: string;
+  };
+  results: {
+    eyebrow: string;
+    heading: string;
+    tag: string;
+    objectiveLabel: string;
+    channelLabel: string;
+    cases: { brand: string; logo: Img; objective: string; channels: string; metrics: Metric[] }[];
+    stats: Metric[];
+    pull: { line1: string; line2: string };
+    ctaPrimary: Link;
+    ctaSecondary: Link;
+  };
+  clients: {
+    eyebrow: string;
+    heading: string;
+    logos: Img[];
+  };
+  insights: {
+    eyebrow: string;
+    heading: string;
+    sub: string;
+    posts: { title: string; excerpt: string; date: string; category: string; readTime: string; href: string; image: Img }[];
+    more: Link;
+  };
+  testimonials: {
+    eyebrow: string;
+    heading: string;
+    items: { name: string; quote: string; logo: Img }[];
+  };
+  contact: {
+    eyebrow: string;
+    heading: string;
+    /** Big variable-weight line (weight-wave / text-pressure). */
+    display: string;
+    body: string;
+    form: {
+      goalLabel: string;
+      goalPlaceholder: string;
+      goals: string[];
+      nameLabel: string;
+      phoneLabel: string;
+      emailLabel: string;
+      companyLabel: string;
+      consent: string;
+      submit: string;
+      privacy: string;
+      demoNote: string; // shown after the (UI-only) submit
+    };
+    phoneLabel: string;
+    lineLabel: string;
+  };
+  footer: {
+    blurb: string;
+    columns: { heading: string; links: Link[] }[];
+    addressHeading: string;
+    copyright: string;
+    legal: Link[];
+  };
+  floating: { label: string; phone: string; line: string };
+};
+
+export type PlatformKey = "facebook" | "instagram" | "google" | "youtube" | "tiktok" | "line" | "linkedin" | "x";
+
+/** Props every section component receives. */
+export type SectionProps<K extends keyof Home> = { t: Home[K]; locale: Locale };

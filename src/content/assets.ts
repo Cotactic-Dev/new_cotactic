@@ -1,0 +1,93 @@
+/** Shared image assets (paths + intrinsic sizes). Lead-owned. Logo alts are brand names, same in TH/EN. */
+import type { Img } from "./types";
+
+export const logoWhite: Img = { src: "/images/brand/cotactic-logo-white.webp", alt: "Cotactic Media", width: 725, height: 161 };
+
+export const heroPhoto = { src: "/images/hero/studio.webp", width: 2560, height: 1709 };
+
+export const team = {
+  villa: { src: "/images/team/team-villa.webp", width: 1600, height: 900 },
+  beach: { src: "/images/team/team-beach.webp", width: 1600, height: 900 },
+  office: { src: "/images/team/team-office.webp", width: 1600, height: 1200 },
+  kitchen: { src: "/images/team/team-kitchen.webp", width: 1600, height: 1200 },
+};
+
+export const media: Img[] = [
+  { src: "/images/media/9.webp", alt: "Bangkok Post", width: 300, height: 300 },
+  { src: "/images/media/5.webp", alt: "Thairath Online", width: 1600, height: 670 },
+  { src: "/images/media/1.webp", alt: "Post Today", width: 452, height: 193 },
+  { src: "/images/media/2.webp", alt: "MThai", width: 374, height: 138 },
+  { src: "/images/media/8.webp", alt: "MGR Online", width: 63, height: 30 },
+  { src: "/images/media/6.webp", alt: "Marketing Oops!", width: 173, height: 87 },
+  { src: "/images/media/4.webp", alt: "Marketeer", width: 192, height: 192 },
+  { src: "/images/media/7.webp", alt: "Smart SME", width: 500, height: 508 },
+  { src: "/images/media/3.webp", alt: "Brand Buffet", width: 426, height: 142 },
+  { src: "/images/media/10.webp", alt: "DesignRush — Top Digital Marketing Agencies", width: 202, height: 214 },
+];
+
+export const clients: Img[] = [
+  { src: "/images/clients/01-dayly.webp", alt: "Dayly", width: 144, height: 144 },
+  { src: "/images/clients/02-dld.webp", alt: "DLD", width: 145, height: 145 },
+  { src: "/images/clients/03-ctek.webp", alt: "CTEK", width: 159, height: 158 },
+  { src: "/images/clients/04-drive-car-rental.webp", alt: "Drive Car Rental", width: 145, height: 144 },
+  { src: "/images/clients/05-egg.webp", alt: "EGG Digital", width: 145, height: 145 },
+  { src: "/images/clients/06-globish.webp", alt: "Globish", width: 159, height: 158 },
+  { src: "/images/clients/07-gb-kids.webp", alt: "GB Kids", width: 145, height: 145 },
+  { src: "/images/clients/08-live-healthy.webp", alt: "Live Healthy", width: 145, height: 145 },
+  { src: "/images/clients/09-ditto.webp", alt: "Ditto", width: 158, height: 158 },
+  { src: "/images/clients/10-aira.webp", alt: "AIRA", width: 148, height: 74 },
+  { src: "/images/clients/11-mercedes-benz.webp", alt: "Mercedes-Benz", width: 163, height: 163 },
+  { src: "/images/clients/12-klass.webp", alt: "KLAAS", width: 174, height: 174 },
+  { src: "/images/clients/13-bigo-live.webp", alt: "BIGO LIVE", width: 109, height: 109 },
+  { src: "/images/clients/14-chococard.webp", alt: "Chococard", width: 145, height: 145 },
+  { src: "/images/clients/15-puentae.webp", alt: "Puentae", width: 159, height: 158 },
+  { src: "/images/clients/16-fdg_logo.webp", alt: "FDG", width: 145, height: 94 },
+  { src: "/images/clients/17-digital-ventures.webp", alt: "Digital Ventures", width: 144, height: 145 },
+  { src: "/images/clients/18-hatari-wireless.webp", alt: "Hatari Wireless", width: 173, height: 174 },
+  { src: "/images/clients/19-kooup.webp", alt: "Kooup", width: 127, height: 127 },
+  { src: "/images/clients/20-logo_spa_rgb_big_oficina.webp", alt: "Oficina SPA", width: 145, height: 87 },
+  { src: "/images/clients/21-central.webp", alt: "Central", width: 174, height: 174 },
+  { src: "/images/clients/22-pada.webp", alt: "PADA", width: 127, height: 126 },
+  { src: "/images/clients/23-ncr.webp", alt: "NCR", width: 145, height: 145 },
+  { src: "/images/clients/24-krungsri.webp", alt: "Krungsri", width: 158, height: 158 },
+  { src: "/images/clients/25-siamchaitent.webp", alt: "Siamchai Tent", width: 145, height: 145 },
+  { src: "/images/clients/26-preeda.webp", alt: "Preeda", width: 109, height: 109 },
+  { src: "/images/clients/27-ktc_logo.webp", alt: "KTC", width: 221, height: 174 },
+  { src: "/images/clients/28-rim-ping.webp", alt: "Rimping", width: 145, height: 144 },
+  { src: "/images/clients/29-smt.webp", alt: "SMT", width: 127, height: 127 },
+  { src: "/images/clients/30-holiday-inn.webp", alt: "Holiday Inn", width: 174, height: 174 },
+  { src: "/images/clients/31-tma.webp", alt: "TMA", width: 163, height: 163 },
+  { src: "/images/clients/32-tycoon.webp", alt: "Tycoon", width: 181, height: 181 },
+  { src: "/images/clients/33-pimalai.webp", alt: "Pimalai", width: 221, height: 221 },
+  { src: "/images/clients/34-weco.webp", alt: "WECO", width: 109, height: 108 },
+  { src: "/images/clients/35-unmelt.webp", alt: "Unmelt", width: 145, height: 145 },
+  { src: "/images/clients/37-worldibuy.webp", alt: "WORLDiBUY", width: 109, height: 109 },
+  { src: "/images/clients/39-sp.webp", alt: "SP", width: 143, height: 142 },
+  { src: "/images/clients/40-nissan.webp", alt: "Nissan", width: 174, height: 174 },
+  { src: "/images/clients/42-go-krabi.webp", alt: "Go Krabi", width: 556, height: 295 },
+  { src: "/images/clients/43-hypoxi.webp", alt: "HYPOXI", width: 578, height: 285 },
+  { src: "/images/clients/44-jetts-fitness.webp", alt: "Jetts Fitness", width: 463, height: 241 },
+  { src: "/images/clients/45-monowheel.webp", alt: "Monowheel", width: 578, height: 167 },
+  { src: "/images/clients/46-leandelish-2.webp", alt: "LeanDelish", width: 1464, height: 560 },
+];
+
+export const caseLogos = {
+  lpn: { src: "/images/cases/Group-1519-1.webp", alt: "L.P.N. Development", width: 320, height: 320 },
+  ditto: { src: "/images/cases/Group-1519-2.webp", alt: "Ditto", width: 320, height: 320 },
+  klaas: { src: "/images/cases/Group-1519-3.webp", alt: "KLAAS", width: 320, height: 321 },
+  jetts: { src: "/images/cases/Group-1519.webp", alt: "Jetts Fitness", width: 320, height: 320 },
+};
+
+export const testimonialLogos = {
+  "jetts-fitness": { src: "/images/testimonials/jetts-fitness.png", alt: "Jetts Fitness", width: 110, height: 110 },
+  "lh-bank": { src: "/images/testimonials/lh-bank.png", alt: "LH Bank", width: 190, height: 190 },
+  "chubb-life": { src: "/images/testimonials/chubb-life.png", alt: "Chubb Life", width: 189, height: 189 },
+  "aprtech": { src: "/images/testimonials/aprtech.png", alt: "APRTECH", width: 189, height: 189 },
+  "siamchai-tent": { src: "/images/testimonials/siamchai-tent.png", alt: "Siamchai Tent", width: 189, height: 189 },
+};
+
+export const articleImages = {
+  "marketing-kpi": { src: "/images/articles/marketing-kpi.webp", width: 1190, height: 630 },
+  "live-commerce": { src: "/images/articles/live-commerce.webp", width: 1200, height: 630 },
+  "mega-sale": { src: "/images/articles/mega-sale.webp", width: 1190, height: 630 },
+};

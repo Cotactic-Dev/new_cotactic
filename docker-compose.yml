@@ -1,0 +1,34 @@
+# Development only (next dev + hot reload). Production deploys to Vercel.
+#
+#   docker compose up -d          start  → http://localhost:3600
+#   docker compose logs -f web    follow logs
+#   docker compose down           stop
+#
+# Editing files under src/, public/, messages/ … reloads instantly — no rebuild.
+# Rebuild only after changing package.json / package-lock.json:
+#   docker compose up -d --build --renew-anon-volumes
+name: cotactic-home
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: cotactic-home-dev
+    container_name: cotactic-home-dev
+    ports:
+      - "3600:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Uncomment only if the repo is moved to a Windows drive (/mnt/c/...),
+      # where file-change events don't reach the container:
+      # WATCHPACK_POLLING: "true"
+      # CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      # Live source code from the host
+      - .:/app
+      # Keep the container's own node_modules and build cache
+      # (anonymous volumes hide the host copies of these folders)
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped

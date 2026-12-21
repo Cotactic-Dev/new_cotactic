@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ── Tokens: see DESIGN.md §1. Never hard-code hex in components. ── */
+:root {
+  /* Cotactic CI (from the live site) */
+  --navy: #041936; /* brand navy — page base */
+  --navy-2: #14263f; /* raised surfaces, cards on navy */
+  --gold: #fed312; /* brand yellow — accent only (CTA, highlights, active markers) */
+  --paper: #f6f8fb; /* CI light */
+  --mist: #eff1f3; /* CI light 2 */
+
+  /* premium extensions (derived, not new brand colors) */
+  --night: #020c1a; /* deepest — hero, footer, pinned scenes */
+  --ivory: #f5f2ea; /* warm light band (logos, testimonials) */
+  --ink: #0a1424; /* text on light bands */
+  --fog: #8d9bb0; /* secondary text on dark (5.6:1 on navy) */
+  --stone: #5a6577; /* secondary text on light */
+  --line: #dde2e9; /* hairline on light */
+  --line-dark: rgb(255 255 255 / 0.12); /* hairline on dark */
+  --gold-soft: color-mix(in oklab, var(--gold) 14%, transparent); /* chip tint on dark */
+
+  --background: var(--navy);
+  --foreground: #ffffff;
+  --primary: var(--gold);
+  --primary-foreground: var(--night);
+  --muted: var(--navy-2);
+  --muted-foreground: var(--fog);
+  --border: var(--line-dark);
+  --ring: var(--gold);
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-night: var(--night);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-ivory: var(--ivory);
+  --color-ink: var(--ink);
+  --color-fog: var(--fog);
+  --color-stone: var(--stone);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 8px);
+
+  /* Anuphan = variable 100–700, Thai + Latin (body, and weight-wave / text-pressure effects).
+     Cotactic = the brand display face, one static weight, Thai + Latin (headings, wordmark-like type). */
+  --font-sans: var(--font-anuphan), system-ui, sans-serif;
+  --font-display: var(--font-cotactic), var(--font-anuphan), system-ui, sans-serif;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82.5rem;
+  padding-inline: 1.25rem;
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Small uppercase label above headings (always a <p>). Latin reads best; Thai is fine too. */
+@utility eyebrow {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--fog);
+}
+
+/* Hairline-outlined text (outline-fill, kinetic rows). */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  /* No `scroll-behavior: smooth` (Lenis handles it). No html scroll-padding (breaks useScroll) —
+     anchors use scroll-margin-top instead. */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
+  html {
+    background: var(--night);
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    line-height: 1.7;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  :lang(th) h1, :lang(th) h2, :lang(th) h3 {
+    line-height: 1.35; /* room for Thai upper/lower marks */
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+  ::selection { background: var(--gold); color: var(--night); }
+}
