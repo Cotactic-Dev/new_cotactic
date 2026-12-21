@@ -4,14 +4,46 @@ import Image from "next/image";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
-import type { About } from "@/content/about";
+import type { About, TeamMember } from "@/content/about";
+import { cn } from "@/lib/utils";
+
+/** One circular portrait: gold ring draws on hover, photo eases in. */
+function Person({ person, lead, delay }: { person: TeamMember; lead: boolean; delay: number }) {
+  return (
+    <Reveal delay={delay} y={24} className="h-full">
+      <figure className="group flex flex-col items-center text-center">
+        <div className={cn("relative rounded-full p-1.5", lead ? "w-[min(100%,15rem)]" : "w-[min(100%,9.5rem)]")}>
+          <span
+            aria-hidden
+            className="absolute inset-0 rounded-full shadow-[inset_0_0_0_2px_var(--gold)] transition-[opacity,scale] duration-500 ease-[var(--ease-expo)] motion-safe:scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100"
+          />
+          <div className="aspect-square overflow-hidden rounded-full bg-mist">
+            <Image
+              {...person.photo}
+              alt={person.photo.alt}
+              sizes={lead ? "240px" : "152px"}
+              className="size-full object-cover object-top transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.07]"
+            />
+          </div>
+        </div>
+        <figcaption className="mt-4">
+          <p className={cn("font-display leading-none uppercase transition-colors duration-300 group-hover:text-gold", lead ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl")}>
+            {person.name}
+          </p>
+          <p className={cn("mx-auto mt-2 max-w-[16rem] leading-snug text-fog", lead ? "text-sm" : "text-xs sm:text-[0.8125rem]")}>{person.role}</p>
+        </figcaption>
+      </figure>
+    </Reveal>
+  );
+}
 
 /**
- * "The team behind every result": everyone visible at once in a portrait grid.
- * Cards fade up in sequence; photo zooms and caption lifts on hover.
+ * "The team behind every result", laid out like cotactic.com/about-us: leaders in a row of large
+ * circles, everyone else in a grid of smaller ones, in the site's original order.
  */
 export function Team({ t }: { t: About["team"] }) {
-  const people = t.groups.flatMap((group) => group.members);
+  const leads = t.members.slice(0, t.leads);
+  const rest = t.members.slice(t.leads);
 
   return (
     <Section id="team" aria-labelledby="team-title" className="bg-navy py-24 text-white lg:py-36">
@@ -41,27 +73,16 @@ export function Team({ t }: { t: About["team"] }) {
         </div>
       </header>
 
-      <ul className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 xl:grid-cols-5">
-          {people.map((person, i) => (
-            <li key={person.name}>
-                <Reveal delay={(i % 5) * 0.06} y={24}>
-                  <figure className="group relative aspect-4/5 overflow-hidden rounded-3xl bg-mist">
-                    <Image
-                      {...person.photo}
-                      alt={person.photo.alt}
-                      sizes="(min-width: 1280px) 240px, (min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw"
-                      className="size-full object-cover object-top transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.06]"
-                    />
-                    <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-navy via-navy/60 to-transparent" />
-                    <figcaption className="absolute inset-x-0 bottom-0 p-4 transition-transform duration-500 ease-[var(--ease-expo)] group-hover:-translate-y-1 sm:p-5">
-                      <p className="font-display text-xl leading-none uppercase sm:text-2xl">{person.name}</p>
-                      <p className="mt-1.5 text-xs leading-snug text-white/80 sm:text-sm">{person.role}</p>
-                      <span aria-hidden className="mt-3 block h-0.5 w-8 origin-left scale-x-50 bg-gold transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-x-100" />
-                    </figcaption>
-                  </figure>
-                </Reveal>
-            </li>
-          ))}
+      <ul className="mt-20 grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4">
+        {leads.map((person, i) => (
+          <li key={person.name}><Person person={person} lead delay={i * 0.08} /></li>
+        ))}
+      </ul>
+      {/* Flex-wrap so a short last row sits centred, as on the original page. */}
+      <ul className="mt-16 flex flex-wrap justify-center gap-y-12 border-t border-line-dark pt-16">
+        {rest.map((person, i) => (
+          <li key={person.name} className="basis-1/2 px-2 sm:basis-1/3 lg:basis-1/6"><Person person={person} lead={false} delay={(i % 6) * 0.06} /></li>
+        ))}
       </ul>
     </Section>
   );

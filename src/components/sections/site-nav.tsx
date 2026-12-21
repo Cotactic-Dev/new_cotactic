@@ -6,13 +6,14 @@ import type { Home, SectionProps } from "@/content/types";
 import { NavHeader, MobileMenu } from "./site-nav/navigation";
 import { ServicesMenu } from "./site-nav/services-menu";
 
-export function SiteNav({ t, locale, services }: SectionProps<"nav"> & { services: Home["platforms"] }) {
+/** `page` = path after the locale (e.g. "/about"), so the language switch stays on the same page. */
+export function SiteNav({ t, locale, services, page = "" }: SectionProps<"nav"> & { services: Home["platforms"]; page?: string }) {
   const languages = (
     <nav aria-label={t.langLabel} className="flex items-center gap-3 px-1 text-sm font-medium">
       {(["th", "en"] as const).map((code) => (
         <Link
           key={code}
-          href={`/${code}`}
+          href={`/${code}${page}`}
           hrefLang={code}
           aria-current={locale === code ? "true" : undefined}
           className="border-b border-transparent py-1 uppercase text-white hover:border-gold aria-[current=true]:border-gold aria-[current=true]:text-white"
@@ -26,9 +27,9 @@ export function SiteNav({ t, locale, services }: SectionProps<"nav"> & { service
 
   return (
     <NavHeader>
-      <a href="#top" className="justify-self-start">
+      <Link href={`/${locale}`} className="justify-self-start">
         <Image {...logoWhite} alt={logoWhite.alt} preload sizes="126px" className="h-7 w-auto" />
-      </a>
+      </Link>
       <nav className="hidden gap-7 text-sm font-medium lg:flex xl:gap-10">
         {t.links.map(({ href, label, menu }) => menu ? (
           <ServicesMenu key={href} label={label} href={href} copy={t.servicesMenu} services={services} />
