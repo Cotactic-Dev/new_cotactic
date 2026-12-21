@@ -94,8 +94,9 @@
 }
 
 /* Hairline-outlined text (outline-fill, kinetic rows). */
-/* Brand CTA, matched to #cotactic-button on cotactic.com: gold→amber gradient pill, black Cotactic-face caps. */
-@utility btn-cotactic {
+/* Button shape shared by every CTA, matched to #cotactic-button on cotactic.com:
+   pill, Cotactic-face caps, gold ring pulse on hover (pulse512). Colour comes from btn-cotactic / btn-ghost / btn-ink. */
+@utility btn-shape {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -103,8 +104,6 @@
   min-height: 3rem;
   padding: 0.75rem 1.875rem;
   border-radius: 9999px;
-  background-image: linear-gradient(90deg, #fed312 0%, #ffb010 100%);
-  color: #000;
   font-family: var(--font-display);
   font-weight: 400;
   font-size: 1.125rem;
@@ -112,14 +111,37 @@
   text-transform: uppercase;
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "dlig" 0;
-  box-shadow: 0 15px 25px rgb(253 211 0 / 0.1);
-  /* Hover: gold ring pulse, as on cotactic.com (pulse512). */
+  transition: color 0.3s, background-color 0.3s, border-color 0.3s;
   &:hover {
     animation: btn-pulse 1.5s infinite;
   }
   @media (prefers-reduced-motion: reduce) {
     &:hover { animation: none; }
   }
+}
+
+/* Primary: gold→amber gradient, black text. */
+@utility btn-cotactic {
+  @apply btn-shape;
+  background-image: linear-gradient(90deg, #fed312 0%, #ffb010 100%);
+  color: #000;
+  box-shadow: 0 15px 25px rgb(253 211 0 / 0.1);
+}
+
+/* Secondary on dark: white outline, turns gold on hover. */
+@utility btn-ghost {
+  @apply btn-shape;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  color: #fff;
+  &:hover { border-color: var(--gold); color: var(--gold); }
+}
+
+/* Secondary on light: solid ink. */
+@utility btn-ink {
+  @apply btn-shape;
+  background-color: var(--ink);
+  color: #fff;
+  &:hover { background-color: var(--navy); }
 }
 
 @keyframes btn-pulse {
