@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import Image from "next/image";
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 import { Reveal } from "@/components/shared/reveal";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
 import type { Home, ServicesPage } from "@/content/types";
@@ -90,65 +90,8 @@ export function WhyUs({ t }: { t: ServicesPage["why"] }) {
   );
 }
 
-function Card({
-  item, index, count, image, more, progress,
-}: {
-  item: ServicesPage["list"]["items"][number];
-  index: number;
-  count: number;
-  image: Home["platforms"]["services"][number]["image"];
-  more: string;
-  progress: MotionValue<number>;
-}) {
-  // Each card shrinks and dims a little as the following cards slide over it.
-  const start = index / count;
-  const scale = useTransform(progress, [start, 1], [1, 1 - (count - index) * 0.025]);
-  const shade = useTransform(progress, [start, Math.min(1, start + 1.5 / count)], [0, 0.35]);
-  const tone = index % 3 === 1 ? "gold" : index % 3 === 2 ? "navy" : "paper";
-
-  return (
-    <div
-      id={slug(item.title)}
-      className="scroll-mt-28 lg:sticky lg:top-(--stack-top) lg:h-[min(34rem,calc(100svh-9rem-var(--stack-step)*8))]"
-      // Each card parks a step lower than the last, so the stack shows every card's top edge.
-      style={{ zIndex: index, "--stack-top": `calc(7rem + ${index} * var(--stack-step))`, "--stack-step": "0.875rem" } as CSSProperties}
-    >
-      <motion.article
-        style={{ scale }}
-        className={cn(
-          "relative grid h-full origin-top overflow-hidden rounded-[2rem] shadow-[0_-12px_40px_rgb(4_25_54/.1)] lg:grid-cols-2",
-          tone === "paper" && "bg-paper text-ink",
-          tone === "gold" && "bg-gold text-navy",
-          tone === "navy" && "bg-navy text-white",
-        )}
-      >
-        <div className="flex flex-col p-8 lg:p-12">
-          <p className="font-display text-sm tabular-nums opacity-60">
-            {pad(index + 1)} / {pad(count)}
-          </p>
-          <h3 className="mt-6 font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-none uppercase">{item.title}</h3>
-          <p className="mt-6 max-w-md leading-relaxed opacity-80 lg:text-lg">{item.body}</p>
-          <a href={item.href} className="group mt-auto inline-flex items-center gap-2 pt-10 font-semibold">
-            <span className="border-b border-current pb-0.5">{more}</span>
-            <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
-        </div>
-        <div className={cn("relative min-h-64", tone === "navy" ? "bg-white/5" : tone === "gold" ? "bg-white/30" : "bg-mist")}>
-          <Image {...image} alt={image.alt} sizes="(min-width: 1024px) 45vw, 90vw" className="absolute inset-0 size-full object-contain p-8 lg:p-12" />
-        </div>
-        <motion.div aria-hidden style={{ opacity: shade }} className="pointer-events-none absolute inset-0 hidden bg-navy lg:block" />
-      </motion.article>
-    </div>
-  );
-}
-
-/** All services as full-width cards that stack on scroll (lg+); a plain column on small screens. */
-export function ServiceStack({ t, services }: { t: ServicesPage["list"]; services: Home["platforms"]["services"] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
-  const still = useTransform(scrollYProgress, () => 0);
-
+/** All services in a clean card grid: 3 columns on desktop, 2 on tablet, 1 on phones. */
+export function ServiceGrid({ t, services }: { t: ServicesPage["list"]; services: Home["platforms"]["services"] }) {
   return (
     <section aria-labelledby="list-title" className="bg-mist py-24 lg:py-32">
       <div className="container-page">
@@ -158,19 +101,39 @@ export function ServiceStack({ t, services }: { t: ServicesPage["list"]; service
             <span className="uppercase">{t.heading[0]}</span> <span className="text-stone">{t.heading[1]}</span>
           </h2>
         </Reveal>
-        <div ref={ref} className="mt-14 flex flex-col gap-5 lg:gap-[18svh]">
-          {t.items.map((item, i) => (
-            <Card
-              key={item.title}
-              item={item}
-              index={i}
-              count={t.items.length}
-              image={services[item.service].image}
-              more={t.more}
-              progress={reduce ? still : scrollYProgress}
-            />
-          ))}
-        </div>
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {t.items.map((item, i) => {
+            const image = services[item.service].image;
+            return (
+              <li key={item.title} id={slug(item.title)} className="scroll-mt-28">
+                <Reveal delay={(i % 3) * 0.08} className="h-full">
+                  <a
+                    href={item.href}
+                    className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white text-ink transition-[translate,box-shadow] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(4_25_54/.12)]"
+                  >
+                    <div className="relative aspect-4/3 overflow-hidden bg-paper">
+                      <Image
+                        {...image}
+                        alt={image.alt}
+                        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw"
+                        className="size-full object-contain p-7 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.05]"
+                      />
+                      <span className="absolute top-5 left-6 font-display text-sm text-stone tabular-nums">{pad(i + 1)}</span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-7">
+                      <h3 className="font-display text-2xl leading-tight uppercase">{item.title}</h3>
+                      <p className="mt-3 leading-relaxed text-ink/70">{item.body}</p>
+                      <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-navy">
+                        <span className="border-b border-current pb-0.5">{t.more}</span>
+                        <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </span>
+                    </div>
+                  </a>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

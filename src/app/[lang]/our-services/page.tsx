@@ -4,7 +4,7 @@ import { Contact } from "@/components/sections/contact";
 import { FloatingContact } from "@/components/sections/floating-contact";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteNav } from "@/components/sections/site-nav";
-import { ServiceStack, ServicesCta, ServicesHero, WhyUs } from "@/components/services/sections";
+import { ServiceGrid, ServicesCta, ServicesHero, WhyUs } from "@/components/services/sections";
 import { getHome, getServices, hasLocale, localePath } from "@/content";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/our-services">): Promise<Metadata> {
@@ -40,7 +40,7 @@ export default async function OurServicesPage({ params }: PageProps<"/[lang]/our
       <main className="relative z-10 bg-navy">
         <ServicesHero t={t.hero} items={t.list.items} />
         <WhyUs t={t.why} />
-        <ServiceStack t={t.list} services={home.platforms.services} />
+        <ServiceGrid t={t.list} services={home.platforms.services} />
         <ServicesCta t={t.cta} />
         <Contact t={home.contact} {...p} />
       </main>
