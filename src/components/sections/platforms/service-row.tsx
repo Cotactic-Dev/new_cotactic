@@ -17,9 +17,36 @@ export function ServiceRow({ index, children }: { index: number; children: React
       transition={visible && !reduced
         ? { duration: 0.65, delay: Math.min(index, 4) * 0.06, ease: [0.16, 1, 0.3, 1] }
         : { duration: 0 }}
-      className="border-t border-line-dark focus-within:opacity-100! focus-within:transform-none! motion-reduce:opacity-100! motion-reduce:transform-none!"
+      className="grid items-center gap-9 lg:grid-cols-2 lg:gap-16 focus-within:opacity-100! focus-within:transform-none! motion-reduce:opacity-100! motion-reduce:transform-none!"
     >
       {children}
     </motion.li>
+  );
+}
+
+export function HeadingUnderline() {
+  const ref = useRef<SVGSVGElement>(null);
+  const visible = useInView(ref, { once: true, amount: 0.4 });
+  const reduced = usePrefersReducedMotion();
+
+  return (
+    <svg
+      ref={ref}
+      aria-hidden
+      viewBox="0 0 320 18"
+      preserveAspectRatio="none"
+      className="absolute inset-x-0 top-full h-[0.4em] w-full text-gold"
+    >
+      <motion.path
+        d="M3 13 Q126 -3 315 7 Q220 6 151 15"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+        initial={false}
+        animate={{ pathLength: visible || reduced ? 1 : 0 }}
+        transition={{ duration: reduced ? 0 : 0.95, ease: [0.16, 1, 0.3, 1] }}
+      />
+    </svg>
   );
 }

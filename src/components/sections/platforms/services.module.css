@@ -1,45 +1,26 @@
-@media (width >= 64rem) and (hover: hover) {
-  .row::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--color-gold);
-    transform-origin: left;
-    transform: scaleX(0);
+.panel {
+  container-type: inline-size;
+  background-image:
+    radial-gradient(ellipse at 85% 22%, color-mix(in srgb, var(--color-gold) 32%, transparent), transparent 65%),
+    radial-gradient(ellipse at 10% 95%, color-mix(in srgb, var(--color-navy-2) 22%, transparent), transparent 70%);
+}
+
+.strip {
+  left: -24cqw;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip {
+    animation: drift 36s linear infinite;
   }
 
-  .description {
-    grid-template-rows: 0fr;
+  .panel:hover .strip {
+    animation-play-state: paused;
   }
+}
 
-  .row:is(:hover, :focus) {
-    color: var(--color-navy);
-
-    &::before {
-      transform: scaleX(1);
-    }
-
-    & .number, & p {
-      color: inherit;
-    }
-
-    & .description {
-      grid-template-rows: 1fr;
-    }
-
-    & svg {
-      transform: rotate(-45deg);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .row::before, .row svg {
-      transition: transform 0.55s var(--ease-expo);
-    }
-
-    .description {
-      transition: grid-template-rows 0.5s var(--ease-expo);
-    }
+@keyframes drift {
+  to {
+    transform: translateX(calc(-100% / 3));
   }
 }
