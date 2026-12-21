@@ -6,8 +6,7 @@ import { Contact } from "@/components/sections/contact";
 import { FloatingContact } from "@/components/sections/floating-contact";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteNav } from "@/components/sections/site-nav";
-import { getHome, hasLocale } from "@/content";
-import { getAbout } from "@/content/about";
+import { getAbout, getHome, hasLocale } from "@/content";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;

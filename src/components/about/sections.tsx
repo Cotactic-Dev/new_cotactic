@@ -7,7 +7,7 @@ import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { Marquee } from "@/components/ui/marquee";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
-import type { About } from "@/content/about";
+import type { About } from "@/content/types";
 import { logoWhite, team as photos } from "@/content/assets";
 import type { Img } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";

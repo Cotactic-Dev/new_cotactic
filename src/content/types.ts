@@ -176,3 +176,31 @@ export type PlatformKey = "facebook" | "instagram" | "google" | "youtube" | "tik
 
 /** Props every section component receives. */
 export type SectionProps<K extends keyof Home> = { t: Home[K]; locale: Locale };
+
+/** About page content. Team roster mirrors cotactic.com/about-us (names, roles, photos). */
+export type TeamMember = { name: string; role: string; photo: Img };
+export type About = {
+  meta: { title: string; description: string };
+  /** `sub` phrases never break internally; lines wrap only between them. */
+  hero: { lead: string; box: string; sub: string[] };
+  intro: { company: string; name: string; body: string[] };
+  beliefs: { eyebrow: string; statement: string; items: { title: string; body: string }[] };
+  why: {
+    heading: string;
+    sub: string;
+    team: { title: string; body: string };
+    metrics: { title: string; body: string };
+    years: { label: string; value: number; title: string; body: string };
+    clear: { title: string; body: string };
+  };
+  gallery: { villa: string; beach: string; office: string; kitchen: string };
+  focus: { eyebrow: string; heading: string; body: string; clientsLabel: string; all: { label: string; href: string } };
+  team: {
+    eyebrow: string;
+    heading: [string, string];
+    blurb: string;
+    stats: { value: string; label: string }[];
+    members: TeamMember[];
+    leads: number;
+  };
+};

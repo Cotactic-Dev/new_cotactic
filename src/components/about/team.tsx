@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
-import type { About, TeamMember } from "@/content/about";
+import type { About, TeamMember } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 /** One circular portrait with name and role. */

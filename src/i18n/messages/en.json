@@ -1,0 +1,1038 @@
+{
+  "home": {
+    "meta": {
+      "title": "Cotactic Media | Digital Marketing Agency in Bangkok",
+      "description": "Cotactic Media is a Bangkok digital marketing agency that runs your growth like an in-house team — strategy, execution and clear KPIs across Facebook, Google, TikTok, SEO and more.",
+      "ogLocale": "en_US"
+    },
+    "nav": {
+      "links": [
+        {
+          "label": "About",
+          "href": "/en/about"
+        },
+        {
+          "label": "Services",
+          "href": "#platforms",
+          "menu": true
+        },
+        {
+          "label": "Results",
+          "href": "#results"
+        },
+        {
+          "label": "Insights",
+          "href": "#insights"
+        }
+      ],
+      "cta": {
+        "label": "Get a strategy",
+        "href": "#contact"
+      },
+      "servicesMenu": {
+        "items": [
+          0,
+          1,
+          2,
+          4,
+          5,
+          6,
+          8,
+          9
+        ],
+        "view": "View service",
+        "featured": "Featured",
+        "channels": "Channels",
+        "all": {
+          "label": "All services",
+          "href": "#platforms"
+        }
+      },
+      "langLabel": "Change language",
+      "menuLabel": "Open menu",
+      "closeLabel": "Close menu"
+    },
+    "hero": {
+      "maskWord": "COTACTIC",
+      "image": {
+        "$img": "heroPhoto",
+        "alt": "Cotactic's tiger mascots with a phone, an online store and a website, surrounded by Facebook, Instagram, LINE, YouTube and Google Ads icons"
+      },
+      "kicker": "Cotactic Media · Bangkok",
+      "h1": "Digital Marketing Agency",
+      "sub": "The online advertising agency that grows your sales — sustainably.",
+      "cta": {
+        "label": "Talk to us today",
+        "href": "#contact"
+      },
+      "scrollHint": "Scroll to step inside",
+      "revealEyebrow": "10 years · one team · every platform",
+      "revealLine": "We run your marketing like your own team.",
+      "intro": {
+        "eyebrow": "Why Cotactic",
+        "line": "We don't just run ads. We build sales you can measure."
+      }
+    },
+    "about": {
+      "eyebrow": "What is Cotactic Media?",
+      "heading": "A digital marketing agency that works like your private team",
+      "statement": [
+        {
+          "text": "We plan proactive online marketing"
+        },
+        {
+          "platform": "facebook"
+        },
+        {
+          "platform": "google"
+        },
+        {
+          "platform": "tiktok"
+        },
+        {
+          "text": "for businesses of every size — from"
+        },
+        {
+          "text": "SMEs",
+          "tone": "gold"
+        },
+        {
+          "text": "to large enterprises, public and private."
+        }
+      ],
+      "badge": "Digital Marketing Agency • Bangkok • 10 years • ",
+      "paragraphs": [
+        "Strategy shaped to your budget, goals and timeline."
+      ],
+      "highlights": [
+        "Brand Awareness",
+        "Lead Generation",
+        "B2B Marketing"
+      ],
+      "cta": {
+        "label": "Talk to our experts",
+        "href": "#contact"
+      },
+      "mediaLabel": "As seen on",
+      "media": {
+        "$imgs": "media"
+      }
+    },
+    "platforms": {
+      "eyebrow": "Services",
+      "heading": "Full-service online marketing, on every platform",
+      "quote": "So your business runs efficiently — and gets the best possible results.",
+      "services": [
+        {
+          "title": "SEO",
+          "body": "Rank on Google's first page with technical SEO, content and backlinks you can measure.",
+          "tags": [
+            "Google",
+            "Content",
+            "Technical"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.seo",
+            "alt": "Tiger mascot with Google search"
+          }
+        },
+        {
+          "title": "Google Ads",
+          "body": "Search, Display, YouTube and Performance Max — keywords and budgets planned for every click to pay off.",
+          "tags": [
+            "SEM",
+            "YouTube",
+            "PMax"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.googleAds",
+            "alt": "Tiger mascot with Google Ads"
+          }
+        },
+        {
+          "title": "Facebook Ads",
+          "body": "Facebook and Instagram campaigns from awareness to sales, with creative that stops the scroll.",
+          "tags": [
+            "Facebook",
+            "Instagram",
+            "Meta"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.facebookAds",
+            "alt": "Tiger mascot with a Facebook ad"
+          }
+        },
+        {
+          "title": "TikTok & Influencer Marketing",
+          "body": "Short-form content and the right creators to reach new audiences naturally.",
+          "tags": [
+            "TikTok",
+            "KOL",
+            "Creator"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.tiktok",
+            "alt": "Tiger mascot with social media"
+          }
+        },
+        {
+          "title": "E‑Commerce Marketing",
+          "body": "More sales on Shopee, Lazada, TikTok Shop and your own site, with ads and promotions that measure up.",
+          "tags": [
+            "Marketplace",
+            "Shop Ads",
+            "ROAS"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.ecommerce",
+            "alt": "Tiger mascot with an online store"
+          }
+        },
+        {
+          "title": "Lead Generation",
+          "body": "Genuinely qualified leads at a lower cost per lead, handed straight to your sales team.",
+          "tags": [
+            "B2B",
+            "Real Estate",
+            "CPL"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.leadGen",
+            "alt": "Tiger mascot with a lead funnel"
+          }
+        },
+        {
+          "title": "Lead Combo",
+          "body": "SEO, Google and Facebook combined into one system for steady leads, short and long term.",
+          "tags": [
+            "SEO",
+            "Google",
+            "Facebook"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.leadCombo",
+            "alt": "Tiger mascot with a lead system"
+          }
+        },
+        {
+          "title": "Creative & Graphic Design",
+          "body": "Images, video and ads designed for each platform — and for your brand.",
+          "tags": [
+            "Ads",
+            "Video",
+            "Branding"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.creative",
+            "alt": "Tiger mascot with design work"
+          }
+        },
+        {
+          "title": "WordPress Websites",
+          "body": "Beautiful, fast, SEO-ready sites from day one, built to turn visitors into customers.",
+          "tags": [
+            "WordPress",
+            "UX/UI",
+            "Speed"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.wordpress",
+            "alt": "Tiger mascot with a WordPress site"
+          }
+        },
+        {
+          "title": "Marketing Consultant",
+          "body": "Strategy, KPIs and online marketing plans — like having a marketing team in-house.",
+          "tags": [
+            "Strategy",
+            "KPI",
+            "Planning"
+          ],
+          "href": "#",
+          "image": {
+            "$img": "serviceImages.consultant",
+            "alt": "Tiger mascot with a growth chart"
+          }
+        }
+      ],
+      "groups": [
+        {
+          "lead": "Ads",
+          "rest": "that pay back",
+          "blurb": "Google, Facebook and TikTok — budgets planned, every click measured.",
+          "services": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "lead": "Page one",
+          "rest": "where customers look",
+          "blurb": "SEO and fast websites built to sell.",
+          "services": [
+            0,
+            8
+          ]
+        },
+        {
+          "lead": "Sales",
+          "rest": "and leads you can count",
+          "blurb": "E‑commerce and lead systems wired to your sales team.",
+          "services": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "lead": "Strategy",
+          "rest": "and creative",
+          "blurb": "Consulting and design that fit your brand.",
+          "services": [
+            9,
+            7
+          ]
+        }
+      ],
+      "servicesCta": {
+        "label": "All services",
+        "href": "#"
+      },
+      "rows": [
+        {
+          "direction": 1,
+          "outlineIndex": 2,
+          "items": [
+            {
+              "word": "SEO"
+            },
+            {
+              "platform": "google"
+            },
+            {
+              "word": "SEM"
+            },
+            {
+              "platform": "youtube"
+            },
+            {
+              "word": "Lead Gen"
+            }
+          ]
+        },
+        {
+          "direction": -1,
+          "outlineIndex": 0,
+          "items": [
+            {
+              "word": "Facebook"
+            },
+            {
+              "platform": "instagram"
+            },
+            {
+              "word": "TikTok"
+            },
+            {
+              "platform": "line"
+            },
+            {
+              "word": "E‑Commerce"
+            }
+          ]
+        },
+        {
+          "direction": 1,
+          "outlineIndex": 3,
+          "items": [
+            {
+              "word": "Creative"
+            },
+            {
+              "platform": "linkedin"
+            },
+            {
+              "word": "Influencer"
+            },
+            {
+              "word": "Lead Combo"
+            },
+            {
+              "platform": "x"
+            }
+          ]
+        }
+      ]
+    },
+    "process": {
+      "eyebrow": "How we work",
+      "heading": "Six steps, no guesswork — working with the tiger of ad agencies",
+      "steps": [
+        {
+          "latin": "Listen",
+          "title": "We listen first",
+          "body": "We get to know who you are and what your business is really aiming for."
+        },
+        {
+          "latin": "Analyze",
+          "title": "Analysis and clear KPIs",
+          "body": "Clear KPIs to measure success and the return on every baht you invest."
+        },
+        {
+          "latin": "Plan",
+          "title": "A plan we agree on",
+          "body": "We pick the right marketing services and build campaigns into a plan we agree on together."
+        },
+        {
+          "latin": "Execute",
+          "title": "Creative and launch",
+          "body": "We design the ads and promote your brand or products across the planned channels."
+        },
+        {
+          "latin": "Monitor",
+          "title": "Close monitoring",
+          "body": "We watch every campaign closely and steer it to the plan — and to the KPI."
+        },
+        {
+          "latin": "Report",
+          "title": "Reporting and next steps",
+          "body": "We report against the KPIs and propose the next moves toward a bigger goal."
+        }
+      ],
+      "cta": {
+        "label": "Talk to our experts",
+        "href": "#contact"
+      }
+    },
+    "beliefs": {
+      "eyebrow": "Why Cotactic",
+      "heading": "Choosing your digital agency is where business success starts",
+      "statement": [
+        "Choose an agency",
+        "that works like",
+        "your own team"
+      ],
+      "items": [
+        {
+          "title": "Real experience",
+          "body": "Genuine, hands-on expertise in online marketing."
+        },
+        {
+          "title": "We listen and understand",
+          "body": "Your business goals come first."
+        },
+        {
+          "title": "Strategy, together",
+          "body": "We plan your marketing with you, professionally."
+        }
+      ],
+      "closingHeading": "Let Cotactic be your in-house marketing team",
+      "closingBody": "We look for opportunities, build a strong strategy, grow your sales and bring your brand to the people who matter — because our job is to push your brand to the top."
+    },
+    "results": {
+      "eyebrow": "Meaningful results",
+      "heading": "Results for the businesses that trust us",
+      "tag": "Case study",
+      "objectiveLabel": "Campaign objective",
+      "channelLabel": "Channels",
+      "cases": [
+        {
+          "brand": "KLAAS",
+          "logo": {
+            "$img": "caseLogos.klaas"
+          },
+          "objective": "Purchase",
+          "channels": "Facebook",
+          "metrics": [
+            {
+              "value": 31,
+              "suffix": "%",
+              "label": "Higher ROMI",
+              "note": "year over year"
+            },
+            {
+              "value": 5,
+              "suffix": "x",
+              "label": "ROAS",
+              "note": "6-month average"
+            },
+            {
+              "value": 66,
+              "suffix": "%",
+              "label": "More sales",
+              "note": "in Q4"
+            }
+          ]
+        },
+        {
+          "brand": "L.P.N. Development",
+          "logo": {
+            "$img": "caseLogos.lpn"
+          },
+          "objective": "Lead Generation",
+          "channels": "Google, Facebook",
+          "metrics": [
+            {
+              "value": 589,
+              "suffix": "%",
+              "label": "Higher ROAS",
+              "note": "within 3 months"
+            },
+            {
+              "value": 22,
+              "suffix": "%",
+              "label": "More sales-qualified leads",
+              "note": "high-intent"
+            }
+          ]
+        },
+        {
+          "brand": "Jetts Fitness",
+          "logo": {
+            "$img": "caseLogos.jetts"
+          },
+          "objective": "Lead Generation",
+          "channels": "Google, Facebook, TikTok",
+          "metrics": [
+            {
+              "value": 21,
+              "suffix": "%",
+              "label": "More leads",
+              "note": "in the first month"
+            },
+            {
+              "prefix": "−",
+              "value": 79,
+              "suffix": "%",
+              "label": "Lower cost per lead",
+              "note": "within 9 months"
+            },
+            {
+              "value": 8.2,
+              "decimals": 1,
+              "suffix": "x",
+              "label": "Search volume",
+              "note": "in 1 month"
+            },
+            {
+              "value": 165,
+              "suffix": "%",
+              "label": "KPI achieved",
+              "note": "5 months in a row"
+            }
+          ]
+        },
+        {
+          "brand": "Ditto",
+          "logo": {
+            "$img": "caseLogos.ditto"
+          },
+          "objective": "SEO ranking on Google",
+          "channels": "Google",
+          "metrics": [
+            {
+              "value": 1,
+              "text": "TOP 1",
+              "label": "Avg. position, page one",
+              "note": "within 3 months"
+            },
+            {
+              "value": 1,
+              "text": "TOP 1",
+              "label": "Keyword rank #1",
+              "note": "for 6 months"
+            }
+          ]
+        }
+      ],
+      "stats": [
+        {
+          "value": 70,
+          "suffix": "+",
+          "label": "Brands",
+          "note": "trust us"
+        },
+        {
+          "value": 500,
+          "suffix": "+",
+          "label": "Campaigns",
+          "note": "launched online"
+        },
+        {
+          "value": 4,
+          "suffix": "x",
+          "label": "Sales growth",
+          "note": "in 3 months"
+        }
+      ],
+      "pull": {
+        "line1": "Your time is valuable.",
+        "line2": "Cotactic runs your business like a private in-house team."
+      },
+      "ctaPrimary": {
+        "label": "Call us now",
+        "href": "tel:0650959544"
+      },
+      "ctaSecondary": {
+        "label": "Request a call back",
+        "href": "#contact"
+      }
+    },
+    "clients": {
+      "eyebrow": "Trusted by",
+      "heading": "Experience with leading businesses",
+      "logos": {
+        "$imgs": "clients"
+      }
+    },
+    "faq": {
+      "eyebrow": "About Cotactic",
+      "heading": "We're the ad agency that looks after your business like your own team!",
+      "items": [
+        {
+          "title": "A digital marketing agency built to make your business a success",
+          "body": "Cotactic Media is a digital marketing agency that works from your organisation's goals: we get to know your brand, analyse its value and solve the problems specific to each client. We act as your private marketing team, thinking and building alongside you until your business succeeds. We work with businesses of every size, from family firms and SMEs to large corporations and government and private organisations. Because every brand is different, we take an open view of marketing to build brand awareness, grow social media engagement, generate leads, improve search visibility with SEO and plan an online strategy that fits your goals."
+        },
+        {
+          "title": "Professional online marketing on every platform, from one digital agency team",
+          "body": "Cotactic Media is the tiger of digital marketing agencies: we move fast, look ahead, decide boldly and lead for our clients, which is what sets us apart. We focus on online solutions matched to your goals: Brand Building Solution to position your brand, Making Connection Solution to reach the right audience, and Increasing Sale Solution to drive sales and profit. Over the past ten years we have built a skilled, energetic digital team that thinks like marketers who understand business owners. Tell us what you need and we will carry every idea forward with marketing services that help your brand outgrow its competitors."
+        },
+        {
+          "title": "Campaigns built around your business goals",
+          "body": "As an advertising agency, we grow your brand online with digital marketing tools, starting from an analysis of your business goals. Some businesses want fast, clear results from a defined audience and focus on brand awareness and branding to widen their customer base or open new segments. Others want more sales and profit, using promotions, lead generation and advertising to help interested customers decide sooner. Each campaign sets its channels, such as Google, YouTube, Facebook, Instagram, LINE, Twitter, WeChat and Baidu, and its formats, from SEO content and advertorials to infographics, stop motion, video and graphics, to reach the audience effectively."
+        },
+        {
+          "title": "Keeping your brand growing in the digital marketing world",
+          "body": "Every Cotactic engagement runs on a plan with clear timelines and marketing activities, managed by our online marketing strategy team against the KPIs agreed with you, such as CPM, CTR, sales and campaign participation. Every campaign ends with a detailed report and analysis of the results, so the next campaign improves and your brand keeps a clear path to grow."
+        }
+      ],
+      "cta": {
+        "label": "Talk to us today",
+        "href": "#contact"
+      }
+    },
+    "insights": {
+      "eyebrow": "Insights",
+      "heading": "Knowledge from the agency side",
+      "sub": "Trends and techniques from digital marketing in Thailand (articles are in Thai).",
+      "posts": [
+        {
+          "title": "Ad platforms optimize better — do your old marketing KPIs still measure the business?",
+          "excerpt": "More leads, lower ad cost, higher ROAS give a team direction. But do they show the whole business?",
+          "date": "Nov 27, 2026",
+          "category": "Digital Marketing",
+          "readTime": "2 min read",
+          "href": "#",
+          "image": {
+            "$img": "articleImages.marketing-kpi",
+            "alt": "Article cover: marketing KPIs"
+          }
+        },
+        {
+          "title": "Live commerce: which businesses is it really worth it for?",
+          "excerpt": "Live sales keep growing. Add more hours, more hosts, more ad budget — or not?",
+          "date": "Nov 27, 2026",
+          "category": "Digital Marketing",
+          "readTime": "1 min read",
+          "href": "#",
+          "image": {
+            "$img": "articleImages.live-commerce",
+            "alt": "Article cover: live commerce"
+          }
+        },
+        {
+          "title": "Mega sale: traffic grows, sales don't",
+          "excerpt": "9.9, 10.10, 11.11 bring visitors and clicks. So why do sales and profit miss the target?",
+          "date": "Nov 27, 2026",
+          "category": "Digital Marketing",
+          "readTime": "1 min read",
+          "href": "#",
+          "image": {
+            "$img": "articleImages.mega-sale",
+            "alt": "Article cover: mega sale"
+          }
+        }
+      ],
+      "more": {
+        "label": "All articles",
+        "href": "#"
+      }
+    },
+    "testimonials": {
+      "eyebrow": "Client voices",
+      "heading": "What our clients say",
+      "items": [
+        {
+          "name": "Jetts Fitness",
+          "quote": "A professional team — regular updates, fast fixes and excellent marketing advice.",
+          "logo": {
+            "$img": "testimonialLogos.jetts-fitness"
+          }
+        },
+        {
+          "name": "LH Bank",
+          "quote": "Quick to help, great advice, and they manage our online media efficiently. Highly recommended.",
+          "logo": {
+            "$img": "testimonialLogos.lh-bank"
+          }
+        },
+        {
+          "name": "Chubb Life",
+          "quote": "They understand our business, advise to the point, reply fast and work fast. Very reassuring.",
+          "logo": {
+            "$img": "testimonialLogos.chubb-life"
+          }
+        },
+        {
+          "name": "APRTECH",
+          "quote": "Years together. A professional team with clear targets and measurement, and strategy that works.",
+          "logo": {
+            "$img": "testimonialLogos.aprtech"
+          }
+        },
+        {
+          "name": "Siamchai Tent",
+          "quote": "Five years with them and impressed with everything — every detail looked after, they truly know our company.",
+          "logo": {
+            "$img": "testimonialLogos.siamchai-tent"
+          }
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": "Let’s talk",
+      "heading": "Start a conversation with our team",
+      "display": "Let’s grow",
+      "body": "Leave your details and we’ll call you back with a strategy built on ten years of real digital marketing experience.",
+      "form": {
+        "goalLabel": "What do you need?",
+        "goalPlaceholder": "Choose one",
+        "goals": [
+          "Our credentials",
+          "A quotation",
+          "I’m ready to brief"
+        ],
+        "nameLabel": "Full name",
+        "phoneLabel": "Phone",
+        "emailLabel": "Email",
+        "companyLabel": "Company / brand",
+        "consent": "I agree to the data use policy",
+        "submit": "Send",
+        "privacy": "Worry-free submission. Your privacy is our first priority.",
+        "demoNote": "Thank you! (Demo — this form doesn’t send anything yet.)"
+      },
+      "phoneLabel": "Call us",
+      "lineLabel": "Chat on LINE"
+    },
+    "footer": {
+      "headline": [
+        "The digital marketing agency",
+        "that works like your own team"
+      ],
+      "status": "Ready when you are",
+      "blurb": "Cotactic Media is a full-service digital marketing agency for businesses of every size — Facebook Ads, Google Ads, SEO and more, to help you grow online.",
+      "columns": [
+        {
+          "heading": "Services",
+          "links": [
+            {
+              "label": "SEO",
+              "href": "#"
+            },
+            {
+              "label": "Google Ads",
+              "href": "#"
+            },
+            {
+              "label": "Facebook Ads",
+              "href": "#"
+            },
+            {
+              "label": "E‑Commerce Marketing",
+              "href": "#"
+            },
+            {
+              "label": "Lead Generation",
+              "href": "#"
+            },
+            {
+              "label": "WordPress websites",
+              "href": "#"
+            }
+          ]
+        },
+        {
+          "heading": "Company",
+          "links": [
+            {
+              "label": "Home",
+              "href": "#top"
+            },
+            {
+              "label": "Insights",
+              "href": "#insights"
+            },
+            {
+              "label": "Careers",
+              "href": "#"
+            }
+          ]
+        }
+      ],
+      "addressHeading": "Address",
+      "copyright": "© 2026 Cotactic Media / Bangkok",
+      "legal": [
+        {
+          "label": "Privacy Policy",
+          "href": "#"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "#"
+        }
+      ]
+    },
+    "floating": {
+      "label": "Contact",
+      "phone": "Call",
+      "line": "LINE"
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "About us | Cotactic Media Digital Marketing Agency",
+      "description": "Meet Cotactic Media, the digital marketing agency that works like your own team, and the people behind every result."
+    },
+    "hero": {
+      "lead": "Digital Marketing",
+      "box": "Agency",
+      "sub": [
+        "That works like your own team,",
+        "to build Meaningful Results."
+      ]
+    },
+    "intro": {
+      "company": "Cotactic Media Co., Ltd.",
+      "name": "COTACTIC",
+      "body": [
+        "Cotactic Media is a full-service digital marketing agency. We look after each client's business as if we were their in-house team, to build Meaningful Results.",
+        "Every strategy is shaped around the client's budget and challenges, from family businesses and SMEs to large organisations."
+      ]
+    },
+    "beliefs": {
+      "eyebrow": "Our Belief",
+      "statement": "Results you can measure, with nothing hidden along the way.",
+      "items": [
+        {
+          "title": "Vision",
+          "body": "To be the leading marketing agency that crafts Five-Star Experiences; while unifying Marketing and Sales activities."
+        },
+        {
+          "title": "Mission",
+          "body": "To offer our partners Peace of Mind through our crafted marketing services and solutions."
+        },
+        {
+          "title": "Values",
+          "body": "Cleverness · Cordiality · Cultured. Think smart, work with heart, hold a professional standard."
+        },
+        {
+          "title": "Where we started",
+          "body": "Founded on 17 March 2016 by a startup founder who had been an agency client, and saw the blind spots we set out to fix."
+        }
+      ]
+    },
+    "why": {
+      "heading": "Why Cotactic",
+      "sub": "Three blind spots of the typical agency, and what we do differently.",
+      "team": {
+        "title": "Your own team",
+        "body": "One team covers strategy, ads, content, SEO and websites, every piece tied to the business end result."
+      },
+      "metrics": {
+        "title": "Tangible metrics",
+        "body": "Every campaign has goals and reporting you can actually measure, not just clicks."
+      },
+      "years": {
+        "label": "Year of Exp.",
+        "value": 10,
+        "title": "10 years in",
+        "body": "Growing businesses since 2016, from SMEs to leading brands."
+      },
+      "clear": {
+        "title": "No hidden costs",
+        "body": "See every baht of budget and fees, so success is clear and you grow with confidence."
+      }
+    },
+    "gallery": {
+      "villa": "The Cotactic team on a company trip",
+      "beach": "The Cotactic team by the sea",
+      "office": "New Year at the Cotactic office",
+      "kitchen": "The Cotactic team together"
+    },
+    "focus": {
+      "eyebrow": "Expertise",
+      "heading": "What COTACTIC MEDIA does best",
+      "body": "Full-service online marketing for businesses of every size, one team from strategy to measurement.",
+      "clientsLabel": "Trusted by",
+      "all": {
+        "label": "All services",
+        "href": "/en#platforms"
+      }
+    },
+    "team": {
+      "eyebrow": "Our people",
+      "heading": [
+        "The team behind",
+        "every result"
+      ],
+      "blurb": "Specialists who work as one team, from strategy and paid media to content and web development.",
+      "stats": [
+        {
+          "value": "15",
+          "label": "Specialists"
+        },
+        {
+          "value": "8",
+          "label": "Core services"
+        },
+        {
+          "value": "10",
+          "label": "Years"
+        }
+      ],
+      "members": [
+        {
+          "name": "NC",
+          "role": "Chief Executive Officer",
+          "photo": {
+            "$img": "people.nc",
+            "alt": "NC"
+          }
+        },
+        {
+          "name": "Jean",
+          "role": "CEO Assistant",
+          "photo": {
+            "$img": "people.jean",
+            "alt": "Jean"
+          }
+        },
+        {
+          "name": "Beau",
+          "role": "Sales Director",
+          "photo": {
+            "$img": "people.beau",
+            "alt": "Beau"
+          }
+        },
+        {
+          "name": "Ice",
+          "role": "Marketing & Creative Lead",
+          "photo": {
+            "$img": "people.ice",
+            "alt": "Ice"
+          }
+        },
+        {
+          "name": "Ploy",
+          "role": "Senior SEO Specialist",
+          "photo": {
+            "$img": "people.ploy",
+            "alt": "Ploy"
+          }
+        },
+        {
+          "name": "Mac",
+          "role": "Junior Back-End Developer",
+          "photo": {
+            "$img": "people.mac",
+            "alt": "Mac"
+          }
+        },
+        {
+          "name": "Zen",
+          "role": "Junior Marketing Operations Specialist",
+          "photo": {
+            "$img": "people.zen",
+            "alt": "Zen"
+          }
+        },
+        {
+          "name": "Beem",
+          "role": "Senior Marketing Operations Specialist",
+          "photo": {
+            "$img": "people.beem",
+            "alt": "Beem"
+          }
+        },
+        {
+          "name": "Boy",
+          "role": "Junior Graphic Designer",
+          "photo": {
+            "$img": "people.boy",
+            "alt": "Boy"
+          }
+        },
+        {
+          "name": "Got",
+          "role": "Junior Marketing Operations Specialist",
+          "photo": {
+            "$img": "people.got",
+            "alt": "Got"
+          }
+        },
+        {
+          "name": "Pear",
+          "role": "Junior Copywriter",
+          "photo": {
+            "$img": "people.pear",
+            "alt": "Pear"
+          }
+        },
+        {
+          "name": "Angie",
+          "role": "Junior KOL & Influencer Coordinator",
+          "photo": {
+            "$img": "people.angie",
+            "alt": "Angie"
+          }
+        },
+        {
+          "name": "Breeze",
+          "role": "Junior Front-End Developer",
+          "photo": {
+            "$img": "people.breeze",
+            "alt": "Breeze"
+          }
+        },
+        {
+          "name": "Ken",
+          "role": "Junior Marketing Operations Specialist",
+          "photo": {
+            "$img": "people.ken",
+            "alt": "Ken"
+          }
+        },
+        {
+          "name": "Tok",
+          "role": "Sales Director Assistant",
+          "photo": {
+            "$img": "people.tok",
+            "alt": "Tok"
+          }
+        }
+      ],
+      "leads": 4
+    }
+  }
+}

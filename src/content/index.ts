@@ -1,16 +1,13 @@
-import { en } from "./home.en";
-import { th } from "./home.th";
-import type { Home, Locale } from "./types";
+import { getMessages } from "@/i18n";
+import type { About, Home, Locale } from "./types";
 
 export const locales = ["th", "en"] as const satisfies readonly Locale[];
 export const defaultLocale: Locale = "th";
 
 export const hasLocale = (value: string): value is Locale => (locales as readonly string[]).includes(value);
 
-const dictionaries: Record<Locale, Home> = { th, en };
+/** Page dictionaries, loaded from `src/i18n/messages/{locale}.json`. */
+export const getHome = (locale: Locale): Home => getMessages(locale).home;
+export const getAbout = (locale: Locale): About => getMessages(locale).about;
 
-export function getHome(locale: Locale): Home {
-  return dictionaries[locale];
-}
-
-export type { Home, Locale } from "./types";
+export type { About, Home, Locale } from "./types";

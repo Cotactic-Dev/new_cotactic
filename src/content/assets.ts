@@ -12,6 +12,25 @@ export const team = {
   kitchen: { src: "/images/team/team-kitchen.webp", width: 1600, height: 1200 },
 };
 
+/** Team portraits (720×720), keyed by slug. Alt text lives with the name in the messages. */
+export const people = {
+  nc: { src: "/images/team/nc.webp", width: 720, height: 720 },
+  jean: { src: "/images/team/jean.webp", width: 720, height: 720 },
+  beau: { src: "/images/team/beau.webp", width: 720, height: 720 },
+  ice: { src: "/images/team/ice.webp", width: 720, height: 720 },
+  ploy: { src: "/images/team/ploy.webp", width: 720, height: 720 },
+  mac: { src: "/images/team/mac.webp", width: 720, height: 720 },
+  zen: { src: "/images/team/zen.webp", width: 720, height: 720 },
+  beem: { src: "/images/team/beem.webp", width: 720, height: 720 },
+  boy: { src: "/images/team/boy.webp", width: 720, height: 720 },
+  got: { src: "/images/team/got.webp", width: 720, height: 720 },
+  pear: { src: "/images/team/pear.webp", width: 720, height: 720 },
+  angie: { src: "/images/team/angie.webp", width: 720, height: 720 },
+  breeze: { src: "/images/team/breeze.webp", width: 720, height: 720 },
+  ken: { src: "/images/team/ken.webp", width: 720, height: 720 },
+  tok: { src: "/images/team/tok.webp", width: 720, height: 720 },
+};
+
 export const media: Img[] = [
   { src: "/images/media/9.webp", alt: "Bangkok Post", width: 300, height: 300 },
   { src: "/images/media/5.webp", alt: "Thairath Online", width: 1600, height: 670 },
