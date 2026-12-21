@@ -42,7 +42,8 @@ function TileColumn({ images, duration, reverse }: { images: Img[]; duration: nu
 
 /** Navy hero: copy + CTAs left, three columns of service tiles drifting in opposite directions right. */
 export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: Img[] }) {
-  const columns = [0, 1, 2].map((c) => images.filter((_, i) => i % 3 === c));
+  // Four columns, each starting at a different service so neighbours never match.
+  const columns = [0, 1, 2, 3].map((c) => images.map((_, i) => images[(i * 4 + c * 2) % images.length]).slice(0, 5));
   return (
     <section aria-labelledby="services-title" className="relative isolate overflow-hidden bg-navy text-white lg:min-h-[92svh]">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(255_255_255/.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_30%_40%,#000_10%,transparent_65%)]" />
@@ -50,15 +51,17 @@ export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: I
       {/* Tile wall: tilted, faded at the edges; sits behind the copy on small screens. */}
       <div
         aria-hidden
-        className="absolute inset-y-0 right-[-12%] -z-10 w-[85%] opacity-30 mask-[linear-gradient(transparent,#000_18%,#000_82%,transparent)] sm:right-[-6%] sm:w-[60%] lg:right-0 lg:w-[48%] lg:opacity-100"
+        className="absolute inset-y-0 right-[-12%] -z-10 w-[85%] opacity-30 mask-[linear-gradient(transparent,#000_18%,#000_82%,transparent)] sm:right-[-6%] sm:w-[70%] lg:right-[-4%] lg:w-[72%] lg:opacity-100"
       >
-        <div className="grid h-[140%] -translate-y-[12%] rotate-[-8deg] grid-cols-3 items-start gap-4">
+        <div className="grid h-[140%] -translate-y-[12%] rotate-[-8deg] grid-cols-4 items-start gap-4">
           <TileColumn images={columns[0]} duration={38} />
           <TileColumn images={columns[1]} duration={30} reverse />
           <TileColumn images={columns[2]} duration={42} />
+          <TileColumn images={columns[3]} duration={34} reverse />
         </div>
       </div>
-      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-[60%] bg-linear-to-r from-navy via-navy/90 to-transparent lg:block" />
+      {/* Shade under the copy: tiles stay visible behind the text but never compete with it. */}
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-[62%] bg-linear-to-r from-navy from-30% via-navy/75 to-transparent lg:block" />
 
       <div className="container-page flex min-h-[inherit] flex-col justify-center pt-40 pb-24 lg:pt-36">
         <Reveal><p className="eyebrow mb-5">{t.eyebrow}</p></Reveal>
