@@ -7,6 +7,7 @@ import { CountUp } from "@/components/shared/count-up";
 import { Reveal } from "@/components/shared/reveal";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
 import type { Home, Img, ServicesPage } from "@/content/types";
+import { linkProps } from "@/lib/links";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -160,7 +161,7 @@ export function ServiceGrid({ t, services }: { t: ServicesPage["list"]; services
               <li key={item.title} id={slug(item.title)} className="scroll-mt-28">
                 <Reveal delay={(i % 3) * 0.08} className="h-full">
                   <a
-                    href={item.href}
+                    {...linkProps(item.href)}
                     className="group flex h-full flex-col overflow-hidden rounded-xl bg-white text-ink transition-[translate,box-shadow] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(4_25_54/.12)]"
                   >
                     <div className="relative aspect-4/3 overflow-hidden bg-paper">

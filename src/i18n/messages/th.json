@@ -215,7 +215,7 @@
             "Google",
             "Facebook"
           ],
-          "href": "#",
+          "href": "https://leadcombo.com/",
           "image": {
             "$img": "serviceImages.leadCombo",
             "alt": "น้องเสือกับระบบ lead"
@@ -1123,7 +1123,7 @@
           "service": 6,
           "title": "Lead Combo",
           "body": "“ระบบ CRM ช่วยบริหาร Lead” เชื่อมต่อ Facebook Form และ Google Form ครบจบในที่เดียว แจ้งเตือน Lead ที่เข้ามา และติดตามการทำงานของ Sale แบบ Real-time",
-          "href": "#"
+          "href": "https://leadcombo.com/"
         },
         {
           "service": 7,

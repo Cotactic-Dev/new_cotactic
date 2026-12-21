@@ -5,9 +5,9 @@ import styles from "./services.module.css";
 
 type Services = SectionProps<"platforms">["t"]["services"];
 
-export function serviceLink(href: string) {
-  return href.startsWith("http") ? { href, target: "_blank", rel: "noopener" } : { href };
-}
+import { linkProps as serviceLink } from "@/lib/links";
+
+export { serviceLink };
 
 export function ServicePanel({ services }: { services: Services }) {
   const { title, tags } = services[0];

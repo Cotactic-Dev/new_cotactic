@@ -10,6 +10,7 @@ import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 import { SocialIcon, type SocialName } from "@/components/shared/social-icon";
 import { site } from "@/content/site";
+import { linkProps } from "@/lib/links";
 
 type Props = {
   label: string;
@@ -92,7 +93,7 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
                 return (
                   <li key={item.title}>
                     <a
-                      href={link(item.href)}
+                      {...linkProps(link(item.href))}
                       onPointerEnter={() => setPick(index)}
                       onFocus={() => setPick(index)}
                       onClick={() => setOpen(false)}
@@ -114,7 +115,7 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
             <AnimatePresence mode="wait" initial={false}>
               <motion.a
                 key={featured.title}
-                href={link(featured.href)}
+                {...linkProps(link(featured.href))}
                 onClick={() => setOpen(false)}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -145,7 +146,7 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
                     <li key={tag} className="rounded-full border border-line px-3 py-1 text-sm text-ink/80">{tag}</li>
                   ))}
                 </ul>
-                <a href={link(featured.href)} onClick={() => setOpen(false)}
+                <a {...linkProps(link(featured.href))} onClick={() => setOpen(false)}
                   className="group mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-navy">
                   <span className="border-b border-current pb-0.5">{copy.view}</span>
                   <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
