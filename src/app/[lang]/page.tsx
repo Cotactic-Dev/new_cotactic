@@ -26,7 +26,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <JsonLd locale={lang} />
       <SiteNav t={t.nav} {...p} />
       <main className="relative z-10 bg-navy">
-        <Hero t={t.hero} reviews={t.testimonials.items} {...p} />
+        <Hero t={t.hero} {...p} />
         <About t={t.about} {...p} />
         <Platforms t={t.platforms} {...p} />
         <Process t={t.process} {...p} />

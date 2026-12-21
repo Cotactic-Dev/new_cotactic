@@ -2,13 +2,12 @@ import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Section } from "@/components/shared/section";
-import type { Home, SectionProps } from "@/content/types";
+import { tunnelImages } from "@/content/assets";
+import type { SectionProps } from "@/content/types";
 import { PhotoScene } from "./hero/photo-scene";
 import { ReviewTunnel } from "./hero/review-tunnel";
 
-type Props = SectionProps<"hero"> & { reviews: Home["testimonials"]["items"] };
-
-export function Hero({ t, locale, reviews }: Props) {
+export function Hero({ t, locale }: SectionProps<"hero">) {
   return (
     <Section id="top" aria-labelledby="top-title" contained={false} padded={false} className="bg-navy text-white">
       {/* Opening: headline + concave review tunnel on a lit navy stage (reference: horizonx.so). */}
@@ -31,7 +30,7 @@ export function Hero({ t, locale, reviews }: Props) {
         </div>
 
         <div className="mt-[clamp(1.5rem,4svh,3rem)]">
-          <ReviewTunnel reviews={reviews} />
+          <ReviewTunnel images={tunnelImages} />
         </div>
 
         <div className="container-page mt-[clamp(1.5rem,4svh,3rem)] text-center">

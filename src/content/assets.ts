@@ -103,3 +103,25 @@ export const serviceImages = {
   wordpress: { src: "/images/services/wordpress.webp", width: 520, height: 328 },
   consultant: { src: "/images/services/consultant.webp", width: 830, height: 618 },
 };
+
+/** Hero tunnel: Cotactic social/blog creatives, mixed aspect ratios (height 760). */
+export const tunnelImages = [
+  { src: "/images/tunnel/t01.webp", width: 547, height: 760 },
+  { src: "/images/tunnel/t02.webp", width: 1140, height: 760 },
+  { src: "/images/tunnel/t03.webp", width: 760, height: 760 },
+  { src: "/images/tunnel/t04.webp", width: 471, height: 760 },
+  { src: "/images/tunnel/t05.webp", width: 1011, height: 760 },
+  { src: "/images/tunnel/t06.webp", width: 608, height: 760 },
+  { src: "/images/tunnel/t07.webp", width: 1353, height: 760 },
+  { src: "/images/tunnel/t08.webp", width: 570, height: 760 },
+  { src: "/images/tunnel/t09.webp", width: 912, height: 760 },
+  { src: "/images/tunnel/t10.webp", width: 502, height: 760 },
+  { src: "/images/tunnel/t11.webp", width: 1140, height: 760 },
+  { src: "/images/tunnel/t12.webp", width: 760, height: 760 },
+  { src: "/images/tunnel/t13.webp", width: 532, height: 760 },
+  { src: "/images/tunnel/t14.webp", width: 1216, height: 760 },
+  { src: "/images/tunnel/t15.webp", width: 646, height: 760 },
+  { src: "/images/tunnel/t16.webp", width: 1011, height: 760 },
+  { src: "/images/tunnel/t17.webp", width: 471, height: 760 },
+  { src: "/images/tunnel/t18.webp", width: 836, height: 760 },
+];
