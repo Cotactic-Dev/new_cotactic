@@ -58,7 +58,13 @@ export function AboutHero({ t }: { t: About["hero"] }) {
             </motion.span>
           </span>
         </h1>
-        <Reveal delay={0.5}><p className="mt-7 max-w-xl text-white/80 lg:text-lg">{t.sub}</p></Reveal>
+        <Reveal delay={0.5}>
+          <p className="mt-7 max-w-2xl text-white/80 lg:text-lg">
+            {t.sub.map((phrase, i) => (
+              <span key={phrase}>{i > 0 && " "}<span className="inline-block">{phrase}</span></span>
+            ))}
+          </p>
+        </Reveal>
       </div>
     </section>
   );

@@ -4,7 +4,8 @@ import type { Img, Locale } from "./types";
 export type TeamMember = { name: string; role: string; photo: Img };
 export type About = {
   meta: { title: string; description: string };
-  hero: { lead: string; box: string; sub: string };
+  /** `sub` phrases never break internally; lines wrap only between them. */
+  hero: { lead: string; box: string; sub: string[] };
   intro: { company: string; name: string; body: string[] };
   beliefs: { eyebrow: string; statement: string; items: { title: string; body: string }[] };
   why: {
@@ -62,7 +63,7 @@ const th: About = {
   hero: {
     lead: "Digital Marketing",
     box: "Agency",
-    sub: "ที่ดูแลธุรกิจคุณเหมือนทีมส่วนตัว เพื่อสร้างผลลัพธ์ที่มีความหมาย (Meaningful Result)",
+    sub: ["ที่ดูแลธุรกิจคุณเหมือนทีมส่วนตัว", "เพื่อสร้างผลลัพธ์ที่มีความหมาย", "(Meaningful Result)"],
   },
   intro: {
     company: "Cotactic Media Co., Ltd.",
@@ -120,7 +121,7 @@ const en: About = {
   hero: {
     lead: "Digital Marketing",
     box: "Agency",
-    sub: "That works like your own team, to build Meaningful Results.",
+    sub: ["That works like your own team,", "to build Meaningful Results."],
   },
   intro: {
     company: "Cotactic Media Co., Ltd.",
