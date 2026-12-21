@@ -2,7 +2,8 @@
 
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, useInView, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "motion/react";
-import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { holdScroll } from "@/components/shared/smooth-scroll";
 import type { SectionProps } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
@@ -69,6 +70,34 @@ function Stack({ t: { items } }: Props) {
   const [current, setCurrent] = useState(0);
   useMotionValueEvent(top, "change", setCurrent);
 
+  // Hold the page while each quote writes itself in, so a quick scroll can't skip past half a sentence.
+  // Once per card, only scrolling down, released when the text finishes (or after a safety timeout).
+  const done = useRef(new Set<number>());
+  const held = useRef(new Set<number>());
+  const holding = useRef<number | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const release = useCallback(() => {
+    if (holding.current === null) return;
+    holding.current = null;
+    window.clearTimeout(timer.current);
+    holdScroll(false);
+  }, []);
+  useEffect(() => release, [release]);
+  useMotionValueEvent(position, "change", (value) => {
+    const previous = position.getPrevious() ?? value;
+    if (value <= previous || holding.current !== null) return;
+    const index = Math.min(items.length - 1, Math.max(0, Math.round(value)));
+    if (value < index - 0.05 || done.current.has(index) || held.current.has(index)) return;
+    held.current.add(index);
+    holding.current = index;
+    holdScroll(true);
+    timer.current = window.setTimeout(release, 4000);
+  });
+  const finish = (index: number) => {
+    done.current.add(index);
+    if (holding.current === index) window.setTimeout(release, 250);
+  };
+
   return (
     <div ref={target} className="relative" style={{ height: `${100 + (items.length - 1) * 85}svh` }}>
       <div className="sticky top-0 flex h-svh flex-col items-center justify-center overflow-clip">
@@ -80,7 +109,7 @@ function Stack({ t: { items } }: Props) {
         <div ref={stage} className="relative isolate grid w-[76%] max-w-[58rem]">
           {items.map((item, index) => (
             <Layer key={item.name} position={position} index={index}>
-              <Testimonial item={item} gold={index === 2} active={visible && current === index} />
+              <Testimonial item={item} gold={index === 2} active={visible && current === index} onDone={() => finish(index)} />
             </Layer>
           ))}
         </div>

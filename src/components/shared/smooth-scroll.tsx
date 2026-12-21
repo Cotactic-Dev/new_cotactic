@@ -4,6 +4,25 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 
+let instance: Lenis | null = null;
+const blockedKeys = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Space", "Home", "End"]);
+const blockKeys = (event: KeyboardEvent) => {
+  if (blockedKeys.has(event.code) && !(event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement)) {
+    event.preventDefault();
+  }
+};
+
+/** Briefly hold the page still (e.g. while a quote finishes writing itself). Wheel via Lenis, keys natively. */
+export function holdScroll(hold: boolean) {
+  if (hold) {
+    instance?.stop();
+    window.addEventListener("keydown", blockKeys);
+  } else {
+    instance?.start();
+    window.removeEventListener("keydown", blockKeys);
+  }
+}
+
 /**
  * Weighted wheel/trackpad scrolling (Lenis). The window still scrolls natively underneath,
  * so `position: sticky` and Motion's `useScroll` keep working unchanged.
@@ -30,6 +49,7 @@ export function SmoothScroll() {
             autoToggle: true,
             autoRaf: true,
           });
+      instance = lenis;
     };
 
     start();
@@ -37,6 +57,7 @@ export function SmoothScroll() {
     return () => {
       reduce.removeEventListener("change", start);
       lenis?.destroy();
+      instance = null;
     };
   }, []);
 
