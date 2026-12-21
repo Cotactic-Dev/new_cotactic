@@ -11,12 +11,15 @@ type Props = {
   decimals?: number;
   prefix?: string;
   suffix?: string;
+  active?: boolean;
+  suffixClassName?: string;
   className?: string;
 };
 
-export function NumberRoll({ value, decimals = 0, prefix = "", suffix = "", className }: Props) {
+export function NumberRoll({ value, decimals = 0, prefix = "", suffix = "", active, suffixClassName = "text-gold", className }: Props) {
   const root = useRef<HTMLSpanElement>(null);
-  const visible = useInView(root, { once: true, amount: 0.4 });
+  const inView = useInView(root, { once: true, amount: 0.4 });
+  const visible = active ?? inView;
   const reduced = usePrefersReducedMotion();
   const formatted = value.toFixed(decimals);
 
@@ -36,7 +39,7 @@ export function NumberRoll({ value, decimals = 0, prefix = "", suffix = "", clas
   }, [visible, reduced, formatted]);
 
   return (
-    <span ref={root} className={cn("inline-block tabular-nums", className)}>
+    <span ref={root} className={cn("inline-block align-top tabular-nums", className)}>
       <span className="sr-only">{prefix}{formatted}{suffix}</span>
       <span aria-hidden className="flex leading-none">
         {prefix}
@@ -51,7 +54,7 @@ export function NumberRoll({ value, decimals = 0, prefix = "", suffix = "", clas
             </span>
           ) : char,
         )}
-        <span className="text-gold">{suffix}</span>
+        <span className={suffixClassName}>{suffix}</span>
       </span>
     </span>
   );

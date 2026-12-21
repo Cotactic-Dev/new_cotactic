@@ -1,6 +1,16 @@
-@keyframes progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+.slide {
+  display: grid;
+  align-content: space-between;
+  gap: clamp(1.5rem, 5svh, 4rem);
+  height: 100%;
+  padding: clamp(1rem, 4vw, 4rem);
+}
+
+@media (min-width: 64rem) {
+  .slide {
+    min-height: 66svh;
+    padding-block: 5svh;
+  }
 }
 
 @keyframes reveal {
@@ -9,22 +19,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .timer {
-    animation: progress 6s linear both;
-    animation-play-state: paused;
-  }
-
-  .cases[data-running="true"]:not(:focus-within) .timer {
-    animation-play-state: running;
-  }
-
-  @media (hover: hover) {
-    .cases[data-running="true"]:hover .timer {
-      animation-play-state: paused;
-    }
-  }
-
-  .textMetric {
+  .reveal {
     animation: reveal 0.7s var(--ease-expo);
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 42rem) {
+  .slide {
+    gap: 2svh;
+    padding-block: 3svh;
+  }
+
+  .slide li {
+    padding-block: 2svh;
   }
 }
