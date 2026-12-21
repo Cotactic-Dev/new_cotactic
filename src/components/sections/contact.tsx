@@ -33,7 +33,7 @@ export function Contact({ t, locale }: SectionProps<"contact">) {
           </div>
         </div>
       </ContactStage>
-      <div className="container-page grid gap-10 py-24 lg:grid-cols-12 lg:gap-6 lg:py-40">
+      <div className="container-page grid gap-10 py-24 lg:grid-cols-12 lg:gap-6 lg:pt-12 lg:pb-32">
         <div className="lg:col-span-5 lg:pt-8">
           <h3 className="text-[clamp(1.875rem,3.4vw,3.25rem)]">{t.heading}</h3>
           <p className="mt-6 max-w-[48ch] text-ink/75">{t.body}</p>

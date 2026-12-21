@@ -34,7 +34,7 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
             <ServiceRow key={lead} index={index}>
               <div className={index % 2 ? "lg:order-last" : undefined}>
                 <h3 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-balance text-white">
-                  <span className="bg-linear-to-r from-gold to-white bg-clip-text text-transparent">{lead}</span>{" "}
+                  <span className="-my-[0.2em] inline-block bg-linear-to-r from-gold to-white bg-clip-text py-[0.2em] text-transparent">{lead}</span>{" "}
                   <span className="block">{rest}</span>
                 </h3>
                 <p className="mt-5 max-w-[45ch] text-fog lg:text-lg">{blurb}</p>

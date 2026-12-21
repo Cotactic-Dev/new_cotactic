@@ -38,7 +38,7 @@ export function ContactStage({ children, eyebrow, display, images }: Props) {
   const y = useTransform(scrollYProgress, [0, 0.7], ["0svh", "-9svh"]);
 
   return (
-    <div ref={track} className={active ? "h-[200svh]" : undefined}>
+    <div ref={track} className={active ? "h-[180svh]" : undefined}>
       <div className={active ? "sticky top-0 h-svh" : undefined}>
         <motion.div
           className={`z-10 bg-navy focus-within:[clip-path:none]! ${active ? "absolute inset-0" : "relative"}`}
