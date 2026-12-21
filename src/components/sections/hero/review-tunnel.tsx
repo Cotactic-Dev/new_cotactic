@@ -17,6 +17,7 @@ const vertex = /* glsl */ `
   uniform float uA;     // px: x = uA * tan(t)
   uniform float uH0;    // px: card height at the centre
   uniform float uEdge;
+  uniform float uTilt;  // -1..1 from drag / scroll velocity: cards flip and lean with the motion
   varying vec2 vUv;
   varying float vT;
   void main() {
@@ -30,6 +31,9 @@ const vertex = /* glsl */ `
     float exit = smoothstep(0.75, 1.25, u);
     x += sign(t) * exit * exit * uA * 0.6;
     float y = position.y * uH0 * sec * sec;
+    // Velocity tilt: the card turns (leading edge shorter, trailing edge taller) and leans like a flipped page.
+    y *= 1.0 + uTilt * 0.35 * position.x;
+    x += uTilt * position.y * uH0 * sec * sec * 0.18;
     vUv = uv;
     vT = t;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(x, y, 0.0, 1.0);
@@ -68,6 +72,11 @@ const fragment = /* glsl */ `
     #include <colorspace_fragment>
   }
 `;
+
+/** True when the pointer has not moved for a moment during a drag (so releasing does not fling). */
+function isHeldStill(drag: { time: number }, now: number) {
+  return now - drag.time > 80;
+}
 
 /** Cotactic creatives in a WebGL tunnel fold slider (decorative, aria-hidden). */
 export function ReviewTunnel({ images }: { images: Card[] }) {
@@ -111,6 +120,7 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
             uA: { value: 0 },
             uH0: { value: 0 },
             uEdge: { value: EDGE },
+            uTilt: { value: 0 },
             uSize: { value: new THREE.Vector2(1, 1) },
           },
         });
@@ -142,12 +152,47 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
       resize();
 
       let offset = 0;
-      let paused = false;
+      let velocity = reduced ? 0 : -SPEED; // tunnel angle per second
+      let tilt = 0;
+      let hovering = false;
+      let drag: { id: number; x: number; time: number } | null = null;
+      let dragVelocity = 0;
       let visible = true;
-      const onEnter = () => (paused = true);
-      const onLeave = () => (paused = false);
+      const onEnter = () => (hovering = true);
+      const onLeave = () => (hovering = false);
+      // Drag left/right to scroll the tunnel; on release it coasts with inertia back to autoplay speed.
+      const onDown = (event: PointerEvent) => {
+        if (event.button !== 0) return;
+        drag = { id: event.pointerId, x: event.clientX, time: event.timeStamp };
+        dragVelocity = 0;
+        try {
+          host.setPointerCapture(event.pointerId);
+        } catch {
+          // pointer already gone (e.g. synthetic event): drag still works while over the stage
+        }
+        host.dataset.dragging = "";
+      };
+      const onMove = (event: PointerEvent) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        const dx = event.clientX - drag.x;
+        const elapsed = Math.max(1, event.timeStamp - drag.time) / 1000;
+        offset += dx / a;
+        dragVelocity = dragVelocity * 0.6 + (dx / a / elapsed) * 0.4;
+        drag = { ...drag, x: event.clientX, time: event.timeStamp };
+        dirty = true;
+      };
+      const onUp = (event: PointerEvent) => {
+        if (!drag || event.pointerId !== drag.id) return;
+        velocity = Math.max(-3, Math.min(3, dragVelocity));
+        drag = null;
+        delete host.dataset.dragging;
+      };
       host.addEventListener("pointerenter", onEnter);
       host.addEventListener("pointerleave", onLeave);
+      host.addEventListener("pointerdown", onDown);
+      host.addEventListener("pointermove", onMove);
+      host.addEventListener("pointerup", onUp);
+      host.addEventListener("pointercancel", onUp);
       const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
       io.observe(host);
 
@@ -158,13 +203,24 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         const dt = Math.min(0.1, (now - last) / 1000);
         last = now;
         if (!visible) return;
-        const moving = !reduced && !paused;
-        if (!moving && !dirty) return;
+        // Physics: while dragging, the hand drives offset; otherwise velocity eases toward the cruise speed.
+        const cruise = reduced || hovering ? 0 : -SPEED;
+        if (drag) {
+          if (isHeldStill(drag, now)) dragVelocity *= 0.8; // holding still: no fling on release
+        } else {
+          velocity += (cruise - velocity) * (1 - Math.exp(-dt * 1.6));
+          offset += velocity * dt;
+        }
+        const live = drag ? dragVelocity : velocity;
+        const targetTilt = reduced ? 0 : Math.max(-1, Math.min(1, live / 1.2));
+        tilt += (targetTilt - tilt) * (1 - Math.exp(-dt * 8));
+        const still = Math.abs(velocity) < 1e-4 && Math.abs(tilt) < 1e-3 && !drag;
+        if (still && !dirty) return;
         dirty = false;
         const spans = widths.map((k) => (k * h0) / a);
         const gap = (GAP * h0) / a;
         const total = spans.reduce((sum, s) => sum + s + gap, 0);
-        if (moving) offset = (offset - SPEED * dt) % total;
+        offset %= total;
         let run = 0;
         meshes.forEach(({ mesh, material }, i) => {
           const centre = run + spans[i] / 2;
@@ -178,6 +234,7 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
           material.uniforms.uA.value = a;
           material.uniforms.uH0.value = h0;
           material.uniforms.uSize.value.set(widths[i] * h0, h0);
+          material.uniforms.uTilt.value = tilt;
         });
         renderer.render(scene, camera);
       };
@@ -189,6 +246,10 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         io.disconnect();
         host.removeEventListener("pointerenter", onEnter);
         host.removeEventListener("pointerleave", onLeave);
+        host.removeEventListener("pointerdown", onDown);
+        host.removeEventListener("pointermove", onMove);
+        host.removeEventListener("pointerup", onUp);
+        host.removeEventListener("pointercancel", onUp);
         meshes.forEach(({ material, texture }) => {
           material.dispose();
           texture.dispose();

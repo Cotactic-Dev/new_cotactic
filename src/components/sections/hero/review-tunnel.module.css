@@ -1,6 +1,9 @@
 /* WebGL tunnel stage: the canvas fills this box; height comes from the hero's flex layout. */
 .stage {
   position: relative;
+  cursor: grab;
+  touch-action: pan-y; /* vertical page scroll stays native; horizontal drags move the tunnel */
+  user-select: none;
   height: 100%;
   min-height: 12rem;
 }
@@ -14,3 +17,4 @@
   pointer-events: none;
   display: block;
 }
+.stage[data-dragging] { cursor: grabbing; }
