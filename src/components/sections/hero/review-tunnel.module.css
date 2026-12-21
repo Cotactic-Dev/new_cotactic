@@ -1,29 +1,16 @@
-/* Tunnel fold strip (reference: horizonx.so hero). Not a real 3D cylinder: a flat strip whose cards are
-   placed at X = A·tan(t) and scaled by sec²(t), so cards grow ~2.6× towards the edges while ~12 stay
-   visible. JS writes --x, --s, --ry, --blur per card each frame. */
+/* WebGL tunnel stage: the canvas fills this box; height comes from the hero's flex layout. */
 .stage {
-  --pp: 900px;
   position: relative;
   height: 100%;
   min-height: 12rem;
-  perspective: 1400px;
-  /* Clip sideways only: edge cards grow taller than the stage and must not be cut flat top/bottom. */
-  overflow-x: clip;
-  overflow-y: visible;
 }
-.card {
+/* Canvas overflows the stage vertically so the tall edge walls are not cut flat. */
+.canvas {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  height: var(--h0, 130px);
-  width: calc(var(--h0, 130px) * var(--k));
-  /* Each card folds like a door around its own centre (own perspective), then stretches on exit. */
-  transform: translate(-50%, -50%) translateX(var(--x, 0px)) perspective(var(--pp, 900px)) rotateY(var(--ry, 0deg))
-    scale(var(--s, 1)) scaleX(var(--sx, 1));
-  /* Spectral fringe: offset red / blue ghosts that grow towards the edges (optical effect, not brand colour). */
-  filter: blur(var(--blur, 0px)) drop-shadow(var(--fr, 0px) 0 0 rgb(255 40 90 / var(--fa, 0)))
-    drop-shadow(calc(var(--fr, 0px) * -1) 0 0 rgb(40 150 255 / var(--fa, 0)));
-  opacity: var(--o, 1);
-  will-change: transform;
+  left: 0;
+  top: -35%;
+  width: 100%;
+  height: 170%;
+  pointer-events: none;
+  display: block;
 }
-.card[data-off] { visibility: hidden; }
