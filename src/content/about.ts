@@ -4,19 +4,19 @@ import type { Img, Locale } from "./types";
 export type TeamMember = { name: string; role: string; photo: Img };
 export type About = {
   meta: { title: string; description: string };
-  intro: { eyebrow: string; heading: [string, string]; body: string };
-  /** Rich line: `[plain, highlighted, plain, …]` alternate, odd indexes render gold. */
-  pillars: { eyebrow: string; heading: string; items: { label: string; line: string[] }[]; values: string[] };
-  story: {
-    eyebrow: string;
-    heading: [string, string];
-    founded: { day: string; year: string };
-    lead: string;
-    painsLabel: string;
-    pains: string[];
-    answer: string;
+  hero: { lead: string; box: string; sub: string; crumbs: [string, string] };
+  intro: { company: string; name: string; body: string[] };
+  beliefs: { eyebrow: string; statement: string; items: { title: string; body: string }[] };
+  why: {
+    heading: string;
+    sub: string;
+    team: { title: string; body: string };
+    metrics: { title: string; body: string };
+    years: { label: string; value: number; title: string; body: string };
+    clear: { title: string; body: string };
   };
-  expertise: { eyebrow: string; heading: [string, string]; body: string; more: string; all: { label: string; href: string } };
+  gallery: { villa: string; beach: string; office: string; kitchen: string };
+  focus: { eyebrow: string; heading: string; body: string; clientsLabel: string; all: { label: string; href: string } };
   team: {
     eyebrow: string;
     heading: [string, string];
@@ -59,38 +59,44 @@ const th: About = {
     title: "เกี่ยวกับเรา | Cotactic Media Digital Marketing Agency",
     description: "รู้จัก Cotactic Media เอเจนซี่การตลาดออนไลน์ที่ดูแลธุรกิจคุณเหมือนทีมส่วนตัว และทีมงานผู้อยู่เบื้องหลังความสำเร็จ",
   },
+  hero: {
+    lead: "Digital Marketing",
+    box: "Agency",
+    sub: "ที่ดูแลธุรกิจคุณเหมือนทีมส่วนตัว เพื่อสร้างผลลัพธ์ที่มีความหมาย (Meaningful Result)",
+    crumbs: ["หน้าแรก", "เกี่ยวกับเรา"],
+  },
   intro: {
-    eyebrow: "เกี่ยวกับเรา",
-    heading: ["Digital Marketing Agency", "ที่ดูแลธุรกิจคุณเหมือนทีมส่วนตัว"],
-    body: "Cotactic Media ให้บริการการตลาดออนไลน์แบบครบวงจร ดูแลธุรกิจของลูกค้าเสมือนเป็นทีมภายใน เพื่อสร้างผลลัพธ์ที่มีความหมาย (Meaningful Result) ด้วยกลยุทธ์ที่ออกแบบให้เหมาะกับงบประมาณและความท้าทายของแต่ละธุรกิจ",
+    company: "Cotactic Media Co., Ltd.",
+    name: "COTACTIC",
+    body: [
+      "Cotactic Media คือ Digital Marketing Agency ที่ให้บริการการตลาดออนไลน์แบบครบวงจร เน้นดูแลธุรกิจของลูกค้าเสมือนเป็นทีมภายใน เพื่อสร้างผลลัพธ์ที่มีความหมาย (Meaningful Result)",
+      "เราออกแบบกลยุทธ์ให้เหมาะกับงบประมาณและความท้าทายของลูกค้าแต่ละราย ตั้งแต่ธุรกิจครอบครัว SME ไปจนถึงองค์กรขนาดใหญ่",
+    ],
   },
-  pillars: {
-    eyebrow: "สิ่งที่เรายึดถือ",
-    heading: "Vision, Mission & Values",
+  beliefs: {
+    eyebrow: "Our Belief",
+    statement: "ผลลัพธ์ที่วัดได้จริง และโปร่งใสในทุกขั้นตอน",
     items: [
-      { label: "Vision", line: ["To be the leading marketing agency that crafts ", "Five-Star Experiences", "; while ", "unifying Marketing and Sales activities", "."] },
-      { label: "Mission", line: ["To offer our partners ", "Peace of Mind", " through our crafted marketing services and solutions."] },
+      { title: "Vision", body: "To be the leading marketing agency that crafts Five-Star Experiences; while unifying Marketing and Sales activities." },
+      { title: "Mission", body: "To offer our partners Peace of Mind through our crafted marketing services and solutions." },
+      { title: "Values", body: "Cleverness · Cordiality · Cultured คิดอย่างชาญฉลาด ทำงานด้วยใจ และมีมาตรฐานแบบมืออาชีพ" },
+      { title: "จุดเริ่มต้น", body: "ก่อตั้งเมื่อ 17 มีนาคม 2559 จากประสบการณ์ของ CEO ที่เป็นเจ้าของธุรกิจ Startup และเคยเป็นลูกค้าเอเจนซี่มาก่อน จึงเห็นจุดบอดที่เราตั้งใจแก้" },
     ],
-    values: ["Cleverness", "Cordiality", "Cultured"],
   },
-  story: {
-    eyebrow: "ความเป็นมาของ COTACTIC",
-    heading: ["เริ่มจากเจ้าของธุรกิจ", "ที่เคยเป็นลูกค้าเอเจนซี่มาก่อน"],
-    founded: { day: "17 มีนาคม", year: "2559" },
-    lead: "จุดเริ่มต้นของ Cotactic ไม่ได้มาจากนักการตลาดโดยตรง แต่มาจากประสบการณ์ของ CEO ที่เป็นเจ้าของธุรกิจ Startup และเคยใช้บริการด้านการตลาดดิจิทัลมาก่อน ทำให้เราเห็นจุดบอดของ Digital Marketing Agency ทั่วไป",
-    painsLabel: "จุดบอดที่เราตั้งใจแก้",
-    pains: [
-      "ขาดการเชื่อมโยงกับผลลัพธ์ทางธุรกิจ (End Result) ที่ผู้ประกอบการต้องการ",
-      "ไม่สามารถส่งมอบตัวชี้วัดที่จับต้องได้และวัดผลได้จริง (Tangible Metrics)",
-      "มีค่าใช้จ่ายแอบแฝงที่ไม่โปร่งใส",
-    ],
-    answer: "Cotactic จึงถือกำเนิดขึ้นเพื่อเป็นเอเจนซี่ที่มุ่งส่งมอบผลลัพธ์ที่วัดผลได้จริง โปร่งใสทุกขั้นตอน ไม่มีค่าใช้จ่ายแอบแฝง ให้ลูกค้ามองเห็นภาพความสำเร็จชัดเจน และเติบโตไปกับเราอย่างมั่นใจ",
+  why: {
+    heading: "ทำไมต้องเลือก Cotactic",
+    sub: "สามจุดบอดของเอเจนซี่ทั่วไป คือสิ่งที่เราตั้งใจทำให้ต่าง",
+    team: { title: "ดูแลเหมือนทีมส่วนตัว", body: "ทีมเดียวดูแลครบ ตั้งแต่กลยุทธ์ โฆษณา คอนเทนต์ SEO ไปจนถึงเว็บไซต์ ผูกทุกงานกับผลลัพธ์ทางธุรกิจ (End Result)" },
+    metrics: { title: "ตัวชี้วัดที่จับต้องได้", body: "ทุกแคมเปญมีเป้าหมายและรายงานที่วัดผลได้จริง (Tangible Metrics) ไม่ใช่แค่ยอดคลิก" },
+    years: { label: "Year of Exp.", value: 10, title: "ประสบการณ์ 10 ปี", body: "ดูแลธุรกิจมาตั้งแต่ปี 2559 ทั้ง SME และองค์กรชั้นนำ" },
+    clear: { title: "โปร่งใส ไม่มีค่าแอบแฝง", body: "เห็นงบและค่าใช้จ่ายทุกบาท ให้มองเห็นภาพความสำเร็จชัดเจน และเติบโตไปด้วยกันอย่างมั่นใจ" },
   },
-  expertise: {
+  gallery: { villa: "ทีม Cotactic ทริปบริษัท", beach: "ทีม Cotactic ริมทะเล", office: "งานปีใหม่ที่ออฟฟิศ Cotactic", kitchen: "ทีม Cotactic ทำกิจกรรมร่วมกัน" },
+  focus: {
     eyebrow: "ความเชี่ยวชาญ",
-    heading: ["ความเชี่ยวชาญเฉพาะทางของ", "COTACTIC MEDIA"],
-    body: "บริการการตลาดออนไลน์ครบวงจรสำหรับธุรกิจทุกขนาด โดยมีบริการหลักที่ครอบคลุมหลายด้าน",
-    more: "ดูรายละเอียดบริการ",
+    heading: "ความเชี่ยวชาญเฉพาะทางของ COTACTIC MEDIA",
+    body: "บริการการตลาดออนไลน์ครบวงจรสำหรับธุรกิจทุกขนาด ทีมเดียวดูแลตั้งแต่วางกลยุทธ์จนวัดผล",
+    clientsLabel: "ได้รับความไว้วางใจจาก",
     all: { label: "ดูบริการทั้งหมด", href: "/th#platforms" },
   },
   team: {
@@ -112,38 +118,44 @@ const en: About = {
     title: "About us | Cotactic Media Digital Marketing Agency",
     description: "Meet Cotactic Media, the digital marketing agency that works like your own team, and the people behind every result.",
   },
+  hero: {
+    lead: "Digital Marketing",
+    box: "Agency",
+    sub: "That works like your own team, to build Meaningful Results.",
+    crumbs: ["Home", "About us"],
+  },
   intro: {
-    eyebrow: "About us",
-    heading: ["The digital marketing agency", "that works like your own team"],
-    body: "Cotactic Media is a full-service online marketing agency. We look after each client's business as if we were their in-house team, building Meaningful Results with strategies shaped around every budget and challenge.",
+    company: "Cotactic Media Co., Ltd.",
+    name: "COTACTIC",
+    body: [
+      "Cotactic Media is a full-service digital marketing agency. We look after each client's business as if we were their in-house team, to build Meaningful Results.",
+      "Every strategy is shaped around the client's budget and challenges, from family businesses and SMEs to large organisations.",
+    ],
   },
-  pillars: {
-    eyebrow: "What we stand for",
-    heading: "Vision, Mission & Values",
+  beliefs: {
+    eyebrow: "Our Belief",
+    statement: "Results you can measure, with nothing hidden along the way.",
     items: [
-      { label: "Vision", line: ["To be the leading marketing agency that crafts ", "Five-Star Experiences", "; while ", "unifying Marketing and Sales activities", "."] },
-      { label: "Mission", line: ["To offer our partners ", "Peace of Mind", " through our crafted marketing services and solutions."] },
+      { title: "Vision", body: "To be the leading marketing agency that crafts Five-Star Experiences; while unifying Marketing and Sales activities." },
+      { title: "Mission", body: "To offer our partners Peace of Mind through our crafted marketing services and solutions." },
+      { title: "Values", body: "Cleverness · Cordiality · Cultured. Think smart, work with heart, hold a professional standard." },
+      { title: "Where we started", body: "Founded on 17 March 2016 by a startup founder who had been an agency client, and saw the blind spots we set out to fix." },
     ],
-    values: ["Cleverness", "Cordiality", "Cultured"],
   },
-  story: {
-    eyebrow: "Our story",
-    heading: ["Started by a business owner", "who used to hire agencies"],
-    founded: { day: "17 March", year: "2016" },
-    lead: "Cotactic didn't start with marketers. It started with our CEO, a startup founder who had been an agency client and kept running into the same blind spots.",
-    painsLabel: "The blind spots we set out to fix",
-    pains: [
-      "Work that never connects to the business end result owners actually need",
-      "No tangible, measurable metrics to show for the spend",
-      "Hidden costs and fees that aren't transparent",
-    ],
-    answer: "So Cotactic was built to deliver measurable results with full transparency and no hidden costs, so clients see exactly what success looks like and grow with us confidently.",
+  why: {
+    heading: "Why Cotactic",
+    sub: "Three blind spots of the typical agency, and what we do differently.",
+    team: { title: "Your own team", body: "One team covers strategy, ads, content, SEO and websites, every piece tied to the business end result." },
+    metrics: { title: "Tangible metrics", body: "Every campaign has goals and reporting you can actually measure, not just clicks." },
+    years: { label: "Year of Exp.", value: 10, title: "10 years in", body: "Growing businesses since 2016, from SMEs to leading brands." },
+    clear: { title: "No hidden costs", body: "See every baht of budget and fees, so success is clear and you grow with confidence." },
   },
-  expertise: {
+  gallery: { villa: "The Cotactic team on a company trip", beach: "The Cotactic team by the sea", office: "New Year at the Cotactic office", kitchen: "The Cotactic team together" },
+  focus: {
     eyebrow: "Expertise",
-    heading: ["What", "COTACTIC MEDIA does best"],
-    body: "Full-service online marketing for businesses of every size, built around these core services.",
-    more: "View service",
+    heading: "What COTACTIC MEDIA does best",
+    body: "Full-service online marketing for businesses of every size, one team from strategy to measurement.",
+    clientsLabel: "Trusted by",
     all: { label: "All services", href: "/en#platforms" },
   },
   team: {

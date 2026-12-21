@@ -1,14 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Expertise, Pillars, Story } from "@/components/about/sections";
+import { AboutHero, Beliefs, Focus, Gallery, Intro, Why } from "@/components/about/sections";
 import { Team } from "@/components/about/team";
 import { Contact } from "@/components/sections/contact";
 import { FloatingContact } from "@/components/sections/floating-contact";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteNav } from "@/components/sections/site-nav";
-import { Testimonials } from "@/components/sections/testimonials";
-import { Reveal } from "@/components/shared/reveal";
-import { LetterDodge } from "@/components/text-fx/letter-dodge";
 import { getHome, hasLocale } from "@/content";
 import { getAbout } from "@/content/about";
 
@@ -36,21 +33,13 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     <>
       <SiteNav t={nav} services={home.platforms} page="/about" {...p} />
       <main className="relative z-10 bg-navy">
-        <section aria-labelledby="about-title" className="container-page pt-40 pb-8 text-white lg:pt-48">
-          <Reveal><p className="eyebrow mb-5">{t.intro.eyebrow}</p></Reveal>
-          <Reveal delay={0.08}>
-            <h1 id="about-title" className="max-w-[18ch] text-[clamp(2.25rem,5.6vw,5.5rem)] leading-[1.05] uppercase text-balance">
-              <LetterDodge text={t.intro.heading[0]} />{" "}
-              <span className="text-gold normal-case"><LetterDodge text={t.intro.heading[1]} /></span>
-            </h1>
-          </Reveal>
-          <Reveal delay={0.16}><p className="mt-8 max-w-2xl text-fog lg:text-lg">{t.intro.body}</p></Reveal>
-        </section>
-        <Pillars t={t.pillars} />
-        <Story t={t.story} />
-        <Expertise t={t.expertise} services={home.platforms.services.slice(0, 3)} />
+        <AboutHero t={t.hero} {...p} />
+        <Intro t={t.intro} />
+        <Beliefs t={t.beliefs} />
+        <Why t={t.why} gallery={t.gallery} />
+        <Gallery t={t.gallery} />
         <Team t={t.team} />
-        <Testimonials t={home.testimonials} {...p} />
+        <Focus t={t.focus} services={home.nav.servicesMenu.items.map((i) => home.platforms.services[i].title)} logos={home.clients.logos} />
         <Contact t={home.contact} {...p} />
       </main>
       <SiteFooter t={home.footer} {...p} />

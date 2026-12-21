@@ -1,185 +1,262 @@
 "use client";
 
-import { ArrowUpRight, Compass, Gem, Target } from "lucide-react";
-import { motion } from "motion/react";
+import { animate, motion, useInView, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
+import { Marquee } from "@/components/ui/marquee";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
 import type { About } from "@/content/about";
-import type { Home } from "@/content/types";
+import { logoWhite, team as photos } from "@/content/assets";
+import type { Img, Locale } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
+const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Gold marker that sweeps under a highlighted phrase once it scrolls into view (wraps across lines). */
-function Mark({ children, delay = 0 }: { children: string; delay?: number }) {
+/** Page hero: team photo under a navy wash, slow settle + scroll parallax; gold box wipes in behind its word. */
+export function AboutHero({ t, locale }: { t: About["hero"]; locale: Locale }) {
   const reduce = usePrefersReducedMotion();
-  return (
-    <motion.span
-      className="bg-[linear-gradient(var(--gold),var(--gold))] bg-no-repeat bg-position-[0_88%] box-decoration-clone text-navy"
-      initial={reduce ? { backgroundSize: "100% 0.4em" } : { backgroundSize: "0% 0.4em" }}
-      whileInView={{ backgroundSize: "100% 0.4em" }}
-      viewport={{ once: true, amount: 1 }}
-      transition={{ duration: 0.9, delay, ease }}
-    >
-      {children}
-    </motion.span>
-  );
-}
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
 
-/** Vision / Mission cards + the three values. Light section between navy ones. */
-export function Pillars({ t }: { t: About["pillars"] }) {
-  const icons = [Compass, Target];
   return (
-    <Section id="pillars" aria-labelledby="pillars-title" className="bg-paper py-24 text-ink lg:py-36">
-      <Reveal><p className="eyebrow mb-4 text-stone">{t.eyebrow}</p></Reveal>
-      <Reveal delay={0.08}>
-        <h2 id="pillars-title" className="text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.05] uppercase">
-          <LetterDodge text={t.heading} />
-        </h2>
-      </Reveal>
+    <section ref={ref} aria-labelledby="about-title" className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-navy text-white">
+      <motion.div className="absolute inset-0 -z-10" style={{ y }}>
+        <motion.div
+          className="absolute inset-0"
+          initial={reduce ? false : { scale: 1.12 }}
+          animate={{ scale: 1 }}
+          transition={{ duration: 2.4, ease }}
+        >
+          <Image {...photos.villa} alt="" priority sizes="100vw" className="size-full object-cover" />
+        </motion.div>
+      </motion.div>
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_25_54/.92)_0%,rgb(4_25_54/.7)_45%,rgb(4_25_54/.35)_100%)]" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-navy to-transparent" />
 
-      <div className="mt-14 grid gap-5 lg:grid-cols-2">
-        {t.items.map((item, i) => {
-          const Icon = icons[i] ?? Compass;
-          return (
-            <Reveal key={item.label} delay={i * 0.1}>
-              <article className="isolate flex h-full flex-col rounded-[2rem] bg-white p-8 shadow-[0_20px_50px_rgb(4_25_54/.06)] lg:p-12">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-12 place-items-center rounded-full bg-navy text-gold">
-                    <Icon aria-hidden className="size-5" strokeWidth={1.6} />
-                  </span>
-                  <h3 className="font-display text-xl uppercase tracking-wide">{item.label}</h3>
-                </div>
-                <p className="mt-10 font-display text-[clamp(1.375rem,2vw,1.875rem)] leading-[1.4] text-ink/80">
-                  {item.line.map((part, n) => (n % 2 ? <Mark key={n} delay={0.2 + n * 0.15}>{part}</Mark> : <span key={n}>{part}</span>))}
-                </p>
-              </article>
-            </Reveal>
-          );
-        })}
+      <div className="container-page pt-40 pb-16 lg:pb-24">
+        <h1 id="about-title" className="font-display text-[clamp(2.5rem,7vw,6.5rem)] leading-[1.05] uppercase">
+          <Reveal><span className="block">{t.lead}</span></Reveal>
+          <span className="relative mt-2 inline-block px-[0.18em] text-navy">
+            <motion.span
+              aria-hidden
+              className="absolute inset-0 -z-10 origin-left rounded-[0.12em] bg-gold"
+              initial={reduce ? false : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 0.9, delay: 0.35, ease }}
+            />
+            <motion.span
+              className="inline-block"
+              initial={reduce ? false : { opacity: 0, y: "0.3em" }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.75, ease }}
+            >
+              {t.box}
+            </motion.span>
+          </span>
+        </h1>
+        <Reveal delay={0.5}><p className="mt-7 max-w-xl text-white/80 lg:text-lg">{t.sub}</p></Reveal>
+        <Reveal delay={0.6}>
+          <nav aria-label="Breadcrumb" className="mt-10 text-sm">
+            <Link href={`/${locale}`} className="font-semibold text-white hover:text-gold">{t.crumbs[0]}</Link>
+            <span className="mx-2 text-white/40">/</span>
+            <span aria-current="page" className="text-white/60">{t.crumbs[1]}</span>
+          </nav>
+        </Reveal>
       </div>
-
-      <Reveal delay={0.1}>
-        <div className="mt-5 flex flex-col gap-8 rounded-[2rem] bg-navy p-8 text-white lg:flex-row lg:items-center lg:p-12">
-          <div className="flex items-center gap-3 lg:w-56 lg:shrink-0">
-            <span className="grid size-12 place-items-center rounded-full bg-gold text-navy">
-              <Gem aria-hidden className="size-5" strokeWidth={1.6} />
-            </span>
-            <h3 className="font-display text-xl uppercase tracking-wide">Values</h3>
-          </div>
-          <ul className="grid flex-1 gap-4 sm:grid-cols-3">
-            {t.values.map((value, i) => (
-              <li key={value} className="border-t border-line-dark pt-4">
-                <span className="font-display text-sm text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-2 font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-none uppercase">
-                  <span className="text-gold">C</span>{value.slice(1)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
-    </Section>
+    </section>
   );
 }
 
-/** Founding story: date, lead, three agency blind spots struck through on scroll, then the answer. */
-export function Story({ t }: { t: About["story"] }) {
-  const reduce = usePrefersReducedMotion();
+/** Company name left, two paragraphs right. */
+export function Intro({ t }: { t: About["intro"] }) {
   return (
-    <Section id="story" aria-labelledby="story-title" className="bg-navy py-24 text-white lg:py-36">
-      <div className="grid gap-14 lg:grid-cols-12">
+    <Section id="intro" aria-labelledby="intro-title" className="bg-paper py-24 text-ink lg:py-32">
+      <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-32">
-            <Reveal><p className="eyebrow mb-4">{t.eyebrow}</p></Reveal>
-            <Reveal delay={0.08}>
-              <p className="font-display text-[clamp(5rem,12vw,11rem)] leading-[0.85] text-gold">{t.founded.year}</p>
-              <p className="mt-3 font-display text-xl uppercase text-fog">{t.founded.day}</p>
-            </Reveal>
-          </div>
-        </div>
-        <div className="lg:col-span-7">
-          <Reveal>
-            <h2 id="story-title" className="text-[clamp(1.875rem,3.6vw,3.25rem)] leading-[1.15] text-balance">
-              {t.heading[0]} <span className="text-fog">{t.heading[1]}</span>
+          <Reveal><p className="text-sm font-semibold">{t.company}</p></Reveal>
+          <Reveal delay={0.08}>
+            <h2 id="intro-title" className="mt-4 font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-none text-navy">
+              <LetterDodge text={t.name} />
             </h2>
           </Reveal>
-          <Reveal delay={0.08}><p className="mt-6 max-w-2xl leading-relaxed text-fog lg:text-lg">{t.lead}</p></Reveal>
-
-          <p className="eyebrow mt-14 mb-4 text-fog">{t.painsLabel}</p>
-          <ol className="border-t border-line-dark">
-            {t.pains.map((pain, i) => (
-              <li key={pain} className="flex items-baseline gap-5 border-b border-line-dark py-6">
-                <span className="font-display text-sm text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <span className="relative text-lg leading-snug text-white/85 lg:text-xl">
-                  {pain}
-                  <motion.span
-                    aria-hidden
-                    className="absolute inset-x-0 top-1/2 h-0.5 origin-left bg-gold"
-                    initial={reduce ? false : { scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true, amount: 1, margin: "0px 0px -25% 0px" }}
-                    transition={{ duration: 0.8, delay: 0.15 * i, ease }}
-                  />
-                </span>
-              </li>
-            ))}
-          </ol>
-
-          <Reveal delay={0.1}>
-            <p className="mt-10 rounded-[1.5rem] bg-gold p-7 text-lg leading-relaxed text-navy lg:p-9 lg:text-xl">{t.answer}</p>
-          </Reveal>
+        </div>
+        <div className="flex flex-col gap-5 lg:col-span-6 lg:col-start-7">
+          {t.body.map((paragraph, i) => (
+            <Reveal key={paragraph} delay={0.12 + i * 0.08}>
+              <p className="leading-relaxed text-ink/75 lg:text-lg">{paragraph}</p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </Section>
   );
 }
 
-/** Three core services (reuses home service cards' images and copy). */
-export function Expertise({ t, services }: { t: About["expertise"]; services: Home["platforms"]["services"] }) {
+/** Statement left (sticky), numbered 2×2 grid right with ruled columns. */
+export function Beliefs({ t }: { t: About["beliefs"] }) {
   return (
-    <Section id="expertise" aria-labelledby="expertise-title" className="bg-mist py-24 text-ink lg:py-36">
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <Reveal><p className="eyebrow mb-4 text-stone">{t.eyebrow}</p></Reveal>
-          <Reveal delay={0.08}>
-            <h2 id="expertise-title" className="text-[clamp(2rem,4.4vw,4rem)] leading-[1.1] text-balance">
-              {t.heading[0]} <span className="text-navy uppercase">{t.heading[1]}</span>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.16}><p className="mt-5 max-w-xl text-ink/70 lg:text-lg">{t.body}</p></Reveal>
-        </div>
-        <Reveal delay={0.2}><a href={t.all.href} className="btn-ink shrink-0 whitespace-nowrap">{t.all.label}</a></Reveal>
-      </div>
-
-      <ul className="mt-14 grid gap-5 md:grid-cols-3">
-        {services.map((service, i) => (
-          <li key={service.title}>
-            <Reveal delay={i * 0.1} className="h-full">
-              <a href={service.href} className="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white transition-shadow duration-500 hover:shadow-[0_30px_60px_rgb(4_25_54/.12)]">
-                <div className="aspect-4/3 overflow-hidden bg-paper">
-                  <Image
-                    {...service.image}
-                    alt={service.image.alt}
-                    sizes="(min-width: 768px) 30vw, 90vw"
-                    className="size-full object-contain p-6 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.05]"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-7">
-                  <h3 className="font-sans text-xl font-semibold">{service.title}</h3>
-                  <p className="mt-3 leading-relaxed text-ink/70">{service.body}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-6 font-semibold text-navy">
-                    <span className="border-b border-current pb-0.5">{t.more}</span>
-                    <ArrowUpRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </div>
-              </a>
+    <Section id="beliefs" aria-labelledby="beliefs-title" className="bg-mist py-24 text-ink lg:py-32">
+      <div className="grid gap-14 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-32">
+            <Reveal><p className="mb-4 text-sm text-stone">{t.eyebrow}</p></Reveal>
+            <Reveal delay={0.08}>
+              <h2 id="beliefs-title" className="text-[clamp(1.875rem,3vw,2.75rem)] leading-[1.25] font-semibold text-balance">{t.statement}</h2>
             </Reveal>
+          </div>
+        </div>
+        <ol className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:col-span-8">
+          {t.items.map((item, i) => (
+            <li key={item.title} className="border-l border-line pl-6 lg:pl-8">
+              <Reveal delay={(i % 2) * 0.1}>
+                <span className="text-sm text-stone tabular-nums">{pad(i + 1)}.</span>
+                <h3 className="mt-3 font-display text-[clamp(1.5rem,2.2vw,2rem)] uppercase">{item.title}</h3>
+                <p className="mt-4 leading-relaxed text-ink/70">{item.body}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Section>
+  );
+}
+
+function CountUp({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true, amount: 0.6 });
+  const reduce = usePrefersReducedMotion();
+  const [value, setValue] = useState(to);
+  useEffect(() => {
+    if (!seen || reduce) return;
+    const controls = animate(0, to, { duration: 1.6, ease, onUpdate: (v) => setValue(Math.round(v)) });
+    return () => controls.stop();
+  }, [seen, reduce, to]);
+  return <span ref={ref} className="tabular-nums">{value}</span>;
+}
+
+function PhotoCard({ title, body, photo, alt }: { title: string; body: string; photo: Omit<Img, "alt">; alt: string }) {
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-7 text-ink">
+      <h3 className="text-2xl leading-snug font-semibold">{title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-ink/70">{body}</p>
+      <div className="relative mt-auto aspect-4/3 overflow-hidden rounded-2xl pt-6">
+        <Image {...photo} alt={alt} sizes="(min-width: 1024px) 22vw, 90vw" className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.06]" />
+      </div>
+    </article>
+  );
+}
+
+/** Four tall bento cards: navy brand card, photo card, gold years card, photo card. */
+export function Why({ t, gallery }: { t: About["why"]; gallery: About["gallery"] }) {
+  const cards = [
+    <article key="team" className="flex h-full flex-col rounded-[1.75rem] bg-navy p-7 text-white">
+      <div className="grid aspect-square place-items-center rounded-2xl bg-gold/95 p-8">
+        <Image {...logoWhite} alt={logoWhite.alt} sizes="240px" className="w-full brightness-0" />
+      </div>
+      <h3 className="mt-auto pt-8 text-2xl leading-snug font-semibold">{t.team.title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-white/70">{t.team.body}</p>
+    </article>,
+    <PhotoCard key="metrics" title={t.metrics.title} body={t.metrics.body} photo={photos.office} alt={gallery.office} />,
+    <article key="years" className="flex h-full flex-col rounded-[1.75rem] bg-gold p-7 text-navy">
+      <p className="text-sm font-medium text-navy/60">{t.years.label}</p>
+      <p className="font-display text-[clamp(7rem,13vw,11rem)] leading-[0.85]"><CountUp to={t.years.value} /></p>
+      <h3 className="mt-auto pt-8 text-2xl leading-snug font-semibold">{t.years.title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-navy/75">{t.years.body}</p>
+    </article>,
+    <PhotoCard key="clear" title={t.clear.title} body={t.clear.body} photo={photos.kitchen} alt={gallery.kitchen} />,
+  ];
+
+  return (
+    <Section id="why" aria-labelledby="why-title" className="bg-paper py-24 lg:py-32">
+      <div className="flex flex-col gap-4 text-ink lg:flex-row lg:items-end lg:justify-between">
+        <Reveal>
+          <h2 id="why-title" className="text-[clamp(2rem,4vw,3.5rem)] leading-tight font-semibold">{t.heading}</h2>
+        </Reveal>
+        <Reveal delay={0.08}><p className="max-w-sm text-ink/70">{t.sub}</p></Reveal>
+      </div>
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map((card, i) => (
+          <li key={card.key} className="lg:min-h-[34rem]">
+            <Reveal delay={i * 0.1} y={40} className="h-full">{card}</Reveal>
           </li>
         ))}
       </ul>
+    </Section>
+  );
+}
+
+/** Team photos: two rows drifting in opposite directions as the section scrolls by. */
+export function Gallery({ t }: { t: About["gallery"] }) {
+  const reduce = usePrefersReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const left = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["4%", "-8%"]);
+  const right = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-8%", "4%"]);
+  const rows = [
+    { x: left, items: [[photos.villa, t.villa], [photos.office, t.office]] as const },
+    { x: right, items: [[photos.kitchen, t.kitchen], [photos.beach, t.beach]] as const },
+  ];
+
+  return (
+    <section ref={ref} aria-label={t.villa} className="overflow-hidden bg-paper pb-24 lg:pb-32">
+      <div className="flex flex-col gap-4">
+        {rows.map((row, r) => (
+          <motion.div key={r} style={{ x: row.x }} className="flex gap-4 px-[4vw]">
+            {row.items.map(([photo, alt], i) => (
+              <div key={photo.src} className={`relative aspect-16/10 shrink-0 overflow-hidden rounded-[1.75rem] ${(r + i) % 2 ? "w-[42vw]" : "w-[54vw]"}`}>
+                <Image {...photo} alt={alt} sizes="55vw" className="size-full object-cover" />
+              </div>
+            ))}
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Expertise: statement + service list, then a client logo strip. */
+export function Focus({ t, services, logos }: { t: About["focus"]; services: string[]; logos: Img[] }) {
+  return (
+    <Section id="focus" aria-labelledby="focus-title" className="bg-paper py-24 text-ink lg:py-32">
+      <div className="grid gap-10 border-t border-line pt-16 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <Reveal><p className="mb-4 text-sm text-stone">{t.eyebrow}</p></Reveal>
+          <Reveal delay={0.08}>
+            <h2 id="focus-title" className="text-[clamp(1.875rem,3.2vw,2.875rem)] leading-[1.2] font-semibold text-balance">{t.heading}</h2>
+          </Reveal>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7">
+          <Reveal delay={0.12}><p className="leading-relaxed text-ink/70 lg:text-lg">{t.body}</p></Reveal>
+          <ul className="mt-8 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {services.map((service, i) => (
+              <li key={service}>
+                <Reveal delay={0.15 + (i % 4) * 0.05} y={12}>
+                  <span className="flex items-center gap-3 font-semibold"><span aria-hidden className="h-px w-4 bg-gold" />{service}</span>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          <Reveal delay={0.3}><a href={t.all.href} className="btn-ink mt-10 whitespace-nowrap">{t.all.label}</a></Reveal>
+        </div>
+      </div>
+
+      <p className="mt-24 text-sm text-stone">{t.clientsLabel}</p>
+      <Reveal delay={0.1}>
+        <Marquee
+          pauseOnHover
+          style={{ "--duration": "50s", "--gap": "clamp(2.5rem, 5vw, 5rem)" } as CSSProperties}
+          className="mt-6 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] motion-reduce:[&>div]:flex-wrap motion-reduce:[&>div]:shrink motion-reduce:[&>div]:animate-none motion-reduce:[&>div:not(:first-child)]:hidden"
+        >
+          {logos.map((logo) => (
+            <Image key={logo.src} {...logo} alt={logo.alt} sizes="80px" className="size-16 shrink-0 object-contain sm:size-20" />
+          ))}
+        </Marquee>
+      </Reveal>
     </Section>
   );
 }
