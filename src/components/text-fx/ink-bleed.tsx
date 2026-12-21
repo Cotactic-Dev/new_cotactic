@@ -5,11 +5,12 @@ import { useRef } from "react";
 import { countWords, splitWords } from "@/lib/split-text";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-type Props = { text: string; className?: string; onFinish?: () => void };
+type Props = { text: string; active?: boolean; className?: string; onFinish?: () => void };
 
-export function InkBleed({ text, className, onFinish }: Props) {
+export function InkBleed({ text, active = true, className, onFinish }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
-  const visible = useInView(ref, { once: true, amount: 0.4 });
+  const inView = useInView(ref, { once: true, amount: 0.4 });
+  const visible = active && inView;
   const reduced = usePrefersReducedMotion();
   const words = splitWords(text);
   const total = countWords(words);
