@@ -44,12 +44,12 @@ function Layer({ index, position, children }: { index: number; position: MotionV
   // Each step holds the top card still before handing it off to the next.
   const depth = useTransform(position, value => index - value);
   const side = index % 2 ? -1 : 1;
-  const stops = [-1, -0.85, -0.35, 0, 1, 2, 3, 4];
+  const stops = [-1, -0.5, -0.05, 0, 1, 2, 3, 4];
   const x = useTransform(depth, stops, [-84, -56, 0, 0, 2 * side, 4 * side, 5 * side, 6 * side].map(n => n + "%"));
   const y = useTransform(depth, stops, [-105, -72, 0, 0, 4, 7, 9, 11].map(n => n + "%"));
   const rotate = useTransform(depth, stops, [-24, -17, 0, 0, 4 * side, 3 * side, 2 * side, side]);
   const scale = useTransform(depth, [-1, 0, 4], [1, 1, 0.91]);
-  const opacity = useTransform(depth, [-0.85, -0.5], [0, 1]);
+  const opacity = useTransform(depth, [-0.4, -0.1], [0, 1]);
 
   return (
     <motion.div className="relative col-start-1 row-start-1" style={{ x, y, rotate, scale, opacity, zIndex: -index }}>
@@ -65,7 +65,7 @@ function Stack({ t: { items } }: Props) {
   const { scrollYProgress } = useScroll({ target, offset: ["start start", "end end"] });
   const position = useTransform(scrollYProgress, [0, 0.92], [0, items.length - 1]);
   const y = useTransform(scrollYProgress, [0, 1], ["12%", "-12%"]);
-  const top = useTransform(position, value => Math.floor(value + 0.35));
+  const top = useTransform(position, value => Math.floor(value + 0.6));
   const [current, setCurrent] = useState(0);
   useMotionValueEvent(top, "change", setCurrent);
 
