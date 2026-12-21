@@ -9,6 +9,8 @@ type Card = { src: string; width: number; height: number };
 const EDGE = 1.08; // tunnel angle (rad) at the screen edge → edge cards ≈ sec²(1.08) ≈ 4.4× the centre
 const GAP = 0.07; // gap between cards, in centre-card heights
 const SPEED = 0.05; // tunnel angle per second
+const DRAG = 0.45; // tunnel moves slower than the hand: a drag nudges it, never flings it
+const FLING = 0.6; // max release speed (rad/s), ≈ one card of coast
 const SEGMENTS = 48; // horizontal subdivisions per card, so the warp bends inside each card
 
 const vertex = /* glsl */ `
@@ -178,14 +180,14 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         if (!drag || event.pointerId !== drag.id) return;
         const dx = event.clientX - drag.x;
         const elapsed = Math.max(1, event.timeStamp - drag.time) / 1000;
-        offset += dx / a;
-        dragVelocity = dragVelocity * 0.6 + (dx / a / elapsed) * 0.4;
+        offset += (dx / a) * DRAG;
+        dragVelocity = dragVelocity * 0.6 + ((dx / a) * DRAG / elapsed) * 0.4;
         drag = { ...drag, x: event.clientX, time: event.timeStamp };
         dirty = true;
       };
       const onUp = (event: PointerEvent) => {
         if (!drag || event.pointerId !== drag.id) return;
-        velocity = Math.max(-3, Math.min(3, dragVelocity));
+        velocity = Math.max(-FLING, Math.min(FLING, dragVelocity));
         drag = null;
         delete host.dataset.dragging;
       };
@@ -208,7 +210,7 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         if (drag) {
           if (isHeldStill(drag, now)) dragVelocity *= 0.8; // holding still: no fling on release
         } else {
-          velocity += (cruise - velocity) * (1 - Math.exp(-dt * 1.6));
+          velocity += (cruise - velocity) * (1 - Math.exp(-dt * 2.6));
           offset += velocity * dt;
         }
         const live = drag ? dragVelocity : velocity;
