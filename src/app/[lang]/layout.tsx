@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: meta.title,
     description: meta.description,
     applicationName: site.name,
+    // Concept build: keep it out of search results (it would duplicate cotactic.com) unless explicitly allowed.
+    robots: process.env.NEXT_PUBLIC_ALLOW_INDEX === "true" ? undefined : { index: false, follow: false },
     alternates: { canonical: `/${lang}`, languages: { th: "/th", en: "/en", "x-default": "/th" } },
     openGraph: {
       type: "website",
