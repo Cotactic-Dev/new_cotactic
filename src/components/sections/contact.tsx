@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import type { SectionProps } from "@/content/types";
 import { ContactForm } from "./contact/contact-form";
 import { ContactStage } from "./contact/contact-stage";
+import { LetterDodge } from "@/components/text-fx/letter-dodge";
 
 export function Contact({ t, locale }: SectionProps<"contact">) {
   const ticker = [t.display, site.phone.display, `LINE ${site.line.display}`, t.eyebrow];
@@ -32,7 +33,7 @@ export function Contact({ t, locale }: SectionProps<"contact">) {
               <span aria-hidden className="size-2 rounded-full bg-navy" />
               {t.eyebrow}
             </p>
-            <h2 id="contact-title" className="mt-6 text-[clamp(2.25rem,4vw,4rem)] leading-[1.35]">{t.heading}</h2>
+            <h2 id="contact-title" className="mt-6 text-[clamp(2.25rem,4vw,4rem)] leading-[1.35]"><LetterDodge text={t.heading} /></h2>
             <p className="mt-5 max-w-[46ch] text-ink/75 lg:text-lg">{t.body}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink variant="ink" href={site.phone.href}>{t.phoneLabel} · {site.phone.display}</ButtonLink>

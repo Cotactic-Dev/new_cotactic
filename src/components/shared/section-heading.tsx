@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/shared/reveal";
+import { LetterDodge } from "@/components/text-fx/letter-dodge";
 
 type Props = {
   id: string;
@@ -21,7 +22,7 @@ export function SectionHeading({ id, eyebrow, heading, align = "left", tone = "d
         id={id}
         className={cn("max-w-[22ch] text-[clamp(1.875rem,3.4vw,3.25rem)]", align === "center" && "mx-auto", tone === "dark" ? "text-white" : "text-ink")}
       >
-        {heading}
+        <LetterDodge text={heading} />
       </h2>
       </Reveal>
     </div>
