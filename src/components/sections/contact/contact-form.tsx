@@ -40,7 +40,7 @@ export function ContactForm({ form }: { form: Home["contact"]["form"] }) {
         <input id="contact-consent" type="checkbox" required className="mt-0.5 size-5 shrink-0 accent-gold" />
         {form.consent}
       </label>
-      <button type="submit" className="mt-6 min-h-12 w-full cursor-pointer rounded-full bg-gold font-medium text-ink transition-colors hover:bg-white">
+      <button type="submit" className="btn-cotactic mt-6 w-full cursor-pointer">
         {form.submit}
       </button>
       <p className="mt-3 text-center text-xs leading-relaxed text-fog">{form.privacy}</p>

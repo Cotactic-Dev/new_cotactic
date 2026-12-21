@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import type { Link, SectionProps } from "@/content/types";
 
@@ -27,7 +26,7 @@ function Column({ heading, children }: { heading: string; children: React.ReactN
  */
 export function SiteFooter({ t, locale }: SectionProps<"footer">) {
   return (
-    <footer className="relative isolate overflow-hidden bg-navy text-sm">
+    <footer className="relative isolate flex min-h-svh flex-col overflow-hidden bg-navy text-sm">
       {/* Spotlight beams + gold glow (decorative). */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute top-0 left-1/2 h-[80%] w-[70rem] -translate-x-1/2 bg-[conic-gradient(from_180deg_at_50%_0%,transparent_158deg,rgb(255_255_255/0.13)_172deg,transparent_178deg,transparent_182deg,rgb(255_255_255/0.13)_188deg,transparent_202deg)] blur-md" />
@@ -35,7 +34,7 @@ export function SiteFooter({ t, locale }: SectionProps<"footer">) {
         <div className="absolute right-[-10%] bottom-[-30%] h-[70%] w-[60%] rounded-full bg-gold/25 blur-[120px]" />
       </div>
 
-      <div className="container-page pt-20 lg:pt-28">
+      <div className="container-page flex flex-1 flex-col justify-center pt-[clamp(4.5rem,11svh,7rem)]">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <p className="text-[clamp(1.625rem,2.6vw,2.25rem)] leading-[1.35] text-balance text-white">
@@ -43,10 +42,8 @@ export function SiteFooter({ t, locale }: SectionProps<"footer">) {
               <span className="block font-sans font-light">{t.headline[1]}</span>
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-5">
-              <a href={site.line.href} target="_blank" rel="noopener"
-                className="group inline-flex min-h-12 items-center gap-2 rounded-lg bg-gold px-5 text-sm font-semibold tracking-wide text-navy transition-transform duration-300 hover:-translate-y-0.5">
+              <a href={site.line.href} target="_blank" rel="noopener" className="btn-cotactic">
                 LINE {site.line.display}
-                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
               <span className="inline-flex items-center gap-2.5 text-white/85">
                 <span className="relative flex size-2">
@@ -56,7 +53,7 @@ export function SiteFooter({ t, locale }: SectionProps<"footer">) {
                 {t.status}
               </span>
             </div>
-            <p className="mt-10 max-w-[40ch] leading-relaxed text-fog">{t.blurb}</p>
+            <p className="mt-[clamp(1.5rem,4svh,2.5rem)] max-w-[40ch] leading-relaxed text-fog">{t.blurb}</p>
           </div>
 
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-7 lg:gap-8">
@@ -77,7 +74,7 @@ export function SiteFooter({ t, locale }: SectionProps<"footer">) {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center gap-3 border-t border-white/12 pt-6 text-xs text-fog sm:flex-row sm:justify-between lg:mt-24">
+        <div className="mt-16 flex flex-col items-center gap-3 border-t border-white/12 pt-6 text-xs text-fog sm:flex-row sm:justify-between lg:mt-[clamp(2.5rem,8svh,6rem)]">
           <p>{t.copyright}</p>
           <div className="flex flex-wrap gap-x-6">
             {t.legal.map((link) => <FooterLink key={link.label} {...link} />)}
@@ -86,11 +83,11 @@ export function SiteFooter({ t, locale }: SectionProps<"footer">) {
       </div>
 
       {/* Giant cropped wordmark: silver on the left, warming to gold on the right. */}
-      <div aria-hidden className="mt-6 flex items-end justify-center gap-[2vw] overflow-hidden px-2 select-none lg:mt-10">
-        <span className="translate-y-[18%] bg-[linear-gradient(180deg,#ffffff_0%,#b9c2d0_55%,#5b6b85_100%)] bg-clip-text font-display text-[21vw] leading-[0.8] sm:text-[17.4vw] tracking-[-0.04em] text-transparent">
+      <div aria-hidden className="mt-[clamp(1rem,3svh,2.5rem)] flex shrink-0 items-end justify-center gap-[2vw] overflow-hidden px-2 select-none">
+        <span className="translate-y-[18%] bg-[linear-gradient(180deg,#ffffff_0%,#b9c2d0_55%,#5b6b85_100%)] bg-clip-text font-display text-[21vw] leading-[0.8] sm:text-[min(17.4vw,30svh)] tracking-[-0.04em] text-transparent">
           COTACTIC
         </span>
-        <span className="hidden translate-y-[6%] bg-[linear-gradient(180deg,#ffffff_0%,var(--gold)_75%)] bg-clip-text pb-[2vw] font-display text-[6.4vw] leading-[0.85] tracking-[-0.03em] text-transparent sm:block">
+        <span className="hidden translate-y-[6%] bg-[linear-gradient(180deg,#ffffff_0%,var(--gold)_75%)] bg-clip-text pb-[2vw] font-display text-[min(6.4vw,11svh)] leading-[0.85] tracking-[-0.03em] text-transparent sm:block">
           MEDIA
         </span>
       </div>
