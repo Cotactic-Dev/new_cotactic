@@ -49,7 +49,7 @@ const zoom =
 function PostCard({ post, locale }: { post: Post; locale: string }) {
   return (
     <a href={post.href} {...external(post.href)} className={cn(card, "flex-col")}>
-      <div className="aspect-16/10 overflow-hidden bg-mist">
+      <div className="aspect-[1200/630] overflow-hidden bg-mist">
         <Image {...post.image} alt={post.image.alt} sizes="(min-width: 1320px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 82vw" className={zoom} />
       </div>
       <div className="flex flex-1 flex-col p-5">
