@@ -159,12 +159,9 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
       let offset = 0;
       let velocity = reduced ? 0 : -SPEED; // tunnel angle per second
       let tilt = 0;
-      let hovering = false;
       let drag: { id: number; x: number; time: number } | null = null;
       let dragVelocity = 0;
       let visible = true;
-      const onEnter = () => (hovering = true);
-      const onLeave = () => (hovering = false);
       // Drag left/right to scroll the tunnel; on release it coasts with inertia back to autoplay speed.
       const onDown = (event: PointerEvent) => {
         if (event.button !== 0) return;
@@ -192,8 +189,6 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         drag = null;
         delete host.dataset.dragging;
       };
-      host.addEventListener("pointerenter", onEnter);
-      host.addEventListener("pointerleave", onLeave);
       host.addEventListener("pointerdown", onDown);
       host.addEventListener("pointermove", onMove);
       host.addEventListener("pointerup", onUp);
@@ -209,7 +204,7 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         last = now;
         if (!visible) return;
         // Physics: while dragging, the hand drives offset; otherwise velocity eases toward the cruise speed.
-        const cruise = reduced || hovering ? 0 : -SPEED;
+        const cruise = reduced ? 0 : -SPEED; // keeps cruising under the pointer, like the reference
         if (drag) {
           if (isHeldStill(drag, now)) dragVelocity *= 0.8; // holding still: no fling on release
         } else {
@@ -250,8 +245,6 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         cancelAnimationFrame(frame);
         observer.disconnect();
         io.disconnect();
-        host.removeEventListener("pointerenter", onEnter);
-        host.removeEventListener("pointerleave", onLeave);
         host.removeEventListener("pointerdown", onDown);
         host.removeEventListener("pointermove", onMove);
         host.removeEventListener("pointerup", onUp);
