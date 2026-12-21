@@ -3,7 +3,7 @@ import { Anuphan } from "next/font/google";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { SmoothScroll } from "@/components/shared/smooth-scroll";
-import { getHome, hasLocale, locales } from "@/content";
+import { getHome, hasLocale, localePath, locales } from "@/content";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     applicationName: site.name,
     // Concept build: keep it out of search results (it would duplicate cotactic.com) unless explicitly allowed.
     robots: process.env.NEXT_PUBLIC_ALLOW_INDEX === "true" ? undefined : { index: false, follow: false },
-    alternates: { canonical: `/${lang}`, languages: { th: "/th", en: "/en", "x-default": "/th" } },
+    alternates: { canonical: localePath(lang), languages: { th: "/", en: "/en/", "x-default": "/" } },
     openGraph: {
       type: "website",
       locale: meta.ogLocale,

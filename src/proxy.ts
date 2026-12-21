@@ -1,16 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { defaultLocale, hasLocale } from "@/content";
+import { defaultLocale } from "@/content";
 
-/** `/` (and any path without a locale) → `/th…` (or `/en…` when the browser prefers English). */
+/**
+ * URLs follow the old cotactic.com scheme: Thai lives at the root (/, /about-us/), English under /en/.
+ * Pages are built as /[lang]/…, so unprefixed paths are rewritten onto /th/… and a typed /th/… URL
+ * redirects to its unprefixed twin, keeping one public URL per page.
+ */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const first = pathname.split("/")[1] ?? "";
-  if (hasLocale(first)) return;
+  if (first === "en") return;
 
-  const accept = request.headers.get("accept-language") ?? "";
-  const prefersEn = /^en\b/i.test(accept.trim()) && !/\bth\b/i.test(accept);
-  request.nextUrl.pathname = `/${prefersEn ? "en" : defaultLocale}${pathname === "/" ? "" : pathname}`;
-  return NextResponse.redirect(request.nextUrl);
+  const url = request.nextUrl.clone();
+  if (first === defaultLocale) {
+    url.pathname = pathname.slice(defaultLocale.length + 1) || "/";
+    return NextResponse.redirect(url, 308);
+  }
+  url.pathname = `/${defaultLocale}${pathname}`;
+  return NextResponse.rewrite(url);
 }
 
 export const config = {

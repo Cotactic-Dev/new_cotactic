@@ -6,16 +6,16 @@ import { Contact } from "@/components/sections/contact";
 import { FloatingContact } from "@/components/sections/floating-contact";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteNav } from "@/components/sections/site-nav";
-import { getAbout, getHome, hasLocale } from "@/content";
+import { getAbout, getHome, hasLocale, localePath } from "@/content";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/about-us">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
   const { meta } = getAbout(lang);
-  return { title: meta.title, description: meta.description, alternates: { canonical: `/${lang}/about` } };
+  return { title: meta.title, description: meta.description, alternates: { canonical: localePath(lang, "/about-us/"), languages: { th: "/about-us/", en: "/en/about-us/", "x-default": "/about-us/" } } };
 }
 
-export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
+export default async function AboutPage({ params }: PageProps<"/[lang]/about-us">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const home = getHome(lang);
@@ -24,13 +24,13 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
   // Home-page anchors (#platforms, …) point back to the home page from here.
   const nav = {
     ...home.nav,
-    links: home.nav.links.map((link) => (link.href.startsWith("#") ? { ...link, href: `/${lang}${link.href}` } : link)),
+    links: home.nav.links.map((link) => (link.href.startsWith("#") ? { ...link, href: localePath(lang, `/${link.href}`) } : link)),
     cta: { ...home.nav.cta, href: "#contact" },
   };
 
   return (
     <>
-      <SiteNav t={nav} services={home.platforms} page="/about" {...p} />
+      <SiteNav t={nav} services={home.platforms} page="/about-us/" {...p} />
       <main className="relative z-10 bg-navy">
         <AboutHero t={t.hero} />
         <Intro t={t.intro} />

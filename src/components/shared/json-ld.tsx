@@ -1,5 +1,5 @@
 import type { Locale } from "@/content";
-import { getHome } from "@/content";
+import { getHome, localePath } from "@/content";
 import { site } from "@/content/site";
 
 /** Organization + LocalBusiness structured data. */
@@ -10,7 +10,7 @@ export function JsonLd({ locale }: { locale: Locale }) {
     "@type": "ProfessionalService",
     name: site.name,
     legalName: site.legalName,
-    url: `${site.url}/${locale}`,
+    url: `${site.url}${localePath(locale)}`,
     description: meta.description,
     telephone: site.phone.href.replace("tel:", "+66").replace("+660", "+66"),
     image: `${site.url}/images/hero/mascot.webp`,

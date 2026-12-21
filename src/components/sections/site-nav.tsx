@@ -1,19 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/shared/button-link";
+import { localePath } from "@/content";
 import { logoWhite } from "@/content/assets";
 import type { Home, SectionProps } from "@/content/types";
 import { NavHeader, MobileMenu } from "./site-nav/navigation";
 import { ServicesMenu } from "./site-nav/services-menu";
 
-/** `page` = path after the locale (e.g. "/about"), so the language switch stays on the same page. */
-export function SiteNav({ t, locale, services, page = "" }: SectionProps<"nav"> & { services: Home["platforms"]; page?: string }) {
+/** `page` = path after the locale (e.g. "/about-us/"), so the language switch stays on the same page. */
+export function SiteNav({ t, locale, services, page = "/" }: SectionProps<"nav"> & { services: Home["platforms"]; page?: string }) {
   const languages = (
     <nav aria-label={t.langLabel} className="flex items-center gap-3 px-1 text-sm font-medium">
       {(["th", "en"] as const).map((code) => (
         <Link
           key={code}
-          href={`/${code}${page}`}
+          href={localePath(code, page)}
           hrefLang={code}
           aria-current={locale === code ? "true" : undefined}
           className="border-b border-transparent py-1 uppercase text-white hover:border-gold aria-[current=true]:border-gold aria-[current=true]:text-white"
@@ -27,7 +28,7 @@ export function SiteNav({ t, locale, services, page = "" }: SectionProps<"nav"> 
 
   return (
     <NavHeader>
-      <Link href={`/${locale}`} className="justify-self-start">
+      <Link href={localePath(locale)} className="justify-self-start">
         <Image {...logoWhite} alt={logoWhite.alt} preload sizes="126px" className="h-7 w-auto" />
       </Link>
       <nav className="hidden gap-7 text-sm font-medium lg:flex xl:gap-10">

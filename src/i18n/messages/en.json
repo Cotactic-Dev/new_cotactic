@@ -9,7 +9,7 @@
       "links": [
         {
           "label": "About",
-          "href": "/en/about"
+          "href": "/en/about-us/"
         },
         {
           "label": "Services",
@@ -886,7 +886,7 @@
       "clientsLabel": "Trusted by",
       "all": {
         "label": "All services",
-        "href": "/en#platforms"
+        "href": "/en/#platforms"
       }
     },
     "team": {
