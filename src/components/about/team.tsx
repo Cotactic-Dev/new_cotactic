@@ -7,27 +7,23 @@ import { LetterDodge } from "@/components/text-fx/letter-dodge";
 import type { About, TeamMember } from "@/content/about";
 import { cn } from "@/lib/utils";
 
-/** One circular portrait: gold ring draws on hover, photo eases in. */
+/** One circular portrait with name and role. */
 function Person({ person, lead, delay }: { person: TeamMember; lead: boolean; delay: number }) {
   return (
     <Reveal delay={delay} y={24} className="h-full">
-      <figure className="group flex flex-col items-center text-center">
+      <figure className="flex flex-col items-center text-center">
         <div className={cn("relative rounded-full p-1.5", lead ? "w-[min(100%,15rem)]" : "w-[min(100%,9.5rem)]")}>
-          <span
-            aria-hidden
-            className="absolute inset-0 rounded-full shadow-[inset_0_0_0_2px_var(--gold)] transition-[opacity,scale] duration-500 ease-[var(--ease-expo)] motion-safe:scale-90 opacity-0 group-hover:scale-100 group-hover:opacity-100"
-          />
           <div className="aspect-square overflow-hidden rounded-full bg-mist">
             <Image
               {...person.photo}
               alt={person.photo.alt}
               sizes={lead ? "240px" : "152px"}
-              className="size-full object-cover object-top transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.07]"
+              className="size-full object-cover object-top"
             />
           </div>
         </div>
         <figcaption className="mt-4">
-          <p className={cn("font-display leading-none uppercase transition-colors duration-300 group-hover:text-gold", lead ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl")}>
+          <p className={cn("font-display leading-none uppercase", lead ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl")}>
             {person.name}
           </p>
           <p className={cn("mx-auto mt-2 max-w-[16rem] leading-snug text-fog", lead ? "text-sm" : "text-xs sm:text-[0.8125rem]")}>{person.role}</p>

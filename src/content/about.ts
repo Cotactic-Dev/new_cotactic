@@ -4,7 +4,7 @@ import type { Img, Locale } from "./types";
 export type TeamMember = { name: string; role: string; photo: Img };
 export type About = {
   meta: { title: string; description: string };
-  hero: { lead: string; box: string; sub: string; crumbs: [string, string] };
+  hero: { lead: string; box: string; sub: string };
   intro: { company: string; name: string; body: string[] };
   beliefs: { eyebrow: string; statement: string; items: { title: string; body: string }[] };
   why: {
@@ -63,7 +63,6 @@ const th: About = {
     lead: "Digital Marketing",
     box: "Agency",
     sub: "ที่ดูแลธุรกิจคุณเหมือนทีมส่วนตัว เพื่อสร้างผลลัพธ์ที่มีความหมาย (Meaningful Result)",
-    crumbs: ["หน้าแรก", "เกี่ยวกับเรา"],
   },
   intro: {
     company: "Cotactic Media Co., Ltd.",
@@ -122,7 +121,6 @@ const en: About = {
     lead: "Digital Marketing",
     box: "Agency",
     sub: "That works like your own team, to build Meaningful Results.",
-    crumbs: ["Home", "About us"],
   },
   intro: {
     company: "Cotactic Media Co., Ltd.",

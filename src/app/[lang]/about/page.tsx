@@ -33,7 +33,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     <>
       <SiteNav t={nav} services={home.platforms} page="/about" {...p} />
       <main className="relative z-10 bg-navy">
-        <AboutHero t={t.hero} {...p} />
+        <AboutHero t={t.hero} />
         <Intro t={t.intro} />
         <Beliefs t={t.beliefs} />
         <Why t={t.why} gallery={t.gallery} />

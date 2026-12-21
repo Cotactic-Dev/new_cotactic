@@ -2,7 +2,6 @@
 
 import { animate, motion, useInView, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
@@ -10,14 +9,14 @@ import { Marquee } from "@/components/ui/marquee";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
 import type { About } from "@/content/about";
 import { logoWhite, team as photos } from "@/content/assets";
-import type { Img, Locale } from "@/content/types";
+import type { Img } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Page hero: team photo under a navy wash, slow settle + scroll parallax; gold box wipes in behind its word. */
-export function AboutHero({ t, locale }: { t: About["hero"]; locale: Locale }) {
+export function AboutHero({ t }: { t: About["hero"] }) {
   const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -60,13 +59,6 @@ export function AboutHero({ t, locale }: { t: About["hero"]; locale: Locale }) {
           </span>
         </h1>
         <Reveal delay={0.5}><p className="mt-7 max-w-xl text-white/80 lg:text-lg">{t.sub}</p></Reveal>
-        <Reveal delay={0.6}>
-          <nav aria-label="Breadcrumb" className="mt-10 text-sm">
-            <Link href={`/${locale}`} className="font-semibold text-white hover:text-gold">{t.crumbs[0]}</Link>
-            <span className="mx-2 text-white/40">/</span>
-            <span aria-current="page" className="text-white/60">{t.crumbs[1]}</span>
-          </nav>
-        </Reveal>
       </div>
     </section>
   );
