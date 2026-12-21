@@ -267,6 +267,8 @@ export const en: Home = {
     lineLabel: "Chat on LINE",
   },
   footer: {
+    headline: ["The digital marketing agency", "that works like your own team"],
+    status: "Ready when you are",
     blurb:
       "Cotactic Media is a full-service digital marketing agency for businesses of every size — Facebook Ads, Google Ads, SEO and more, to help you grow online.",
     columns: [

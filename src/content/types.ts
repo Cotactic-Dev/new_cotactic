@@ -156,6 +156,10 @@ export type Home = {
     lineLabel: string;
   };
   footer: {
+    /** Two-line sign-off: bold line, then light line. */
+    headline: [string, string];
+    /** Text beside the pulsing dot next to the LINE button. */
+    status: string;
     blurb: string;
     columns: { heading: string; links: Link[] }[];
     addressHeading: string;

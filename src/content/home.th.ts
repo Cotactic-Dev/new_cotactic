@@ -267,6 +267,8 @@ export const th: Home = {
     lineLabel: "คุยผ่าน LINE",
   },
   footer: {
+    headline: ["เอเจนซี่การตลาดออนไลน์", "ที่ดูแลธุรกิจคุณเหมือนทีมส่วนตัว"],
+    status: "เราพร้อมให้คำปรึกษา",
     blurb:
       "Cotactic Media เป็นบริษัท Digital Marketing Agency ที่ครอบคลุมการตลาดออนไลน์ครบวงจรสำหรับธุรกิจทุกขนาด ตั้งแต่ Facebook Ads, Google Ads, SEO และอื่น ๆ",
     columns: [
