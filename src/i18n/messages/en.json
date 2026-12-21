@@ -22,7 +22,7 @@
         },
         {
           "label": "Insights",
-          "href": "#insights"
+          "href": "/en/blog/"
         }
       ],
       "cta": {
@@ -632,7 +632,7 @@
           "date": "Nov 27, 2026",
           "category": "Digital Marketing",
           "readTime": "2 min read",
-          "href": "#",
+          "href": "/en/blog/ads-optimization-marketing-kpi/",
           "image": {
             "$img": "articleImages.marketing-kpi",
             "alt": "Article cover: marketing KPIs"
@@ -644,7 +644,7 @@
           "date": "Nov 27, 2026",
           "category": "Digital Marketing",
           "readTime": "1 min read",
-          "href": "#",
+          "href": "/en/blog/live-commerce-business-profitability/",
           "image": {
             "$img": "articleImages.live-commerce",
             "alt": "Article cover: live commerce"
@@ -656,7 +656,7 @@
           "date": "Nov 27, 2026",
           "category": "Digital Marketing",
           "readTime": "1 min read",
-          "href": "#",
+          "href": "/en/blog/mega-sale-traffic-sales-analysis/",
           "image": {
             "$img": "articleImages.mega-sale",
             "alt": "Article cover: mega sale"
@@ -665,7 +665,7 @@
       ],
       "more": {
         "label": "All articles",
-        "href": "#"
+        "href": "/en/blog/"
       }
     },
     "testimonials": {
@@ -1249,5 +1249,29 @@
         ]
       }
     }
+  },
+  "blog": {
+    "meta": {
+      "title": "Digital Marketing Insights | Cotactic Media",
+      "description": "Digital marketing articles from the Cotactic Media team: SEO, online advertising, e-commerce and marketing strategy for businesses."
+    },
+    "hero": {
+      "eyebrow": "Insights",
+      "heading": "Knowledge shared from an agency's point of view",
+      "sub": "Trends and techniques from digital marketing in Thailand"
+    },
+    "all": "All",
+    "latest": "Latest",
+    "read": "Read article",
+    "minutes": "{n} min read",
+    "toc": "Contents",
+    "share": "Share",
+    "copy": "Copy link",
+    "copied": "Copied",
+    "related": "Related articles",
+    "back": "All articles",
+    "empty": "No articles in this category yet",
+    "by": "By",
+    "count": "{n} articles"
   }
 }

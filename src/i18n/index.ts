@@ -1,5 +1,5 @@
 import * as assets from "@/content/assets";
-import type { About, Home, Img, Locale, ServiceDetail, ServicesPage } from "@/content/types";
+import type { About, BlogCopy, Home, Img, Locale, ServiceDetail, ServicesPage } from "@/content/types";
 import en from "./messages/en.json";
 import th from "./messages/th.json";
 
@@ -11,7 +11,7 @@ import th from "./messages/th.json";
  * Thai is the source language. Anything missing (or "") in another locale falls back to the Thai
  * value, key by key, so a half-translated en.json still renders. `npm run i18n:check` lists the gaps.
  */
-type Messages = { home: Home; about: About; services: ServicesPage; servicePage: ServiceDetail };
+type Messages = { home: Home; about: About; services: ServicesPage; servicePage: ServiceDetail; blog: BlogCopy };
 
 const lookup = (path: string): unknown =>
   path.split(".").reduce<unknown>((node, key) => (node as Record<string, unknown> | undefined)?.[key], assets);

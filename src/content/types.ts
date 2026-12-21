@@ -227,3 +227,11 @@ export type ServiceDetail = {
   placeholder: string;
   pages: Record<string, { service: number; heading: string; sections: string[] }>;
 };
+
+/** Blog chrome (the articles themselves come from WordPress, see src/lib/wp.ts). `{n}` is replaced. */
+export type BlogCopy = {
+  meta: { title: string; description: string };
+  hero: { eyebrow: string; heading: string; sub: string };
+  all: string; latest: string; read: string; minutes: string; toc: string; share: string; copy: string; copied: string;
+  related: string; back: string; empty: string; by: string; count: string;
+};
