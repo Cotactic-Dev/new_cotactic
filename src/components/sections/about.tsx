@@ -1,38 +1,58 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { InlinePhotos } from "@/components/text-fx/inline-photos";
-import { ScrollLit } from "@/components/text-fx/scroll-lit";
+import { InlinePlatformPills } from "@/components/text-fx/inline-photos";
+import { Marquee } from "@/components/ui/marquee";
 import type { SectionProps } from "@/content/types";
+import { AboutBadge } from "./about/badge";
 
 export function About({ t, locale }: SectionProps<"about">) {
+  const logos = t.media.map((logo) => (
+    <Image
+      key={logo.src}
+      {...logo}
+      alt={logo.alt}
+      sizes="112px"
+      className="h-10 w-auto max-w-28 shrink-0 object-contain grayscale hover:grayscale-0 motion-safe:transition-[filter]"
+    />
+  ));
+
   return (
-    <Section id="about" aria-labelledby="about-title" lang={locale} className="bg-navy py-18 lg:py-32">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-x-6 lg:gap-y-14">
-        <SectionHeading id="about-title" eyebrow={t.eyebrow} heading={t.heading} className="lg:col-span-5" />
-        <InlinePhotos
-          parts={t.statement}
-          className="font-display text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.3] text-white lg:col-span-7"
-        />
-        <div className="space-y-8 border-t border-line-dark pt-10 lg:col-span-6 lg:col-start-6">
-          {t.paragraphs.map((text) => (
-            <ScrollLit key={text} text={text} highlights={t.highlights}
-              className="text-[clamp(1.25rem,1.9vw,1.75rem)] leading-relaxed text-white/85" />
-          ))}
-          <ButtonLink variant="ghost" href={t.cta.href}>{t.cta.label}</ButtonLink>
+    <Section id="about" aria-labelledby="about-title" lang={locale} contained={false} padded={false} className="bg-paper text-ink">
+      <div className="container-page grid gap-10 py-24 lg:grid-cols-12 lg:gap-6 lg:py-40">
+        <div className="flex items-center justify-between gap-5 lg:col-span-3 lg:flex-col lg:items-start lg:justify-start lg:gap-14 lg:pt-4">
+          <p className="eyebrow text-stone">{t.eyebrow}</p>
+          <h2 id="about-title" className="sr-only">{t.heading}</h2>
+          <AboutBadge text={t.badge} />
+        </div>
+        <div className="min-w-0 lg:col-span-9">
+          <InlinePlatformPills
+            parts={t.statement}
+            className="font-display text-[2rem] leading-[1.35] text-balance sm:text-[2.5rem] lg:text-[clamp(2.5rem,3.9vw,4.5rem)]"
+          />
+          <p className="mt-8 text-lg leading-relaxed text-stone">{t.paragraphs[0]}</p>
+          <ul className="mt-5 flex flex-wrap gap-2">
+            {t.highlights.map((label) => (
+              <li key={label} className="rounded-full border border-line px-4 py-2 text-sm">{label}</li>
+            ))}
+          </ul>
+          <ButtonLink href={t.cta.href} className="mt-10">{t.cta.label}</ButtonLink>
         </div>
       </div>
-      <div className="mt-16 rounded-lg bg-paper px-6 py-9 lg:mt-24 lg:px-12 lg:py-12">
-        <p className="eyebrow text-center text-stone">{t.mediaLabel}</p>
-        <ul className="mt-8 grid grid-cols-2 items-center justify-items-center gap-6 lg:grid-cols-5 lg:gap-10">
-          {t.media.map((logo) => (
-            <li key={logo.src} className="w-full mix-blend-multiply">
-              <Image {...logo} alt={logo.alt} sizes="(min-width: 400px) 144px, 36vw"
-                className="mx-auto h-14 w-full max-w-36 object-contain grayscale hover:grayscale-0 motion-safe:transition-[filter] lg:h-16" />
-            </li>
-          ))}
-        </ul>
+      <div className="bg-mist py-6">
+        <div className="container-page flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-10">
+          <p className="eyebrow shrink-0 text-stone">{t.mediaLabel}</p>
+          <Marquee
+            aria-hidden
+            pauseOnHover
+            className="min-w-0 p-0 mix-blend-multiply [--duration:48s] [--gap:3rem] motion-reduce:hidden"
+          >
+            {logos}
+          </Marquee>
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-5 mix-blend-multiply motion-safe:sr-only">
+            {logos}
+          </div>
+        </div>
       </div>
     </Section>
   );
