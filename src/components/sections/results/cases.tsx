@@ -68,7 +68,7 @@ function Slide({ item, position, index, active, pinned, objectiveLabel, channelL
   ]);
 
   return (
-    <article className={cn("rounded-3xl border border-line-dark bg-navy-2", styles.slide)}>
+    <article className={cn("rounded-3xl border border-line-dark bg-navy", styles.slide)}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
         <Image {...logo} alt={logo.alt} sizes="72px" className="size-16 shrink-0 rounded-2xl bg-paper object-contain sm:size-18" />
         <h3 className="relative w-fit text-[clamp(1.625rem,7vw,7.5rem)] uppercase sm:text-[min(5vw,11svh)]">
