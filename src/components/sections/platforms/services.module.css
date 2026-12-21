@@ -58,14 +58,14 @@
   animation-name: sweep-rest;
 }
 /* One shared 4.5s cycle, lines run in sequence: line 1 crosses during 0–38%, line 2 picks up at 38–76%,
-   then a short rest. Band (gradient centre) is over the text while background-position runs 90% → 10% (colour stops 40–60% enter and leave the text exactly). */
+   then a short rest. Band (gradient centre) is over the text only between background-position 100% and 0%: the whole band incl. its fades (33.33–66.67%) is off the text at both ends, so a waiting line stays pure white. */
 @keyframes sweep-lead {
-  0% { background-position: 90% 0; }
-  38%, 100% { background-position: 10% 0; }
+  0% { background-position: 100% 0; }
+  38%, 100% { background-position: 0% 0; }
 }
 @keyframes sweep-rest {
-  0%, 38% { background-position: 90% 0; }
-  76%, 100% { background-position: 10% 0; }
+  0%, 38% { background-position: 100% 0; }
+  76%, 100% { background-position: 0% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sweep { animation: none; }
