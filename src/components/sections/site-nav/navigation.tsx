@@ -19,10 +19,11 @@ export function NavHeader({ children }: { children: ReactNode }) {
   return (
     <header
       ref={header}
-      className="fixed inset-x-2 top-3 z-50 mx-auto max-w-[1200px] overflow-hidden rounded-full border border-white/15 text-white shadow-[0_4px_24px_rgb(0_0_0/.08),0_0_1px_rgb(0_0_0/.12)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:data-away:-translate-y-[calc(100%+2rem)] focus-within:translate-y-0! has-open:translate-y-0! md:inset-x-4"
+      className="fixed inset-x-2 top-3 z-50 mx-auto max-w-[1200px] overflow-hidden rounded-full text-white shadow-[0_10px_40px_rgb(0_0_0/.22),0_2px_8px_rgb(0_0_0/.12)] motion-safe:transition-transform motion-safe:duration-300 motion-safe:data-away:-translate-y-[calc(100%+2rem)] focus-within:translate-y-0! has-open:translate-y-0! md:inset-x-4"
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-navy/40 backdrop-blur-xl backdrop-brightness-65" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_-1px_1px_rgb(255_255_255/.25),inset_0_1px_1px_rgb(255_255_255/.25)]" />
+      {/* Liquid glass (Apple-style): light tint + heavy blur/saturation, specular rim lit top-left, soft sheen. No border. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-full bg-[linear-gradient(180deg,rgb(255_255_255/.12),rgb(255_255_255/.02)),linear-gradient(rgb(4_25_54/.38),rgb(4_25_54/.38))] backdrop-blur-[22px] backdrop-saturate-[1.8] backdrop-brightness-[.7]" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_1px_1px_0_rgb(255_255_255/.45),inset_-1px_-1px_0_rgb(255_255_255/.12),inset_0_0_14px_rgb(255_255_255/.08)]" />
       <div className="relative flex items-center justify-between px-4 py-2.5 md:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         {children}
       </div>
@@ -62,7 +63,7 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
           dialog.current?.showModal();
           setOpen(true);
         }}
-        className="grid size-11 place-items-center rounded-full border border-white/15 bg-navy/40"
+        className="grid size-11 place-items-center rounded-full bg-white/10 shadow-[inset_1px_1px_0_rgb(255_255_255/.35)]"
       >
         <Menu aria-hidden />
       </button>
@@ -70,7 +71,7 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
         id="mobile-menu"
         ref={dialog}
         aria-label={t.menuLabel}
-        className="fixed inset-x-2 top-22 bottom-auto mx-auto mt-0 max-h-[calc(100dvh-6.5rem)] w-auto max-w-none overflow-y-auto overscroll-contain rounded-[2rem] border border-white/15 bg-navy/80 text-white shadow-[inset_0_1px_1px_rgb(255_255_255/.25)] backdrop-blur-xl backdrop:bg-navy/25 md:inset-x-4"
+        className="fixed inset-x-2 top-22 bottom-auto mx-auto mt-0 max-h-[calc(100dvh-6.5rem)] w-auto max-w-none overflow-y-auto overscroll-contain rounded-[2rem] bg-navy/70 text-white shadow-[inset_1px_1px_0_rgb(255_255_255/.35),0_20px_60px_rgb(0_0_0/.3)] backdrop-blur-[22px] backdrop-saturate-[1.8] backdrop:bg-navy/25 md:inset-x-4"
         onClose={() => {
           setOpen(false);
           button.current?.focus({ preventScroll: true });
@@ -84,7 +85,7 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
             <button
               type="button"
               aria-label={t.closeLabel}
-              className="grid size-11 place-items-center rounded-full border border-white/15 bg-navy/40"
+              className="grid size-11 place-items-center rounded-full bg-white/10 shadow-[inset_1px_1px_0_rgb(255_255_255/.35)]"
               onClick={() => dialog.current?.close()}
             >
               <X aria-hidden />
