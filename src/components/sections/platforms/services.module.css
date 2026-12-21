@@ -24,3 +24,26 @@
     transform: translateX(calc(-100% / 3));
   }
 }
+
+/* Gradient heading sweep: a dim mask layer slides off left→right, revealing the gold→white gradient.
+   --p is the reveal edge (0–100%), driven by scroll; without JS / reduced motion it stays fully revealed. */
+.sweep {
+  --p: 115%;
+  --dim: color-mix(in srgb, #fff 16%, var(--color-navy));
+  display: inline-block;
+  margin-block: -0.2em; /* room for Thai tone marks inside the clipped box */
+  padding-block: 0.2em;
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--p) - 14%), var(--dim) var(--p)),
+    linear-gradient(90deg, var(--color-gold), #fff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+.sweepRest {
+  display: block;
+  width: fit-content;
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--p) - 14%), var(--dim) var(--p)),
+    linear-gradient(90deg, #fff, var(--color-gold));
+}

@@ -5,6 +5,7 @@ import type { SectionProps } from "@/content/types";
 import { splitWords } from "@/lib/split-text";
 import { ServicePanel, serviceLink } from "./platforms/service-panel";
 import { HeadingUnderline, ServiceRow } from "./platforms/service-row";
+import { SweepHeading } from "./platforms/sweep-heading";
 
 export function Platforms({ t, locale }: SectionProps<"platforms">) {
   const words = splitWords(t.heading, locale);
@@ -33,10 +34,7 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
           return (
             <ServiceRow key={lead} index={index}>
               <div className={index % 2 ? "lg:order-last" : undefined}>
-                <h3 className="font-display text-[clamp(2rem,3.6vw,3.25rem)] text-balance text-white">
-                  <span className="-my-[0.2em] inline-block bg-linear-to-r from-gold to-white bg-clip-text py-[0.2em] text-transparent">{lead}</span>{" "}
-                  <span className="block">{rest}</span>
-                </h3>
+                <SweepHeading lead={lead} rest={rest} />
                 <p className="mt-5 max-w-[45ch] text-fog lg:text-lg">{blurb}</p>
                 <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white">
                   {items.map(({ title, href }) => (
