@@ -73,7 +73,9 @@ export type Home = {
     heading: string;
     quote: string;
     /** The full service index — every service must be visible. */
-    services: { title: string; body: string; tags: string[]; href: string }[];
+    services: { title: string; body: string; tags: string[]; href: string; image: Img }[];
+    /** Services grouped for the "selected work"-style zig-zag. `services` = indexes into `services`. */
+    groups: { lead: string; rest: string; blurb: string; services: number[] }[];
     servicesCta: Link;
     /** Kinetic rows. Each row is a list of platform keys + words. */
     rows: { items: ({ word: string } | { platform: PlatformKey })[]; direction: 1 | -1; outlineIndex?: number }[];

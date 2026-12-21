@@ -90,3 +90,16 @@ export const articleImages = {
   "live-commerce": { src: "/images/articles/live-commerce.webp", width: 1200, height: 630 },
   "mega-sale": { src: "/images/articles/mega-sale.webp", width: 1190, height: 630 },
 };
+
+export const serviceImages = {
+  seo: { src: "/images/services/seo.webp", width: 396, height: 328 },
+  googleAds: { src: "/images/services/google-ads.webp", width: 520, height: 344 },
+  facebookAds: { src: "/images/services/facebook-ads.webp", width: 520, height: 348 },
+  tiktok: { src: "/images/services/tiktok.webp", width: 1000, height: 1000 },
+  ecommerce: { src: "/images/services/ecommerce.webp", width: 520, height: 330 },
+  leadGen: { src: "/images/services/lead-gen.webp", width: 520, height: 328 },
+  leadCombo: { src: "/images/services/lead-combo.webp", width: 520, height: 312 },
+  creative: { src: "/images/services/creative.webp", width: 520, height: 328 },
+  wordpress: { src: "/images/services/wordpress.webp", width: 520, height: 328 },
+  consultant: { src: "/images/services/consultant.webp", width: 830, height: 618 },
+};

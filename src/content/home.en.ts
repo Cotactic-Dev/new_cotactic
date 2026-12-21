@@ -1,4 +1,4 @@
-import { articleImages, caseLogos, clients, media, heroPhoto, testimonialLogos } from "./assets";
+import { articleImages, caseLogos, clients, media, heroPhoto, serviceImages, testimonialLogos } from "./assets";
 import type { Home } from "./types";
 
 export const en: Home = {
@@ -57,16 +57,22 @@ export const en: Home = {
     heading: "Full-service online marketing, on every platform",
     quote: "So your business runs efficiently — and gets the best possible results.",
     services: [
-      { title: "SEO", body: "Rank on Google's first page with technical SEO, content and backlinks you can measure.", tags: ["Google", "Content", "Technical"], href: "#" },
-      { title: "Google Ads", body: "Search, Display, YouTube and Performance Max — keywords and budgets planned for every click to pay off.", tags: ["SEM", "YouTube", "PMax"], href: "#" },
-      { title: "Facebook Ads", body: "Facebook and Instagram campaigns from awareness to sales, with creative that stops the scroll.", tags: ["Facebook", "Instagram", "Meta"], href: "#" },
-      { title: "TikTok & Influencer Marketing", body: "Short-form content and the right creators to reach new audiences naturally.", tags: ["TikTok", "KOL", "Creator"], href: "#" },
-      { title: "E‑Commerce Marketing", body: "More sales on Shopee, Lazada, TikTok Shop and your own site, with ads and promotions that measure up.", tags: ["Marketplace", "Shop Ads", "ROAS"], href: "#" },
-      { title: "Lead Generation", body: "Genuinely qualified leads at a lower cost per lead, handed straight to your sales team.", tags: ["B2B", "Real Estate", "CPL"], href: "#" },
-      { title: "Lead Combo", body: "SEO, Google and Facebook combined into one system for steady leads, short and long term.", tags: ["SEO", "Google", "Facebook"], href: "#" },
-      { title: "Creative & Graphic Design", body: "Images, video and ads designed for each platform — and for your brand.", tags: ["Ads", "Video", "Branding"], href: "#" },
-      { title: "WordPress Websites", body: "Beautiful, fast, SEO-ready sites from day one, built to turn visitors into customers.", tags: ["WordPress", "UX/UI", "Speed"], href: "#" },
-      { title: "Marketing Consultant", body: "Strategy, KPIs and online marketing plans — like having a marketing team in-house.", tags: ["Strategy", "KPI", "Planning"], href: "#" },
+      { title: "SEO", body: "Rank on Google's first page with technical SEO, content and backlinks you can measure.", tags: ["Google", "Content", "Technical"], href: "#", image: { ...serviceImages.seo, alt: "Tiger mascot with Google search" } },
+      { title: "Google Ads", body: "Search, Display, YouTube and Performance Max — keywords and budgets planned for every click to pay off.", tags: ["SEM", "YouTube", "PMax"], href: "#", image: { ...serviceImages.googleAds, alt: "Tiger mascot with Google Ads" } },
+      { title: "Facebook Ads", body: "Facebook and Instagram campaigns from awareness to sales, with creative that stops the scroll.", tags: ["Facebook", "Instagram", "Meta"], href: "#", image: { ...serviceImages.facebookAds, alt: "Tiger mascot with a Facebook ad" } },
+      { title: "TikTok & Influencer Marketing", body: "Short-form content and the right creators to reach new audiences naturally.", tags: ["TikTok", "KOL", "Creator"], href: "#", image: { ...serviceImages.tiktok, alt: "Tiger mascot with social media" } },
+      { title: "E‑Commerce Marketing", body: "More sales on Shopee, Lazada, TikTok Shop and your own site, with ads and promotions that measure up.", tags: ["Marketplace", "Shop Ads", "ROAS"], href: "#", image: { ...serviceImages.ecommerce, alt: "Tiger mascot with an online store" } },
+      { title: "Lead Generation", body: "Genuinely qualified leads at a lower cost per lead, handed straight to your sales team.", tags: ["B2B", "Real Estate", "CPL"], href: "#", image: { ...serviceImages.leadGen, alt: "Tiger mascot with a lead funnel" } },
+      { title: "Lead Combo", body: "SEO, Google and Facebook combined into one system for steady leads, short and long term.", tags: ["SEO", "Google", "Facebook"], href: "#", image: { ...serviceImages.leadCombo, alt: "Tiger mascot with a lead system" } },
+      { title: "Creative & Graphic Design", body: "Images, video and ads designed for each platform — and for your brand.", tags: ["Ads", "Video", "Branding"], href: "#", image: { ...serviceImages.creative, alt: "Tiger mascot with design work" } },
+      { title: "WordPress Websites", body: "Beautiful, fast, SEO-ready sites from day one, built to turn visitors into customers.", tags: ["WordPress", "UX/UI", "Speed"], href: "#", image: { ...serviceImages.wordpress, alt: "Tiger mascot with a WordPress site" } },
+      { title: "Marketing Consultant", body: "Strategy, KPIs and online marketing plans — like having a marketing team in-house.", tags: ["Strategy", "KPI", "Planning"], href: "#", image: { ...serviceImages.consultant, alt: "Tiger mascot with a growth chart" } },
+    ],
+    groups: [
+      { lead: "Ads", rest: "that pay back", blurb: "Google, Facebook and TikTok — budgets planned, every click measured.", services: [1, 2, 3] },
+      { lead: "Page one", rest: "where customers look", blurb: "SEO and fast websites built to sell.", services: [0, 8] },
+      { lead: "Sales", rest: "and leads you can count", blurb: "E‑commerce and lead systems wired to your sales team.", services: [4, 5, 6] },
+      { lead: "Strategy", rest: "and creative", blurb: "Consulting and design that fit your brand.", services: [9, 7] },
     ],
     servicesCta: { label: "All services", href: "#" },
     rows: [

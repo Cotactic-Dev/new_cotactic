@@ -1,4 +1,4 @@
-import { articleImages, caseLogos, clients, media, heroPhoto, testimonialLogos } from "./assets";
+import { articleImages, caseLogos, clients, media, heroPhoto, serviceImages, testimonialLogos } from "./assets";
 import type { Home } from "./types";
 
 export const th: Home = {
@@ -57,16 +57,22 @@ export const th: Home = {
     heading: "บริการการตลาดออนไลน์ครบวงจร ในทุกแพลตฟอร์ม",
     quote: "เพื่อให้ธุรกิจของคุณเกิดประสิทธิภาพ และได้ผลลัพธ์ที่ดีที่สุด",
     services: [
-      { title: "รับทำ SEO", body: "ดันเว็บไซต์ให้ติดหน้าแรก Google ด้วย Technical SEO, Content และ Backlink ที่วัดผลได้", tags: ["Google", "Content", "Technical"], href: "#" },
-      { title: "รับทำโฆษณา Google", body: "Search, Display, YouTube และ Performance Max วางคีย์เวิร์ดและงบให้คุ้มทุกคลิก", tags: ["SEM", "YouTube", "PMax"], href: "#" },
-      { title: "รับทำโฆษณา Facebook", body: "แคมเปญ Facebook และ Instagram ตั้งแต่ Awareness จนถึงยอดขาย พร้อมครีเอทีฟที่หยุดนิ้วโป้ง", tags: ["Facebook", "Instagram", "Meta"], href: "#" },
-      { title: "TikTok & Influencer Marketing", body: "คอนเทนต์สั้นและครีเอเตอร์ที่ใช่ เพื่อเข้าถึงกลุ่มเป้าหมายใหม่อย่างเป็นธรรมชาติ", tags: ["TikTok", "KOL", "Creator"], href: "#" },
-      { title: "E‑Commerce Marketing", body: "เพิ่มยอดขายบน Shopee, Lazada, TikTok Shop และเว็บไซต์ ด้วยโฆษณาและโปรโมชันที่วัดผลได้", tags: ["Marketplace", "Shop Ads", "ROAS"], href: "#" },
-      { title: "Lead Generation", body: "สร้างรายชื่อลูกค้าที่มีคุณภาพจริง ลด Cost per Lead และส่งต่อให้ทีมขายได้ทันที", tags: ["B2B", "Real Estate", "CPL"], href: "#" },
-      { title: "Lead Combo", body: "ผสาน SEO, Google และ Facebook เป็นระบบเดียว เพื่อ Lead ที่สม่ำเสมอทั้งระยะสั้นและยาว", tags: ["SEO", "Google", "Facebook"], href: "#" },
-      { title: "Creative & Graphic Design", body: "ออกแบบภาพ วิดีโอ และสื่อโฆษณาที่สอดคล้องกับแพลตฟอร์มและแบรนด์ของคุณ", tags: ["Ads", "Video", "Branding"], href: "#" },
-      { title: "รับทำเว็บไซต์ WordPress", body: "เว็บไซต์ที่สวย เร็ว และพร้อม SEO ตั้งแต่วันแรก ออกแบบมาเพื่อเปลี่ยนผู้เข้าชมเป็นลูกค้า", tags: ["WordPress", "UX/UI", "Speed"], href: "#" },
-      { title: "Marketing Consultant", body: "ที่ปรึกษาวางกลยุทธ์ การตั้ง KPI และแผนการตลาดออนไลน์ เหมือนมีทีมการตลาดในบ้าน", tags: ["Strategy", "KPI", "Planning"], href: "#" },
+      { title: "รับทำ SEO", body: "ดันเว็บไซต์ให้ติดหน้าแรก Google ด้วย Technical SEO, Content และ Backlink ที่วัดผลได้", tags: ["Google", "Content", "Technical"], href: "#", image: { ...serviceImages.seo, alt: "น้องเสือกับหน้าค้นหา Google" } },
+      { title: "รับทำโฆษณา Google", body: "Search, Display, YouTube และ Performance Max วางคีย์เวิร์ดและงบให้คุ้มทุกคลิก", tags: ["SEM", "YouTube", "PMax"], href: "#", image: { ...serviceImages.googleAds, alt: "น้องเสือกับโฆษณา Google" } },
+      { title: "รับทำโฆษณา Facebook", body: "แคมเปญ Facebook และ Instagram ตั้งแต่ Awareness จนถึงยอดขาย พร้อมครีเอทีฟที่หยุดนิ้วโป้ง", tags: ["Facebook", "Instagram", "Meta"], href: "#", image: { ...serviceImages.facebookAds, alt: "น้องเสือกับโฆษณา Facebook" } },
+      { title: "TikTok & Influencer Marketing", body: "คอนเทนต์สั้นและครีเอเตอร์ที่ใช่ เพื่อเข้าถึงกลุ่มเป้าหมายใหม่อย่างเป็นธรรมชาติ", tags: ["TikTok", "KOL", "Creator"], href: "#", image: { ...serviceImages.tiktok, alt: "น้องเสือกับ social media" } },
+      { title: "E‑Commerce Marketing", body: "เพิ่มยอดขายบน Shopee, Lazada, TikTok Shop และเว็บไซต์ ด้วยโฆษณาและโปรโมชันที่วัดผลได้", tags: ["Marketplace", "Shop Ads", "ROAS"], href: "#", image: { ...serviceImages.ecommerce, alt: "น้องเสือกับร้านค้าออนไลน์" } },
+      { title: "Lead Generation", body: "สร้างรายชื่อลูกค้าที่มีคุณภาพจริง ลด Cost per Lead และส่งต่อให้ทีมขายได้ทันที", tags: ["B2B", "Real Estate", "CPL"], href: "#", image: { ...serviceImages.leadGen, alt: "น้องเสือกับ funnel สร้าง lead" } },
+      { title: "Lead Combo", body: "ผสาน SEO, Google และ Facebook เป็นระบบเดียว เพื่อ Lead ที่สม่ำเสมอทั้งระยะสั้นและยาว", tags: ["SEO", "Google", "Facebook"], href: "#", image: { ...serviceImages.leadCombo, alt: "น้องเสือกับระบบ lead" } },
+      { title: "Creative & Graphic Design", body: "ออกแบบภาพ วิดีโอ และสื่อโฆษณาที่สอดคล้องกับแพลตฟอร์มและแบรนด์ของคุณ", tags: ["Ads", "Video", "Branding"], href: "#", image: { ...serviceImages.creative, alt: "น้องเสือกับงานออกแบบ" } },
+      { title: "รับทำเว็บไซต์ WordPress", body: "เว็บไซต์ที่สวย เร็ว และพร้อม SEO ตั้งแต่วันแรก ออกแบบมาเพื่อเปลี่ยนผู้เข้าชมเป็นลูกค้า", tags: ["WordPress", "UX/UI", "Speed"], href: "#", image: { ...serviceImages.wordpress, alt: "น้องเสือกับเว็บไซต์ WordPress" } },
+      { title: "Marketing Consultant", body: "ที่ปรึกษาวางกลยุทธ์ การตั้ง KPI และแผนการตลาดออนไลน์ เหมือนมีทีมการตลาดในบ้าน", tags: ["Strategy", "KPI", "Planning"], href: "#", image: { ...serviceImages.consultant, alt: "น้องเสือกับกราฟการเติบโต" } },
+    ],
+    groups: [
+      { lead: "โฆษณา", rest: "ที่คุ้มทุกบาท", blurb: "Google, Facebook และ TikTok วางงบและวัดผลทุกคลิก", services: [1, 2, 3] },
+      { lead: "ติดหน้าแรก", rest: "ให้ลูกค้าหาเจอ", blurb: "SEO และเว็บไซต์ที่เร็ว พร้อมขาย", services: [0, 8] },
+      { lead: "ยอดขาย", rest: "และ Lead ที่จับต้องได้", blurb: "E‑Commerce และระบบ Lead ส่งตรงถึงทีมขาย", services: [4, 5, 6] },
+      { lead: "กลยุทธ์", rest: "และครีเอทีฟ", blurb: "ที่ปรึกษาและงานออกแบบที่สอดคล้องกับแบรนด์", services: [9, 7] },
     ],
     servicesCta: { label: "ดูบริการทั้งหมด", href: "#" },
     rows: [
