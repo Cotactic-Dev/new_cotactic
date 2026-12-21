@@ -18,7 +18,7 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
         </div>
 
         <div className="container-page relative z-10 text-center">
-          <h1 id="top-title" className="mx-auto max-w-[20ch] font-display text-[clamp(2rem,min(4.4vw,7svh),4.5rem)] leading-[1.05] uppercase">
+          <h1 id="top-title" className="mx-auto max-w-[20ch] font-display text-[clamp(2rem,min(4.4vw,7svh),4.5rem)] leading-[1.05] uppercase sm:max-w-none sm:text-[clamp(1.75rem,min(4.2vw,8svh),4.25rem)] sm:whitespace-nowrap">
             {t.h1}
           </h1>
         </div>
