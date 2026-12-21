@@ -99,8 +99,8 @@
 
 /* Hairline-outlined text (outline-fill, kinetic rows). */
 @utility text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px currentColor;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px currentColor; /* stroke takes the element's text color */
 }
 
 @layer base {
