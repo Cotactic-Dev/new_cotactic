@@ -210,7 +210,7 @@ export type ServicesPage = {
   meta: { title: string; description: string };
   hero: { eyebrow: string; heading: string; sub: [string, string]; cta: string; browse: string; count: string };
   /** heading = [lead, gold highlight, tail] */
-  why: { eyebrow: string; heading: [string, string, string]; points: string[] };
+  why: { eyebrow: string; heading: [string, string, string]; body: string; stats: { value: number; suffix: string; label: string; body: string }[] };
   list: {
     eyebrow: string;
     heading: [string, string];

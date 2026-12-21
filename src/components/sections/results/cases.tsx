@@ -72,9 +72,9 @@ function Slide({ item, position, index, active, outline, compact, objectiveLabel
   ]);
 
   return (
-    <article className={cn("rounded-3xl border border-line-dark bg-navy", styles.slide)}>
+    <article className={cn("rounded-xl border border-line-dark bg-navy", styles.slide)}>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <Image {...logo} alt={logo.alt} sizes="72px" className="size-16 shrink-0 rounded-2xl bg-paper object-contain sm:size-18" />
+        <Image {...logo} alt={logo.alt} sizes="72px" className="size-16 shrink-0 rounded-lg bg-paper object-contain sm:size-18" />
         <h3 className="relative w-fit text-[clamp(1.625rem,7vw,7.5rem)] uppercase sm:text-[min(5vw,11svh)]">
           <span className={outline ? "text-outline" : undefined}>{brand}</span>
           {outline && <motion.span aria-hidden className="absolute inset-0" style={{ clipPath }}>{brand}</motion.span>}
@@ -82,7 +82,7 @@ function Slide({ item, position, index, active, outline, compact, objectiveLabel
       </div>
       <dl className="flex flex-wrap gap-3">
         {[[objectiveLabel, objective], [channelLabel, channels]].map(([label, value]) => (
-          <div key={label} className="flex flex-wrap items-baseline gap-x-3 rounded-3xl border border-line-dark px-4 py-2">
+          <div key={label} className="flex flex-wrap items-baseline gap-x-3 rounded-xl border border-line-dark px-4 py-2">
             <dt className="text-sm text-fog">{label}</dt>
             <dd className="font-medium">{value}</dd>
           </div>
@@ -91,7 +91,7 @@ function Slide({ item, position, index, active, outline, compact, objectiveLabel
       <ul className={cn("grid gap-3 text-center sm:grid-cols-2", compact && "grid-cols-2", metrics.length === 3 && "lg:grid-cols-3", metrics.length === 4 && "lg:grid-cols-4")}>
         {metrics.map((metric, i) => (
           <li key={metric.label} className={cn(
-            "flex flex-col justify-center rounded-2xl px-2 py-6 text-6xl lg:py-[4svh]",
+            "flex flex-col justify-center rounded-lg px-2 py-6 text-6xl lg:py-[4svh]",
             compact && "py-4 text-[clamp(2rem,10vw,3.5rem)] [&_p]:text-xs sm:[&_p]:text-sm",
             compact && i === 0 && "col-span-2",
             compact && i === metrics.length - 1 && metrics.length % 2 === 0 && "col-span-2",

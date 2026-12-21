@@ -71,7 +71,7 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
         id="mobile-menu"
         ref={dialog}
         aria-label={t.menuLabel}
-        className="fixed inset-x-2 top-22 bottom-auto mx-auto mt-0 max-h-[calc(100dvh-6.5rem)] w-auto max-w-none overflow-y-auto overscroll-contain rounded-[2rem] bg-navy/70 text-white shadow-[inset_1px_1px_0_rgb(255_255_255/.35),0_20px_60px_rgb(0_0_0/.3)] backdrop-blur-[22px] backdrop-saturate-[1.8] backdrop:bg-navy/25 md:inset-x-4"
+        className="fixed inset-x-2 top-22 bottom-auto mx-auto mt-0 max-h-[calc(100dvh-6.5rem)] w-auto max-w-none overflow-y-auto overscroll-contain rounded-xl bg-navy/70 text-white shadow-[inset_1px_1px_0_rgb(255_255_255/.35),0_20px_60px_rgb(0_0_0/.3)] backdrop-blur-[22px] backdrop-saturate-[1.8] backdrop:bg-navy/25 md:inset-x-4"
         onClose={() => {
           setOpen(false);
           button.current?.focus({ preventScroll: true });

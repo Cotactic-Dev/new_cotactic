@@ -1058,10 +1058,26 @@
         "IN-HOUSE",
         "team"
       ],
-      "points": [
-        "We are ready to advise you and solve your online marketing problems",
-        "Because we know your time is valuable",
-        "One team covers everything, from strategy to measurement"
+      "body": "We are ready to advise you and solve your online marketing problems, because we know your time is valuable.",
+      "stats": [
+        {
+          "value": 9,
+          "suffix": "+",
+          "label": "Years in Digital Marketing",
+          "body": "Planning and running digital marketing for businesses across many industries"
+        },
+        {
+          "value": 70,
+          "suffix": "+",
+          "label": "Brands Across Industries",
+          "body": "Working with brands whose goals and business models differ"
+        },
+        {
+          "value": 500,
+          "suffix": "+",
+          "label": "Marketing Campaigns",
+          "body": "Planning, managing and analysing performance from real campaigns"
+        }
       ]
     },
     "list": {

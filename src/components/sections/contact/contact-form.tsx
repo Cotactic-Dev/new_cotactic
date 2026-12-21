@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { Home } from "@/content/types";
 
-const control = "mt-2 block h-12 w-full min-w-0 rounded-xl border border-line-dark bg-navy-2 px-3 text-base";
+const control = "mt-2 block h-12 w-full min-w-0 rounded-lg border border-line-dark bg-navy-2 px-3 text-base";
 const fields = [
   ["name", "text", "name"],
   ["phone", "tel", "tel"],
@@ -15,7 +15,7 @@ export function ContactForm({ form }: { form: Home["contact"]["form"] }) {
   const [submitted, setSubmitted] = useState(false);
   return (
     <form
-      className="min-w-0 rounded-3xl bg-navy p-5 text-sm text-white shadow-2xl shadow-navy/25 sm:p-9"
+      className="min-w-0 rounded-xl bg-navy p-5 text-sm text-white shadow-2xl shadow-navy/25 sm:p-9"
       onChange={() => setSubmitted(false)}
       onSubmit={(event) => {
         event.preventDefault();

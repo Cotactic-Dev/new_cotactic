@@ -41,7 +41,7 @@ function ReadArrow({ className }: { className?: string }) {
 }
 
 const card =
-  "group relative flex h-full overflow-hidden rounded-2xl border border-line bg-white transition-[box-shadow,translate] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 focus-visible:-translate-y-1";
+  "group relative flex h-full overflow-hidden rounded-xl border border-line bg-white transition-[box-shadow,translate] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10 focus-visible:-translate-y-1";
 const zoom =
   "size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[var(--ease-expo)] motion-safe:group-hover:scale-[1.05]";
 

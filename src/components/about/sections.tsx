@@ -1,8 +1,9 @@
 "use client";
 
-import { animate, motion, useInView, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
+import { CountUp } from "@/components/shared/count-up";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { Marquee } from "@/components/ui/marquee";
@@ -124,25 +125,12 @@ export function Beliefs({ t }: { t: About["beliefs"] }) {
   );
 }
 
-function CountUp({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.6 });
-  const reduce = usePrefersReducedMotion();
-  const [value, setValue] = useState(to);
-  useEffect(() => {
-    if (!seen || reduce) return;
-    const controls = animate(0, to, { duration: 1.6, ease, onUpdate: (v) => setValue(Math.round(v)) });
-    return () => controls.stop();
-  }, [seen, reduce, to]);
-  return <span ref={ref} className="tabular-nums">{value}</span>;
-}
-
 function PhotoCard({ title, body, photo, alt }: { title: string; body: string; photo: Omit<Img, "alt">; alt: string }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white p-7 text-ink">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-white p-7 text-ink">
       <h3 className="text-2xl leading-snug font-semibold">{title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-ink/70">{body}</p>
-      <div className="relative mt-auto aspect-4/3 overflow-hidden rounded-2xl pt-6">
+      <div className="relative mt-auto aspect-4/3 overflow-hidden rounded-lg pt-6">
         <Image {...photo} alt={alt} sizes="(min-width: 1024px) 22vw, 90vw" className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.06]" />
       </div>
     </article>
@@ -152,15 +140,15 @@ function PhotoCard({ title, body, photo, alt }: { title: string; body: string; p
 /** Four tall bento cards: navy brand card, photo card, gold years card, photo card. */
 export function Why({ t, gallery }: { t: About["why"]; gallery: About["gallery"] }) {
   const cards = [
-    <article key="team" className="flex h-full flex-col rounded-[1.75rem] bg-navy p-7 text-white">
-      <div className="grid aspect-square place-items-center rounded-2xl bg-gold/95 p-8">
+    <article key="team" className="flex h-full flex-col rounded-xl bg-navy p-7 text-white">
+      <div className="grid aspect-square place-items-center rounded-lg bg-gold/95 p-8">
         <Image {...logoWhite} alt={logoWhite.alt} sizes="240px" className="w-full brightness-0" />
       </div>
       <h3 className="mt-auto pt-8 text-2xl leading-snug font-semibold">{t.team.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-white/70">{t.team.body}</p>
     </article>,
     <PhotoCard key="metrics" title={t.metrics.title} body={t.metrics.body} photo={photos.office} alt={gallery.office} />,
-    <article key="years" className="flex h-full flex-col rounded-[1.75rem] bg-gold p-7 text-navy">
+    <article key="years" className="flex h-full flex-col rounded-xl bg-gold p-7 text-navy">
       <p className="text-sm font-medium text-navy/60">{t.years.label}</p>
       <p className="font-display text-[clamp(7rem,13vw,11rem)] leading-[0.85]"><CountUp to={t.years.value} /></p>
       <h3 className="mt-auto pt-8 text-2xl leading-snug font-semibold">{t.years.title}</h3>
@@ -206,7 +194,7 @@ export function Gallery({ t }: { t: About["gallery"] }) {
         {rows.map((row, r) => (
           <motion.div key={r} style={{ x: row.x }} className="flex gap-4 px-[4vw]">
             {row.items.map(([photo, alt], i) => (
-              <div key={photo.src} className={`relative aspect-16/10 shrink-0 overflow-hidden rounded-[1.75rem] ${(r + i) % 2 ? "w-[42vw]" : "w-[54vw]"}`}>
+              <div key={photo.src} className={`relative aspect-16/10 shrink-0 overflow-hidden rounded-xl ${(r + i) % 2 ? "w-[42vw]" : "w-[54vw]"}`}>
                 <Image {...photo} alt={alt} sizes="55vw" className="size-full object-cover" />
               </div>
             ))}

@@ -79,7 +79,7 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
           transition={{ duration: reduce ? 0.15 : 0.45, ease }}
-          className="fixed inset-x-4 top-[5.25rem] z-[60] mx-auto hidden max-w-[1200px] origin-top rounded-[2rem] bg-paper p-6 text-ink shadow-[0_30px_80px_rgb(4_25_54/.35)] lg:block"
+          className="fixed inset-x-4 top-[5.25rem] z-[60] mx-auto hidden max-w-[1200px] origin-top rounded-xl bg-paper p-6 text-ink shadow-[0_30px_80px_rgb(4_25_54/.35)] lg:block"
         >
           <div className="grid grid-cols-[17rem_1fr_19rem] gap-6">
             {/* Services: hover or focus previews, click opens the service page. */}
@@ -94,7 +94,7 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
                       onFocus={() => setPick(index)}
                       onClick={() => setOpen(false)}
                       className={cn(
-                        "flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-300",
+                        "flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-300",
                         selected ? "bg-mist text-ink" : "text-ink/70 hover:text-ink",
                       )}
                     >
@@ -117,7 +117,7 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.3, ease }}
-                className="group relative block min-h-full overflow-hidden rounded-3xl bg-mist"
+                className="group relative block min-h-full overflow-hidden rounded-lg bg-mist"
               >
                 <Image {...featured.image} alt={featured.image.alt} sizes="520px"
                   className="absolute inset-0 size-full object-contain p-8 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]" />

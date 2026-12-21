@@ -19,8 +19,8 @@ export function ServicePanel({ services }: { services: Services }) {
   ];
 
   return (
-    <div className={`${styles.panel} group relative mx-auto grid aspect-4/3 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] w-full max-w-[40rem] overflow-hidden rounded-[2rem] bg-paper text-ink`}>
-      <div className="relative z-10 mx-auto mt-[4cqw] w-[90%] rounded-2xl bg-white p-[3cqw] shadow-xl shadow-navy/15 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1">
+    <div className={`${styles.panel} group relative mx-auto grid aspect-4/3 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] w-full max-w-[40rem] overflow-hidden rounded-xl bg-paper text-ink`}>
+      <div className="relative z-10 mx-auto mt-[4cqw] w-[90%] rounded-lg bg-white p-[3cqw] shadow-xl shadow-navy/15 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1">
         <div className="flex items-center gap-[2.5cqw]">
           <span aria-hidden className="grid size-[10cqw] shrink-0 place-items-center rounded-full bg-gold font-display text-[5cqw] text-navy">
             {graphemes(title)[0]}
@@ -45,7 +45,7 @@ export function ServicePanel({ services }: { services: Services }) {
         {[0, 1, 2].map((run) => (
           <div key={run} className="flex gap-[3cqw] pr-[3cqw]">
             {services.map(({ title, tags, image, href }) => (
-              <a key={title} {...serviceLink(href)} tabIndex={-1} className="flex w-[52cqw] flex-col rounded-xl bg-white p-[1.5cqw] shadow-lg shadow-navy/15">
+              <a key={title} {...serviceLink(href)} tabIndex={-1} className="flex w-[52cqw] flex-col rounded-md bg-white p-[1.5cqw] shadow-lg shadow-navy/15">
                 <Image
                   {...image}
                   alt={image.alt}

@@ -1,8 +1,9 @@
 "use client";
 
-import { ArrowUpRight, Clock, MessagesSquare, UsersRound } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
+import { CountUp } from "@/components/shared/count-up";
 import { Reveal } from "@/components/shared/reveal";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
 import type { Home, Img, ServicesPage } from "@/content/types";
@@ -11,19 +12,28 @@ import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 const pad = (n: number) => String(n).padStart(2, "0");
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-/** One endlessly drifting column of service tiles (list rendered twice, moved by half its height). */
+const COPIES = 4;
+
+/**
+ * One endlessly drifting column of service tiles. The set is repeated COPIES times and every tile
+ * carries its own bottom padding (no flex gap), so one set is exactly 1/COPIES of the column and a
+ * shift of that much lands on an identical frame: the loop has no seam and never runs out of tiles.
+ */
 function TileColumn({ images, duration, reverse }: { images: Img[]; duration: number; reverse?: boolean }) {
   const reduce = usePrefersReducedMotion();
-  const tiles = [...images, ...images];
+  const tiles = Array.from({ length: COPIES }, () => images).flat();
+  const step = `-${100 / COPIES}%`;
   return (
     <motion.div
-      className="flex flex-col gap-4"
-      animate={reduce ? undefined : { y: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
+      className="flex flex-col"
+      animate={reduce ? undefined : { y: reverse ? [step, "0%"] : ["0%", step] }}
       transition={{ duration, ease: "linear", repeat: Infinity }}
     >
       {tiles.map((image, i) => (
-        <div key={i} className="aspect-square w-full shrink-0 rounded-[1.75rem] bg-paper p-5 shadow-[0_20px_50px_rgb(0_0_0/.25)]">
-          <Image {...image} alt="" sizes="220px" className="size-full object-contain" />
+        <div key={i} aria-hidden={i >= images.length || undefined} className="shrink-0 pb-4">
+          <div className="aspect-square w-full rounded-xl bg-paper p-5 shadow-[0_20px_50px_rgb(0_0_0/.25)]">
+            <Image {...image} alt="" sizes="220px" className="size-full object-contain" />
+          </div>
         </div>
       ))}
     </motion.div>
@@ -42,7 +52,7 @@ export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: I
         aria-hidden
         className="absolute inset-y-0 right-[-12%] -z-10 w-[85%] opacity-30 mask-[linear-gradient(transparent,#000_18%,#000_82%,transparent)] sm:right-[-6%] sm:w-[60%] lg:right-0 lg:w-[48%] lg:opacity-100"
       >
-        <div className="grid h-[140%] -translate-y-[12%] rotate-[-8deg] grid-cols-3 gap-4">
+        <div className="grid h-[140%] -translate-y-[12%] rotate-[-8deg] grid-cols-3 items-start gap-4">
           <TileColumn images={columns[0]} duration={38} />
           <TileColumn images={columns[1]} duration={30} reverse />
           <TileColumn images={columns[2]} duration={42} />
@@ -78,14 +88,11 @@ export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: I
   );
 }
 
-const reasonIcons = [MessagesSquare, Clock, UsersRound];
-const reasonTones = ["bg-navy text-white", "bg-gold text-navy", "bg-white text-ink"];
-
-/** Why us: centred statement with the gold IN-HOUSE marker, then three reason cards (navy / gold / white). */
+/** Why us: centred statement with the gold IN-HOUSE marker, then three counting stat cards. */
 export function WhyUs({ t }: { t: ServicesPage["why"] }) {
   const reduce = usePrefersReducedMotion();
   return (
-    <section aria-labelledby="why-title" className="bg-paper py-24 text-ink lg:py-36">
+    <section aria-labelledby="why-title" className="bg-paper py-24 text-ink lg:py-32">
       <div className="container-page">
         <div className="mx-auto max-w-4xl text-center">
           <Reveal><p className="eyebrow mb-5 text-stone">{t.eyebrow}</p></Reveal>
@@ -106,34 +113,26 @@ export function WhyUs({ t }: { t: ServicesPage["why"] }) {
               {t.heading[2]}
             </h2>
           </Reveal>
+          <Reveal delay={0.16}>
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/70">{t.body}</p>
+          </Reveal>
         </div>
 
-        <ol className="mt-16 grid gap-5 md:grid-cols-3">
-          {t.points.map((point, i) => {
-            const Icon = reasonIcons[i] ?? UsersRound;
-            return (
-              <li key={point}>
-                <Reveal delay={i * 0.12} y={40} className="h-full">
-                  <article className={`group relative flex h-full min-h-72 flex-col overflow-hidden rounded-[1.75rem] p-8 transition-transform duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 lg:min-h-96 lg:p-10 ${reasonTones[i % 3]} ${i % 3 === 2 ? "shadow-[0_20px_50px_rgb(4_25_54/.08)]" : ""}`}>
-                    <span aria-hidden className="pointer-events-none absolute -right-4 -bottom-10 font-display text-[11rem] leading-none opacity-10 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:-translate-y-2">
-                      {pad(i + 1)}
-                    </span>
-                    <motion.span
-                      className={`grid size-14 place-items-center rounded-full ${i % 3 === 1 ? "bg-navy text-gold" : "bg-gold text-navy"}`}
-                      initial={reduce ? false : { scale: 0.4, rotate: -30, opacity: 0 }}
-                      whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
-                      viewport={{ once: true, amount: 0.8 }}
-                      transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.2 + i * 0.12 }}
-                    >
-                      <Icon aria-hidden className="size-6" strokeWidth={1.6} />
-                    </motion.span>
-                    <p className="relative mt-auto pt-12 text-xl leading-snug font-semibold lg:text-2xl">{point}</p>
-                  </article>
-                </Reveal>
-              </li>
-            );
-          })}
-        </ol>
+        <ul className="mt-14 grid gap-4 md:grid-cols-3">
+          {t.stats.map((stat, i) => (
+            <li key={stat.label}>
+              <Reveal delay={i * 0.1} y={30} className="h-full">
+                <div className="flex h-full flex-col items-center rounded-xl bg-mist px-6 py-10 text-center lg:px-8 lg:py-12">
+                  <p className="font-display text-[clamp(3.5rem,6vw,5.5rem)] leading-none text-gold">
+                    <CountUp to={stat.value} />{stat.suffix}
+                  </p>
+                  <h3 className="mt-5 font-display text-xl leading-tight uppercase lg:text-2xl">{stat.label}</h3>
+                  <p className="mt-3 max-w-xs leading-relaxed text-ink/70">{stat.body}</p>
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -158,7 +157,7 @@ export function ServiceGrid({ t, services }: { t: ServicesPage["list"]; services
                 <Reveal delay={(i % 3) * 0.08} className="h-full">
                   <a
                     href={item.href}
-                    className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-white text-ink transition-[translate,box-shadow] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(4_25_54/.12)]"
+                    className="group flex h-full flex-col overflow-hidden rounded-xl bg-white text-ink transition-[translate,box-shadow] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:shadow-[0_30px_60px_rgb(4_25_54/.12)]"
                   >
                     <div className="relative aspect-4/3 overflow-hidden bg-paper">
                       <Image
@@ -194,7 +193,7 @@ export function ServicesCta({ t }: { t: ServicesPage["cta"] }) {
     <section aria-labelledby="cta-title" className="bg-mist pb-24 lg:pb-32">
       <div className="container-page">
         <Reveal>
-          <div className="flex flex-col items-start gap-8 rounded-[2rem] bg-navy p-10 text-white lg:flex-row lg:items-center lg:justify-between lg:p-16">
+          <div className="flex flex-col items-start gap-8 rounded-xl bg-navy p-10 text-white lg:flex-row lg:items-center lg:justify-between lg:p-16">
             <div>
               <h2 id="cta-title" className="font-display text-[clamp(1.875rem,3.6vw,3.25rem)] leading-tight uppercase">{t.heading}</h2>
               <p className="mt-3 text-fog lg:text-lg">{t.body}</p>
