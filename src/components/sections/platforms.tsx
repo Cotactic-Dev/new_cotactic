@@ -1,49 +1,50 @@
-import { SiFacebook, SiGoogle, SiInstagram, SiLine, SiTiktok, SiX, SiYoutube } from "@icons-pack/react-simple-icons";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/shared/button-link";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { KineticRows } from "@/components/text-fx/kinetic-rows";
-import type { PlatformKey, SectionProps } from "@/content/types";
-
-const brands = {
-  facebook: ["Facebook", SiFacebook],
-  instagram: ["Instagram", SiInstagram],
-  google: ["Google", SiGoogle],
-  youtube: ["YouTube", SiYoutube],
-  tiktok: ["TikTok", SiTiktok],
-  line: ["LINE", SiLine],
-  linkedin: ["LinkedIn", null],
-  x: ["X", SiX],
-} as const;
-
-function PlatformPill({ platform }: { platform: PlatformKey }) {
-  const [name, Icon] = brands[platform];
-  return (
-    <span role="img" aria-label={name} className="grid size-[0.8em] place-items-center rounded-full bg-navy-2 text-white">
-      {Icon ? <Icon size="0.4em" aria-hidden /> : <span className="font-display text-[0.45em] font-bold normal-case">in</span>}
-    </span>
-  );
-}
+import type { SectionProps } from "@/content/types";
+import { ServiceRow } from "./platforms/service-row";
+import styles from "./platforms/services.module.css";
 
 export function Platforms({ t, locale }: SectionProps<"platforms">) {
   return (
-    <Section id="platforms" aria-labelledby="platforms-title" lang={locale} contained={false} className="bg-navy py-18 lg:py-28">
-      <div className="container-page text-center">
-        <SectionHeading id="platforms-title" eyebrow={t.eyebrow} heading={t.heading} align="center" />
-        <p className="mx-auto mt-5 max-w-[60ch] text-fog lg:text-lg">{t.quote}</p>
-      </div>
-      <ul className="sr-only">
-        {t.rows.flatMap(({ items }) => items).map((item, index) => (
-          <li key={index}>{"word" in item ? item.word : brands[item.platform][0]}</li>
+    <Section id="platforms" aria-labelledby="platforms-title" lang={locale} className="bg-navy py-24 lg:py-40">
+      <SectionHeading id="platforms-title" eyebrow={t.eyebrow} heading={t.heading} align="center" />
+      <p className="mx-auto mt-5 max-w-[60ch] text-center text-balance text-fog lg:text-lg">{t.quote}</p>
+
+      <ol className="mt-14 border-b border-line-dark lg:mt-24">
+        {t.services.map(({ title, body, tags, href }, index) => (
+          <ServiceRow key={title} index={index}>
+            <a
+              href={href}
+              {...(href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+              className={`${styles.row} relative isolate grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-3 gap-y-4 py-8 text-paper lg:grid-cols-[4rem_minmax(0,1fr)_auto_auto] lg:items-center lg:gap-x-8 lg:px-6 lg:py-10`}
+            >
+              <span aria-hidden className={`${styles.number} mt-1 font-display text-lg text-gold tabular-nums lg:mt-0 lg:text-2xl`}>
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="text-[clamp(1.6rem,3vw,2.8rem)] text-balance">{title}</h3>
+                <div className={`${styles.description} grid`}>
+                  <div className="overflow-hidden">
+                    <p className="mt-3 line-clamp-2 max-w-[60ch] text-fog lg:line-clamp-none">{body}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="col-span-2 col-start-2 flex flex-wrap gap-2 lg:col-auto">
+                {tags.map((tag) => (
+                  <span key={tag} className="rounded-full border border-current/25 px-3 py-1 text-sm">{tag}</span>
+                ))}
+              </div>
+              <ArrowRight aria-hidden strokeWidth={1.5} className="col-start-3 row-start-1 mt-1 size-6 lg:col-start-4 lg:mt-0 lg:size-9" />
+            </a>
+          </ServiceRow>
         ))}
-      </ul>
-      <KineticRows
-        className="mt-14 text-[clamp(3.5rem,10vw,9rem)] text-white lg:mt-20"
-        rows={t.rows.map((row) => ({
-          ...row,
-          items: row.items.map((item) => "word" in item ? item.word :
-            <PlatformPill key={item.platform} platform={item.platform} />),
-        }))}
-      />
+      </ol>
+
+      <div className="mt-12 text-center lg:mt-16">
+        <ButtonLink href={t.servicesCta.href}>{t.servicesCta.label}</ButtonLink>
+      </div>
     </Section>
   );
 }
