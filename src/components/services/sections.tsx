@@ -1,12 +1,10 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { ArrowUpRight, Clock, MessagesSquare, UsersRound } from "lucide-react";
+import { motion } from "motion/react";
 import Image from "next/image";
-import { useRef } from "react";
 import { Reveal } from "@/components/shared/reveal";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
-import { team as photos } from "@/content/assets";
 import type { Home, Img, ServicesPage } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
@@ -80,21 +78,19 @@ export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: I
   );
 }
 
-/** Why us: big statement with the gold IN-HOUSE, three numbered reasons, team photo that unmasks on scroll. */
-export function WhyUs({ t }: { t: ServicesPage["why"] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
-  const clip = useTransform(scrollYProgress, [0, 1], reduce ? ["inset(0% 0% 0% 0% round 2rem)", "inset(0% 0% 0% 0% round 2rem)"] : ["inset(18% 14% 18% 14% round 2rem)", "inset(0% 0% 0% 0% round 2rem)"]);
-  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.25, 1]);
+const reasonIcons = [MessagesSquare, Clock, UsersRound];
+const reasonTones = ["bg-navy text-white", "bg-gold text-navy", "bg-white text-ink"];
 
+/** Why us: centred statement with the gold IN-HOUSE marker, then three reason cards (navy / gold / white). */
+export function WhyUs({ t }: { t: ServicesPage["why"] }) {
+  const reduce = usePrefersReducedMotion();
   return (
     <section aria-labelledby="why-title" className="bg-paper py-24 text-ink lg:py-36">
-      <div className="container-page grid gap-14 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-6">
+      <div className="container-page">
+        <div className="mx-auto max-w-4xl text-center">
           <Reveal><p className="eyebrow mb-5 text-stone">{t.eyebrow}</p></Reveal>
           <Reveal delay={0.08}>
-            <h2 id="why-title" className="text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.2] font-semibold text-balance">
+            <h2 id="why-title" className="text-[clamp(2rem,4.4vw,4rem)] leading-[1.2] font-semibold text-balance">
               {t.heading[0]}{" "}
               <span className="relative isolate inline-block font-display text-navy">
                 <motion.span
@@ -110,26 +106,34 @@ export function WhyUs({ t }: { t: ServicesPage["why"] }) {
               {t.heading[2]}
             </h2>
           </Reveal>
-          <ol className="mt-12 border-t border-line">
-            {t.points.map((point, i) => (
-              <li key={point} className="border-b border-line">
-                <Reveal delay={0.1 + i * 0.08} y={16}>
-                  <p className="flex items-baseline gap-6 py-6">
-                    <span className="font-display text-sm text-stone tabular-nums">{pad(i + 1)}</span>
-                    <span className="text-lg leading-snug lg:text-xl">{point}</span>
-                  </p>
+        </div>
+
+        <ol className="mt-16 grid gap-5 md:grid-cols-3">
+          {t.points.map((point, i) => {
+            const Icon = reasonIcons[i] ?? UsersRound;
+            return (
+              <li key={point}>
+                <Reveal delay={i * 0.12} y={40} className="h-full">
+                  <article className={`group relative flex h-full min-h-72 flex-col overflow-hidden rounded-[1.75rem] p-8 transition-transform duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 lg:min-h-96 lg:p-10 ${reasonTones[i % 3]} ${i % 3 === 2 ? "shadow-[0_20px_50px_rgb(4_25_54/.08)]" : ""}`}>
+                    <span aria-hidden className="pointer-events-none absolute -right-4 -bottom-10 font-display text-[11rem] leading-none opacity-10 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:-translate-y-2">
+                      {pad(i + 1)}
+                    </span>
+                    <motion.span
+                      className={`grid size-14 place-items-center rounded-full ${i % 3 === 1 ? "bg-navy text-gold" : "bg-gold text-navy"}`}
+                      initial={reduce ? false : { scale: 0.4, rotate: -30, opacity: 0 }}
+                      whileInView={{ scale: 1, rotate: 0, opacity: 1 }}
+                      viewport={{ once: true, amount: 0.8 }}
+                      transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.2 + i * 0.12 }}
+                    >
+                      <Icon aria-hidden className="size-6" strokeWidth={1.6} />
+                    </motion.span>
+                    <p className="relative mt-auto pt-12 text-xl leading-snug font-semibold lg:text-2xl">{point}</p>
+                  </article>
                 </Reveal>
               </li>
-            ))}
-          </ol>
-        </div>
-        <div ref={ref} className="lg:col-span-6">
-          <motion.div style={{ clipPath: clip }} className="relative aspect-4/5 overflow-hidden sm:aspect-4/3 lg:aspect-4/5">
-            <motion.div style={{ scale }} className="absolute inset-0">
-              <Image {...photos.office} alt={t.photoAlt} sizes="(min-width: 1024px) 45vw, 90vw" className="size-full object-cover" />
-            </motion.div>
-          </motion.div>
-        </div>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
