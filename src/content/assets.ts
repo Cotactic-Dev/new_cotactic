@@ -18,10 +18,9 @@ export const media: Img[] = [
   { src: "/images/media/1.webp", alt: "Post Today", width: 452, height: 193 },
   { src: "/images/media/2.webp", alt: "MThai", width: 374, height: 138 },
   { src: "/images/media/8.webp", alt: "MGR Online", width: 63, height: 30 },
-  { src: "/images/media/6.webp", alt: "Marketing Oops!", width: 173, height: 87 },
-  { src: "/images/media/4.webp", alt: "Marketeer", width: 192, height: 192 },
+  { src: "/images/media/6.webp", alt: "MoneyHub", width: 173, height: 87 },
+  { src: "/images/media/4.webp", alt: "Marketing Oops!", width: 192, height: 192 },
   { src: "/images/media/7.webp", alt: "Smart SME", width: 500, height: 508 },
-  { src: "/images/media/3.webp", alt: "Brand Buffet", width: 426, height: 142 },
   { src: "/images/media/10.webp", alt: "DesignRush — Top Digital Marketing Agencies", width: 202, height: 214 },
 ];
 
