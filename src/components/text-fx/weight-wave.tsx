@@ -6,13 +6,13 @@ import { splitWords } from "@/lib/split-text";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-type Props = { text: string; className?: string };
+type Props = { text: string; className?: string; displayFace?: boolean };
 
 export function WeightWave(props: Props) {
   return <VariableLetters {...props} pressure={false} />;
 }
 
-export function VariableLetters({ text, className, pressure }: Props & { pressure: boolean }) {
+export function VariableLetters({ text, className, pressure, displayFace }: Props & { pressure: boolean }) {
   const root = useRef<HTMLSpanElement>(null);
   const visible = useInView(root);
   const reduced = usePrefersReducedMotion();
@@ -54,7 +54,13 @@ export function VariableLetters({ text, className, pressure }: Props & { pressur
           weight = 200 + 500 * Math.max(0, 1 - distance / (box.height * 1.8));
         }
         weights[index] += (weight - weights[index]) * blend;
-        letter.style.fontVariationSettings = `'wght' ${Math.round(weights[index])}`;
+        // Cotactic has one weight. Thicken its outlines using the same pressure curve.
+        if (displayFace) {
+          const strength = Math.round((weights[index] - 200) / 5);
+          letter.style.webkitTextStrokeColor = `color-mix(in srgb, currentColor ${strength}%, transparent)`;
+        } else {
+          letter.style.fontVariationSettings = `'wght' ${Math.round(weights[index])}`;
+        }
         if (pressure) letter.style.transform = `scaleX(${1 + 0.08 * (weights[index] - 200) / 500})`;
       });
       frame = requestAnimationFrame(animate);
@@ -67,10 +73,11 @@ export function VariableLetters({ text, className, pressure }: Props & { pressur
       node.removeEventListener("pointercancel", leave);
       for (const letter of letters) {
         letter.style.fontVariationSettings = "";
+        letter.style.webkitTextStrokeColor = "";
         letter.style.transform = "";
       }
     };
-  }, [visible, reduced, pressure, resting, text]);
+  }, [visible, reduced, pressure, resting, text, displayFace]);
 
   return (
     <span ref={root} aria-label={text} className={cn("block font-sans", className)}
@@ -79,7 +86,10 @@ export function VariableLetters({ text, className, pressure }: Props & { pressur
         {splitWords(text).map((word, i) => word.space ? word.text : (
           <span key={i} className="inline-block whitespace-nowrap">
             {word.chars.map((char, j) => (
-              <span key={j} data-letter className="inline-block">{char}</span>
+              <span key={j} data-letter className="inline-block"
+                style={displayFace ? { WebkitTextStroke: "0.025em transparent" } : undefined}>
+                {char}
+              </span>
             ))}
           </span>
         ))}
