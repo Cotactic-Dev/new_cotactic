@@ -13,7 +13,7 @@ export function ServiceRow({ index, children }: { index: number; children: React
     <motion.li
       ref={ref}
       initial={{ opacity: 1, y: 0 }}
-      animate={visible || reduced ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      animate={visible || reduced ? { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } } : { opacity: 0, y: 24, filter: "blur(12px)" }}
       transition={visible && !reduced
         ? { duration: 0.65, delay: Math.min(index, 4) * 0.06, ease: [0.16, 1, 0.3, 1] }
         : { duration: 0 }}

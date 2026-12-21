@@ -6,6 +6,7 @@ import { splitWords } from "@/lib/split-text";
 import { ServicePanel, serviceLink } from "./platforms/service-panel";
 import { HeadingUnderline, ServiceRow } from "./platforms/service-row";
 import { SweepHeading } from "./platforms/sweep-heading";
+import { Reveal } from "@/components/shared/reveal";
 
 export function Platforms({ t, locale }: SectionProps<"platforms">) {
   const words = splitWords(t.heading, locale);
@@ -16,7 +17,8 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
   return (
     <Section id="platforms" aria-labelledby="platforms-title" lang={locale} className="bg-navy py-24 lg:py-40">
       <header className="text-center">
-        <p className="eyebrow inline-block rounded-full border border-line-dark px-5 py-2">{t.eyebrow}</p>
+        <Reveal><p className="eyebrow inline-block rounded-full border border-line-dark px-5 py-2">{t.eyebrow}</p></Reveal>
+        <Reveal delay={0.08}>
         <h2 id="platforms-title" className="mt-6 text-[clamp(1.875rem,3.4vw,3.25rem)] text-balance text-white">
           <span className="sr-only">{t.heading}</span>
           <span aria-hidden className="block">{firstLine}</span>
@@ -25,7 +27,8 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
             <HeadingUnderline />
           </span>
         </h2>
-        <p className="mx-auto mt-8 max-w-[60ch] text-sm text-balance text-fog lg:text-base">{t.quote}</p>
+        </Reveal>
+        <Reveal delay={0.16}><p className="mx-auto mt-8 max-w-[60ch] text-sm text-balance text-fog lg:text-base">{t.quote}</p></Reveal>
       </header>
 
       <ol className="mt-16 space-y-24 lg:mt-24 lg:space-y-32">
@@ -34,8 +37,9 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
           return (
             <ServiceRow key={lead} index={index}>
               <div className={index % 2 ? "lg:order-last" : undefined}>
-                <SweepHeading lead={lead} rest={rest} />
-                <p className="mt-5 max-w-[45ch] text-fog lg:text-lg">{blurb}</p>
+                <Reveal><SweepHeading lead={lead} rest={rest} /></Reveal>
+                <Reveal delay={0.1}><p className="mt-5 max-w-[45ch] text-fog lg:text-lg">{blurb}</p></Reveal>
+                <Reveal delay={0.2}>
                 <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white">
                   {items.map(({ title, href }) => (
                     <li key={title}>
@@ -46,6 +50,7 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
                     </li>
                   ))}
                 </ul>
+                </Reveal>
               </div>
               <ServicePanel services={items} />
             </ServiceRow>
@@ -53,9 +58,9 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
         })}
       </ol>
 
-      <div className="mt-16 text-center lg:mt-24">
+      <Reveal className="mt-16 text-center lg:mt-24">
         <ButtonLink variant="ghost" href={t.servicesCta.href}>{t.servicesCta.label}</ButtonLink>
-      </div>
+      </Reveal>
     </Section>
   );
 }

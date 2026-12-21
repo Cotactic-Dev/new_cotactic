@@ -5,6 +5,7 @@ import { InlinePlatformPills } from "@/components/text-fx/inline-photos";
 import { Marquee } from "@/components/ui/marquee";
 import type { SectionProps } from "@/content/types";
 import { AboutBadge } from "./about/badge";
+import { Reveal } from "@/components/shared/reveal";
 
 export function About({ t, locale }: SectionProps<"about">) {
   const logos = t.media.map((logo) => (
@@ -26,17 +27,21 @@ export function About({ t, locale }: SectionProps<"about">) {
           <AboutBadge text={t.badge} />
         </div>
         <div className="min-w-0 lg:col-span-9">
+          <Reveal>
           <InlinePlatformPills
             parts={t.statement}
             className="font-display text-[2rem] leading-[1.35] text-balance sm:text-[2.5rem] lg:text-[clamp(2.5rem,3.9vw,4.5rem)]"
           />
-          <p className="mt-8 text-lg leading-relaxed text-stone">{t.paragraphs[0]}</p>
+          </Reveal>
+          <Reveal delay={0.1}><p className="mt-8 text-lg leading-relaxed text-stone">{t.paragraphs[0]}</p></Reveal>
+          <Reveal delay={0.18}>
           <ul className="mt-5 flex flex-wrap gap-2">
             {t.highlights.map((label) => (
               <li key={label} className="rounded-full border border-line px-4 py-2 text-sm">{label}</li>
             ))}
           </ul>
-          <ButtonLink href={t.cta.href} className="mt-10">{t.cta.label}</ButtonLink>
+          </Reveal>
+          <Reveal delay={0.26}><ButtonLink href={t.cta.href} className="mt-10">{t.cta.label}</ButtonLink></Reveal>
         </div>
       </div>
       <div className="bg-mist py-6">

@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/shared/reveal";
 
 type Props = {
   id: string;
@@ -14,13 +15,15 @@ type Props = {
 export function SectionHeading({ id, eyebrow, heading, align = "left", tone = "dark", className }: Props) {
   return (
     <div className={cn(align === "center" && "mx-auto text-center", className)}>
-      {eyebrow ? <p className={cn("eyebrow mb-4", tone === "light" && "text-stone")}>{eyebrow}</p> : null}
+      {eyebrow ? <Reveal><p className={cn("eyebrow mb-4", tone === "light" && "text-stone")}>{eyebrow}</p></Reveal> : null}
+      <Reveal delay={0.08}>
       <h2
         id={id}
         className={cn("max-w-[22ch] text-[clamp(1.875rem,3.4vw,3.25rem)]", align === "center" && "mx-auto", tone === "dark" ? "text-white" : "text-ink")}
       >
         {heading}
       </h2>
+      </Reveal>
     </div>
   );
 }

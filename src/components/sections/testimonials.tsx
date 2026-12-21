@@ -1,15 +1,18 @@
 import { Section } from "@/components/shared/section";
 import type { SectionProps } from "@/content/types";
 import { TestimonialDeck } from "./testimonials/deck";
+import { Reveal } from "@/components/shared/reveal";
 
 export function Testimonials({ t, locale }: SectionProps<"testimonials">) {
   return (
     <Section id="testimonials" aria-labelledby="testimonials-title" className="bg-navy py-24 lg:py-40">
       <header className="text-center">
-        <p className="eyebrow mb-4">{t.eyebrow}</p>
+        <Reveal><p className="eyebrow mb-4">{t.eyebrow}</p></Reveal>
+        <Reveal delay={0.08}>
         <h2 id="testimonials-title" className="text-[clamp(2.25rem,6vw,6rem)] text-paper">
           {t.heading}
         </h2>
+        </Reveal>
       </header>
       <TestimonialDeck t={t} locale={locale} />
     </Section>
