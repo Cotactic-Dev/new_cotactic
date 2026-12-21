@@ -208,8 +208,9 @@ export type About = {
 /** Services overview page (/our-services/). `service` indexes home.platforms.services for the image. */
 export type ServicesPage = {
   meta: { title: string; description: string };
-  hero: { eyebrow: string; heading: string; sub: string[]; jump: string };
-  why: { eyebrow: string; text: string; highlight: string[] };
+  hero: { eyebrow: string; heading: string; sub: [string, string]; cta: string; browse: string; count: string };
+  /** heading = [lead, gold highlight, tail] */
+  why: { eyebrow: string; heading: [string, string, string]; points: string[]; photoAlt: string };
   list: {
     eyebrow: string;
     heading: [string, string];

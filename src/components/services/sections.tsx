@@ -1,28 +1,61 @@
 "use client";
 
-import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
+import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
 import { useRef } from "react";
 import { Reveal } from "@/components/shared/reveal";
 import { LetterDodge } from "@/components/text-fx/letter-dodge";
-import type { Home, ServicesPage } from "@/content/types";
+import { team as photos } from "@/content/assets";
+import type { Home, Img, ServicesPage } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
-import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-/** Navy hero: oversized title, subline, and a chip index that jumps to each service card. */
-export function ServicesHero({ t, items }: { t: ServicesPage["hero"]; items: ServicesPage["list"]["items"] }) {
+/** One endlessly drifting column of service tiles (list rendered twice, moved by half its height). */
+function TileColumn({ images, duration, reverse }: { images: Img[]; duration: number; reverse?: boolean }) {
+  const reduce = usePrefersReducedMotion();
+  const tiles = [...images, ...images];
   return (
-    <section aria-labelledby="services-title" className="relative isolate overflow-hidden bg-navy text-white">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(255_255_255/.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_50%_30%,#000_15%,transparent_70%)]" />
-      <div aria-hidden className="absolute -right-[10%] top-[10%] -z-10 size-[40vw] rounded-full bg-[radial-gradient(closest-side,rgb(254_211_18/.12),transparent)]" />
-      <div className="container-page pt-40 pb-20 lg:pt-48 lg:pb-28">
+    <motion.div
+      className="flex flex-col gap-4"
+      animate={reduce ? undefined : { y: reverse ? ["-50%", "0%"] : ["0%", "-50%"] }}
+      transition={{ duration, ease: "linear", repeat: Infinity }}
+    >
+      {tiles.map((image, i) => (
+        <div key={i} className="aspect-square w-full shrink-0 rounded-[1.75rem] bg-paper p-5 shadow-[0_20px_50px_rgb(0_0_0/.25)]">
+          <Image {...image} alt="" sizes="220px" className="size-full object-contain" />
+        </div>
+      ))}
+    </motion.div>
+  );
+}
+
+/** Navy hero: copy + CTAs left, three columns of service tiles drifting in opposite directions right. */
+export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: Img[] }) {
+  const columns = [0, 1, 2].map((c) => images.filter((_, i) => i % 3 === c));
+  return (
+    <section aria-labelledby="services-title" className="relative isolate overflow-hidden bg-navy text-white lg:min-h-[92svh]">
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(255_255_255/.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_30%_40%,#000_10%,transparent_65%)]" />
+
+      {/* Tile wall: tilted, faded at the edges; sits behind the copy on small screens. */}
+      <div
+        aria-hidden
+        className="absolute inset-y-0 right-[-12%] -z-10 w-[85%] opacity-30 mask-[linear-gradient(transparent,#000_18%,#000_82%,transparent)] sm:right-[-6%] sm:w-[60%] lg:right-0 lg:w-[48%] lg:opacity-100"
+      >
+        <div className="grid h-[140%] -translate-y-[12%] rotate-[-8deg] grid-cols-3 gap-4">
+          <TileColumn images={columns[0]} duration={38} />
+          <TileColumn images={columns[1]} duration={30} reverse />
+          <TileColumn images={columns[2]} duration={42} />
+        </div>
+      </div>
+      <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-[60%] bg-linear-to-r from-navy via-navy/90 to-transparent lg:block" />
+
+      <div className="container-page flex min-h-[inherit] flex-col justify-center pt-40 pb-24 lg:pt-36">
         <Reveal><p className="eyebrow mb-5">{t.eyebrow}</p></Reveal>
         <Reveal delay={0.08}>
-          <h1 id="services-title" className="max-w-[14ch] font-display text-[clamp(2.75rem,8vw,7.5rem)] leading-[0.98] uppercase">
+          <h1 id="services-title" className="max-w-[12ch] font-display text-[clamp(2.75rem,7.2vw,7rem)] leading-[0.98] uppercase">
             <LetterDodge text={t.heading} />
           </h1>
         </Reveal>
@@ -32,59 +65,71 @@ export function ServicesHero({ t, items }: { t: ServicesPage["hero"]; items: Ser
           </p>
         </Reveal>
         <Reveal delay={0.24}>
-          <nav aria-label={t.jump} className="mt-14 flex flex-wrap items-center gap-2">
-            <span className="mr-2 inline-flex items-center gap-2 text-sm text-fog">
-              <ArrowDown aria-hidden className="size-4" />{t.jump}
-            </span>
-            {items.map((item) => (
-              <a
-                key={item.title}
-                href={`#${slug(item.title)}`}
-                className="rounded-full px-4 py-2 text-sm text-white/80 shadow-[inset_0_0_0_1px_var(--line-dark)] transition-colors duration-300 hover:bg-gold hover:text-navy hover:shadow-none"
-              >
-                {item.title}
-              </a>
-            ))}
-          </nav>
+          <div className="mt-10 flex flex-wrap items-center gap-3">
+            <a href="#contact" className="btn-cotactic">{t.cta}</a>
+            <a href="#list-title" className="btn-ghost">{t.browse}</a>
+          </div>
+        </Reveal>
+        <Reveal delay={0.32}>
+          <p className="mt-10 flex items-center gap-3 text-sm text-fog">
+            <span className="h-px w-10 bg-gold" />{t.count}
+          </p>
         </Reveal>
       </div>
     </section>
   );
 }
 
-function Word({ word, range, progress, gold }: { word: string; range: [number, number]; progress: MotionValue<number>; gold: boolean }) {
-  const opacity = useTransform(progress, range, [0.18, 1]);
-  return (
-    <motion.span style={{ opacity }} className={cn(gold && "text-gold")}>
-      {word}{" "}
-    </motion.span>
-  );
-}
-
-/** "Why us": the statement lights up word by word as it scrolls through the viewport. */
+/** Why us: big statement with the gold IN-HOUSE, three numbered reasons, team photo that unmasks on scroll. */
 export function WhyUs({ t }: { t: ServicesPage["why"] }) {
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const reduce = usePrefersReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 45%"] });
-  const words = t.text.split(" ");
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
+  const clip = useTransform(scrollYProgress, [0, 1], reduce ? ["inset(0% 0% 0% 0% round 2rem)", "inset(0% 0% 0% 0% round 2rem)"] : ["inset(18% 14% 18% 14% round 2rem)", "inset(0% 0% 0% 0% round 2rem)"]);
+  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [1.25, 1]);
 
   return (
-    <section aria-label={t.eyebrow} className="bg-navy pb-28 text-white lg:pb-40">
-      <div className="container-page border-t border-line-dark pt-20 lg:pt-28">
-        <p className="eyebrow mb-8">{t.eyebrow}</p>
-        <p ref={ref} className="max-w-[26ch] font-display text-[clamp(1.75rem,4.2vw,4rem)] leading-[1.25]">
-          {reduce
-            ? t.text
-            : words.map((word, i) => (
-                <Word
-                  key={i}
-                  word={word}
-                  progress={scrollYProgress}
-                  range={[i / words.length, (i + 1) / words.length]}
-                  gold={t.highlight.some((h) => word.includes(h))}
+    <section aria-labelledby="why-title" className="bg-paper py-24 text-ink lg:py-36">
+      <div className="container-page grid gap-14 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-6">
+          <Reveal><p className="eyebrow mb-5 text-stone">{t.eyebrow}</p></Reveal>
+          <Reveal delay={0.08}>
+            <h2 id="why-title" className="text-[clamp(2rem,3.8vw,3.5rem)] leading-[1.2] font-semibold text-balance">
+              {t.heading[0]}{" "}
+              <span className="relative isolate inline-block font-display text-navy">
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-x-[-0.15em] bottom-[0.06em] -z-10 h-[0.45em] origin-left bg-gold"
+                  initial={reduce ? false : { scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 1 }}
+                  transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 />
-              ))}
-        </p>
+                <span className="relative">{t.heading[1]}</span>
+              </span>{" "}
+              {t.heading[2]}
+            </h2>
+          </Reveal>
+          <ol className="mt-12 border-t border-line">
+            {t.points.map((point, i) => (
+              <li key={point} className="border-b border-line">
+                <Reveal delay={0.1 + i * 0.08} y={16}>
+                  <p className="flex items-baseline gap-6 py-6">
+                    <span className="font-display text-sm text-stone tabular-nums">{pad(i + 1)}</span>
+                    <span className="text-lg leading-snug lg:text-xl">{point}</span>
+                  </p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div ref={ref} className="lg:col-span-6">
+          <motion.div style={{ clipPath: clip }} className="relative aspect-4/5 overflow-hidden sm:aspect-4/3 lg:aspect-4/5">
+            <motion.div style={{ scale }} className="absolute inset-0">
+              <Image {...photos.office} alt={t.photoAlt} sizes="(min-width: 1024px) 45vw, 90vw" className="size-full object-cover" />
+            </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

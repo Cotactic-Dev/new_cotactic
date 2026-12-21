@@ -38,7 +38,7 @@ export default async function OurServicesPage({ params }: PageProps<"/[lang]/our
     <>
       <SiteNav t={nav} services={home.platforms} page="/our-services/" {...p} />
       <main className="relative z-10 bg-navy">
-        <ServicesHero t={t.hero} items={t.list.items} />
+        <ServicesHero t={t.hero} images={t.list.items.map((item) => home.platforms.services[item.service].image)} />
         <WhyUs t={t.why} />
         <ServiceGrid t={t.list} services={home.platforms.services} />
         <ServicesCta t={t.cta} />

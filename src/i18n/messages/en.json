@@ -1047,15 +1047,23 @@
         "Why businesses",
         "choose us"
       ],
-      "jump": "Jump to"
+      "cta": "Get a free consultation",
+      "browse": "Browse services",
+      "count": "9 services, one team"
     },
     "why": {
       "eyebrow": "Why us?",
-      "text": "We are ready to advise you and solve your online marketing problems, because we know your time is valuable. COTACTIC treats your business like your own IN-HOUSE team.",
-      "highlight": [
+      "heading": [
+        "COTACTIC treats your business like its own",
         "IN-HOUSE",
-        "COTACTIC"
-      ]
+        "team"
+      ],
+      "points": [
+        "We are ready to advise you and solve your online marketing problems",
+        "Because we know your time is valuable",
+        "One team covers everything, from strategy to measurement"
+      ],
+      "photoAlt": "The Cotactic team"
     },
     "list": {
       "eyebrow": "All services",
