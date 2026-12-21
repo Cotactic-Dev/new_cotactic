@@ -25,27 +25,42 @@
   }
 }
 
-/* Gradient heading: gold/white gradient flows left → right in a continuous loop. */
+/* Gradient heading sweep: heading-coloured text with a narrow multi-stop colour band that runs left → right.
+   Gradient is 300% wide; the band sits in the middle third (33.33%–66.67%), so moving background-position
+   from 100% to 0% carries it across the text. Band uses CI colours (mist → gold → white). */
 .sweep {
+  --heading: #fff;
+  --sweep-mist: var(--color-mist);
+  --sweep-gold-light: color-mix(in srgb, var(--color-gold) 55%, #fff);
+  --sweep-gold: var(--color-gold);
   display: inline-block;
   margin-block: -0.2em; /* room for Thai tone marks inside the clipped box */
   padding-block: 0.2em;
-  background-image: linear-gradient(90deg, var(--color-gold), #fff, var(--color-gold), #fff, var(--color-gold));
-  background-size: 200% 100%;
+  background-image: linear-gradient(
+    90deg,
+    var(--heading) 0% 33.33%,
+    var(--sweep-mist) 40%,
+    var(--sweep-gold-light) 45%,
+    var(--sweep-gold) 50%,
+    var(--sweep-gold-light) 55%,
+    var(--sweep-gold) 60%,
+    var(--heading) 66.67% 100%
+  );
+  background-size: 300% 100%;
   background-clip: text;
   -webkit-background-clip: text;
-  color: transparent;
+  color: #0000;
   animation: sweep 4s linear infinite;
 }
 .sweepRest {
   display: block;
   width: fit-content;
-  animation-delay: -0.6s;
+  animation-delay: 0.3s;
 }
 @keyframes sweep {
   from { background-position: 100% 0; }
   to { background-position: 0% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sweep { animation: none; background-position: 50% 0; }
+  .sweep { animation: none; }
 }
