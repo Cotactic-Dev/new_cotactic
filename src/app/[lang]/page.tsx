@@ -3,6 +3,7 @@ import { About } from "@/components/sections/about";
 import { Beliefs } from "@/components/sections/beliefs";
 import { Clients } from "@/components/sections/clients";
 import { Contact } from "@/components/sections/contact";
+import { Faq } from "@/components/sections/faq";
 import { FloatingContact } from "@/components/sections/floating-contact";
 import { Hero } from "@/components/sections/hero";
 import { Insights } from "@/components/sections/insights";
@@ -33,6 +34,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Beliefs t={t.beliefs} {...p} />
         <Results t={t.results} {...p} />
         <Clients t={t.clients} {...p} />
+        <Faq t={t.faq} {...p} />
         <Insights t={t.insights} {...p} />
         <Testimonials t={t.testimonials} {...p} />
         <Contact t={t.contact} {...p} />

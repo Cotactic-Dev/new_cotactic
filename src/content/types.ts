@@ -53,7 +53,7 @@ export type Home = {
     revealEyebrow: string;
     revealLine: string;
     /** Intro shown on the full-bleed gold fill before it contracts into the wordmark. */
-    intro: { eyebrow: string; line: string; points: string[] };
+    intro: { eyebrow: string; line: string };
   };
   about: {
     eyebrow: string;
@@ -113,6 +113,13 @@ export type Home = {
     eyebrow: string;
     heading: string;
     logos: Img[];
+  };
+  /** "We are your private agency team" accordion (SEO copy from the live site). */
+  faq: {
+    eyebrow: string;
+    heading: string;
+    items: { title: string; body: string }[];
+    cta: Link;
   };
   insights: {
     eyebrow: string;

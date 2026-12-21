@@ -33,7 +33,6 @@ export const en: Home = {
     intro: {
       eyebrow: "Why Cotactic",
       line: "We don't just run ads. We build sales you can measure.",
-      points: ["9 years in the agency game", "Every platform, one team", "Clear reports, every month"],
     },
   },
   about: {
@@ -176,6 +175,29 @@ export const en: Home = {
     eyebrow: "Trusted by",
     heading: "Experience with leading businesses",
     logos: clients,
+  },
+  faq: {
+    eyebrow: "About Cotactic",
+    heading: "We're the ad agency that looks after your business like your own team!",
+    items: [
+      {
+        title: "A digital marketing agency built to make your business a success",
+        body: "Cotactic Media is a digital marketing agency that works from your organisation's goals: we get to know your brand, analyse its value and solve the problems specific to each client. We act as your private marketing team, thinking and building alongside you until your business succeeds. We work with businesses of every size, from family firms and SMEs to large corporations and government and private organisations. Because every brand is different, we take an open view of marketing to build brand awareness, grow social media engagement, generate leads, improve search visibility with SEO and plan an online strategy that fits your goals.",
+      },
+      {
+        title: "Professional online marketing on every platform, from one digital agency team",
+        body: "Cotactic Media is the tiger of digital marketing agencies: we move fast, look ahead, decide boldly and lead for our clients, which is what sets us apart. We focus on online solutions matched to your goals: Brand Building Solution to position your brand, Making Connection Solution to reach the right audience, and Increasing Sale Solution to drive sales and profit. Over the past five years we have built a skilled, energetic digital team that thinks like marketers who understand business owners. Tell us what you need and we will carry every idea forward with marketing services that help your brand outgrow its competitors.",
+      },
+      {
+        title: "Campaigns built around your business goals",
+        body: "As an advertising agency, we grow your brand online with digital marketing tools, starting from an analysis of your business goals. Some businesses want fast, clear results from a defined audience and focus on brand awareness and branding to widen their customer base or open new segments. Others want more sales and profit, using promotions, lead generation and advertising to help interested customers decide sooner. Each campaign sets its channels, such as Google, YouTube, Facebook, Instagram, LINE, Twitter, WeChat and Baidu, and its formats, from SEO content and advertorials to infographics, stop motion, video and graphics, to reach the audience effectively.",
+      },
+      {
+        title: "Keeping your brand growing in the digital marketing world",
+        body: "Every Cotactic engagement runs on a plan with clear timelines and marketing activities, managed by our online marketing strategy team against the KPIs agreed with you, such as CPM, CTR, sales and campaign participation. Every campaign ends with a detailed report and analysis of the results, so the next campaign improves and your brand keeps a clear path to grow.",
+      },
+    ],
+    cta: { label: "Talk to us today", href: "#contact" },
   },
   insights: {
     eyebrow: "Insights",
