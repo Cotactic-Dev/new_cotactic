@@ -1,0 +1,30 @@
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timer {
+    animation: progress 6s linear both;
+    animation-play-state: paused;
+  }
+
+  .cases[data-running="true"]:not(:focus-within) .timer {
+    animation-play-state: running;
+  }
+
+  @media (hover: hover) {
+    .cases[data-running="true"]:hover .timer {
+      animation-play-state: paused;
+    }
+  }
+
+  .textMetric {
+    animation: reveal 0.7s var(--ease-expo);
+  }
+}
