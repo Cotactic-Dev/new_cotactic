@@ -6,15 +6,16 @@ import type { SectionProps } from "@/content/types";
 import { NavHeader, MobileMenu } from "./site-nav/navigation";
 
 export function SiteNav({ t, locale }: SectionProps<"nav">) {
+  const glass = "rounded-full bg-navy/35 backdrop-blur-[4px] backdrop-saturate-120 shadow-[inset_0_1px_0_rgb(255_255_255/.25),inset_0_0_10px_rgb(255_255_255/.12)]";
   const languages = (
-    <nav aria-label={t.langLabel} className="flex gap-3 text-sm font-medium">
+    <nav aria-label={t.langLabel} className={`${glass} flex items-center gap-3 px-4 py-1.5 text-sm font-medium`}>
       {(["th", "en"] as const).map((code) => (
         <Link
           key={code}
           href={`/${code}`}
           hrefLang={code}
           aria-current={locale === code ? "true" : undefined}
-          className="border-b border-transparent py-1 uppercase text-white/80 hover:text-white aria-[current=true]:border-gold aria-[current=true]:text-white"
+          className="border-b border-transparent py-1 uppercase text-white hover:border-gold aria-[current=true]:border-gold aria-[current=true]:text-white"
         >
           {code}
         </Link>
@@ -25,21 +26,21 @@ export function SiteNav({ t, locale }: SectionProps<"nav">) {
 
   return (
     <NavHeader>
-      <a href="#top">
+      <a href="#top" className="justify-self-start">
         <Image {...logoWhite} alt={logoWhite.alt} preload sizes="126px" className="h-7 w-auto" />
       </a>
-      <div className="hidden items-center gap-8 lg:flex xl:gap-12">
-        <nav className="flex gap-7 text-sm xl:gap-9">
-          {t.links.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              className="relative py-1 text-white/80 hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold motion-safe:after:transition-transform motion-safe:after:duration-500 motion-safe:after:ease-[var(--ease-expo)] hover:after:scale-x-100"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
+      <nav className={`${glass} hidden gap-6 px-6 py-1.5 text-sm font-medium lg:flex xl:gap-9`}>
+        {t.links.map(({ href, label }) => (
+          <a
+            key={href}
+            href={href}
+            className="relative py-1 text-white after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-gold motion-safe:after:transition-transform motion-safe:after:duration-500 motion-safe:after:ease-[var(--ease-expo)] hover:after:scale-x-100"
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+      <div className="hidden items-center justify-self-end gap-3 lg:flex xl:gap-5">
         {languages}
         {cta}
       </div>
