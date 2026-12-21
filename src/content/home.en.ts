@@ -28,7 +28,7 @@ export const en: Home = {
     sub: "The online advertising agency that grows your sales — sustainably.",
     cta: { label: "Talk to us today", href: "#contact" },
     scrollHint: "Scroll to step inside",
-    revealEyebrow: "9 years · one team · every platform",
+    revealEyebrow: "10 years · one team · every platform",
     revealLine: "We run your marketing like your own team.",
     intro: {
       eyebrow: "Why Cotactic",
@@ -47,7 +47,7 @@ export const en: Home = {
       { text: "SMEs", tone: "gold" },
       { text: "to large enterprises, public and private." },
     ],
-    badge: "Digital Marketing Agency • Bangkok • 9 years • ",
+    badge: "Digital Marketing Agency • Bangkok • 10 years • ",
     paragraphs: [
       "Strategy shaped to your budget, goals and timeline.",
     ],
@@ -186,7 +186,7 @@ export const en: Home = {
       },
       {
         title: "Professional online marketing on every platform, from one digital agency team",
-        body: "Cotactic Media is the tiger of digital marketing agencies: we move fast, look ahead, decide boldly and lead for our clients, which is what sets us apart. We focus on online solutions matched to your goals: Brand Building Solution to position your brand, Making Connection Solution to reach the right audience, and Increasing Sale Solution to drive sales and profit. Over the past five years we have built a skilled, energetic digital team that thinks like marketers who understand business owners. Tell us what you need and we will carry every idea forward with marketing services that help your brand outgrow its competitors.",
+        body: "Cotactic Media is the tiger of digital marketing agencies: we move fast, look ahead, decide boldly and lead for our clients, which is what sets us apart. We focus on online solutions matched to your goals: Brand Building Solution to position your brand, Making Connection Solution to reach the right audience, and Increasing Sale Solution to drive sales and profit. Over the past ten years we have built a skilled, energetic digital team that thinks like marketers who understand business owners. Tell us what you need and we will carry every idea forward with marketing services that help your brand outgrow its competitors.",
       },
       {
         title: "Campaigns built around your business goals",
@@ -249,7 +249,7 @@ export const en: Home = {
     eyebrow: "Let’s talk",
     heading: "Start a conversation with our team",
     display: "Let’s grow",
-    body: "Leave your details and we’ll call you back with a strategy built on nine years of real digital marketing experience.",
+    body: "Leave your details and we’ll call you back with a strategy built on ten years of real digital marketing experience.",
     form: {
       goalLabel: "What do you need?",
       goalPlaceholder: "Choose one",
