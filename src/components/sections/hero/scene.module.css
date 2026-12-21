@@ -77,3 +77,15 @@
     .copy h1 { font-size: min(6vw, 9svh); }
   }
 }
+
+/* Lead QA: the studio photo is very dark on the left — lift the letters so the whole word reads on night,
+   then fade the lift out as the zoom starts (--exit is inherited from .frame; 0 when not pinned). */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  mix-blend-mode: screen;
+  opacity: calc(0.2 * (1 - var(--exit, 0)));
+  pointer-events: none;
+}

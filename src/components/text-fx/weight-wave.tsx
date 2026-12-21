@@ -1,9 +1,10 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { useEffect, useRef } from "react";
 import { splitWords } from "@/lib/split-text";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = { text: string; className?: string };
 
@@ -14,7 +15,7 @@ export function WeightWave(props: Props) {
 export function VariableLetters({ text, className, pressure }: Props & { pressure: boolean }) {
   const root = useRef<HTMLSpanElement>(null);
   const visible = useInView(root);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const resting = pressure ? 500 : 600;
 
   useEffect(() => {

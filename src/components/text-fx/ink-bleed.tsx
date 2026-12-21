@@ -1,15 +1,16 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
 import { countWords, splitWords } from "@/lib/split-text";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = { text: string; className?: string; onFinish?: () => void };
 
 export function InkBleed({ text, className, onFinish }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const visible = useInView(ref, { once: true, amount: 0.4 });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const words = splitWords(text);
   const total = countWords(words);
   let index = 0;

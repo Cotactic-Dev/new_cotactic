@@ -1,11 +1,12 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import Image from "next/image";
 import { Fragment, useRef } from "react";
 import type { RichPart } from "@/content/types";
 import { splitWords } from "@/lib/split-text";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = { parts: RichPart[]; as?: "p" | "div"; className?: string };
 
@@ -15,7 +16,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 export function InlinePhotos({ parts, as: Tag = "p", className }: Props) {
   const target = useRef<HTMLSpanElement>(null);
   const visible = useInView(target, { once: true, amount: 0.4 });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const open = visible || reduced;
   let order = 0;
 

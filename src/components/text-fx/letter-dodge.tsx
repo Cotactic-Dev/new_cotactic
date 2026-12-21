@@ -1,9 +1,10 @@
 "use client";
 
-import { motion, useReducedMotion, useSpring, useTransform } from "motion/react";
+import { motion, useSpring, useTransform } from "motion/react";
 import { useEffect, useRef, type RefObject } from "react";
 import { splitWords } from "@/lib/split-text";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Offset = (x: number, y: number, reset?: boolean) => void;
 type Registry = Map<HTMLSpanElement, Offset>;
@@ -42,7 +43,7 @@ type Props = { text: string; className?: string; radius?: number };
 export function LetterDodge({ text, className, radius = 120 }: Props) {
   const root = useRef<HTMLSpanElement>(null);
   const registry = useRef<Registry>(new Map());
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
     const container = root.current;

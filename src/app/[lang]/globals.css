@@ -119,6 +119,11 @@
     @apply bg-background font-sans text-foreground antialiased;
     line-height: 1.7;
   }
+  /* The Cotactic face draws lowercase as caps but keeps lowercase fi/fl ligatures → turn ligatures off. */
+  h1, h2, h3, .font-display {
+    font-variant-ligatures: none;
+    font-feature-settings: "liga" 0, "dlig" 0;
+  }
   h1, h2, h3 {
     font-family: var(--font-display);
     font-weight: 400;

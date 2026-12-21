@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
+import { motion, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type LineProps = {
   line: string;
@@ -13,7 +14,7 @@ type LineProps = {
 
 function FillLine({ line, index, count, progress }: LineProps) {
   const fill = useTransform(progress, [index / count, (index + 1) / count], [0, 1]);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   return (
     <span className="relative block w-fit whitespace-nowrap">
       <span className="[-webkit-text-fill-color:transparent] [-webkit-text-stroke:1px_currentColor]">

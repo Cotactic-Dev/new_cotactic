@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
 import { splitWords } from "@/lib/split-text";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = {
   text: string;
@@ -18,7 +19,7 @@ const start = { rotateX: -90, y: "0.3em", opacity: 0 };
 export function FlipLetters({ text, active = true, trigger = "inView", className }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const show = active && (trigger === "manual" || inView);
   const words = splitWords(text);
 

@@ -1,14 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { splitWords } from "@/lib/split-text";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Row = { items: ReactNode[]; direction: 1 | -1; outlineIndex?: number };
 
 function Track({ items, direction, outlineIndex, progress }: Row & { progress: MotionValue<number> }) {
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const x = useTransform(progress, [0, 1], [`${-18 * direction}vw`, `${18 * direction}vw`]);
   const content = items.map((item, index) => (
     <span key={index} className="inline-flex shrink-0 items-center gap-[0.22em] px-[0.11em]">

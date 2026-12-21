@@ -1,15 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "motion/react";
+import { motion, useScroll, useTransform, type MotionStyle } from "motion/react";
 import { useRef } from "react";
 import { countWords, splitWords } from "@/lib/split-text";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = { text: string; highlights?: string[]; className?: string };
 
 export function ScrollLit({ text, highlights = [], className }: Props) {
   const target = useRef<HTMLParagraphElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target, offset: ["start 85%", "end 55%"] });
   const segments = splitWords(text);
   const progress = useTransform(scrollYProgress, [0, 1], [0, countWords(segments) + 2]);

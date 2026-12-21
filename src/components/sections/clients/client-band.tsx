@@ -1,15 +1,16 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { Section } from "@/components/shared/section";
 import type { Locale } from "@/content/types";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = { locale: Locale; heading: ReactNode; children: ReactNode[] };
 
 export function ClientBand({ locale, heading, children }: Props) {
   const target = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({ target, offset: ["start end", "end start"] });
   const left = useTransform(scrollYProgress, [0, 1], [40, -40]);
   const right = useTransform(scrollYProgress, [0, 1], [-40, 40]);

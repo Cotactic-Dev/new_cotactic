@@ -1,9 +1,10 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { useEffect, useRef } from "react";
 import { graphemes } from "@/lib/split-text";
 import { cn } from "@/lib/utils";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = {
   value: number;
@@ -16,7 +17,7 @@ type Props = {
 export function NumberRoll({ value, decimals = 0, prefix = "", suffix = "", className }: Props) {
   const root = useRef<HTMLSpanElement>(null);
   const visible = useInView(root, { once: true, amount: 0.4 });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const formatted = value.toFixed(decimals);
 
   // The underlying transform always holds the final digit, including before hydration.

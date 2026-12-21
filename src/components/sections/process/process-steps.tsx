@@ -1,9 +1,10 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { FlipLetters } from "@/components/text-fx/flip-letters";
 import type { Home, Locale } from "@/content/types";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 type Props = { steps: Home["process"]["steps"]; children: ReactNode; locale: Locale };
 
@@ -74,7 +75,7 @@ function PinnedSteps({ children, steps, locale }: Props) {
 
 export function ProcessSteps(props: Props) {
   const desktop = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   if (desktop && !reduced) return <PinnedSteps {...props} />;
 
   return (

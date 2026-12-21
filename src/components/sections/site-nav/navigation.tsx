@@ -1,9 +1,10 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
-import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Home } from "@/content/types";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 export function NavHeader({ children }: { children: ReactNode }) {
   const header = useRef<HTMLElement>(null);
@@ -30,7 +31,7 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
   const dialog = useRef<HTMLDialogElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   useEffect(() => {
     if (!open) return;

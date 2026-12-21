@@ -1,9 +1,10 @@
 "use client";
 
-import { useInView, useReducedMotion } from "motion/react";
+import { useInView } from "motion/react";
 import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import styles from "./cases.module.css";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const desktopQuery = "(min-width: 64rem)";
 function subscribe(update: () => void) {
@@ -17,7 +18,7 @@ type Props = { brands: string[]; label: string; children: ReactNode[] };
 export function Cases({ brands, label, children }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const visible = useInView(root, { amount: 0.4 });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const desktop = useSyncExternalStore(subscribe, () => window.matchMedia(desktopQuery).matches, () => true);
   const [active, setActive] = useState(0);
 

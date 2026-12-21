@@ -1,12 +1,13 @@
 "use client";
 
-import { motion, useInView, useReducedMotion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useRef } from "react";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 export function SignatureDraw({ className, play }: { className?: string; play?: boolean }) {
   const ref = useRef<SVGSVGElement>(null);
   const visible = useInView(ref, { once: true, amount: 0.4 });
-  const reduced = useReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const draw = reduced || (play ?? visible);
 
   return (
