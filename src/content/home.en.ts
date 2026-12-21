@@ -11,11 +11,12 @@ export const en: Home = {
   nav: {
     links: [
       { label: "About", href: "#about" },
-      { label: "Services", href: "#process" },
+      { label: "Services", href: "#platforms", menu: true },
       { label: "Results", href: "#results" },
       { label: "Insights", href: "#insights" },
     ],
     cta: { label: "Get a strategy", href: "#contact" },
+    servicesMenu: { featured: "Featured", channels: "Channels", all: { label: "All services", href: "#platforms" } },
     langLabel: "Change language",
     menuLabel: "Open menu",
     closeLabel: "Close menu",

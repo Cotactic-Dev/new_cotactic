@@ -2,10 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/shared/button-link";
 import { logoWhite } from "@/content/assets";
-import type { SectionProps } from "@/content/types";
+import type { Home, SectionProps } from "@/content/types";
 import { NavHeader, MobileMenu } from "./site-nav/navigation";
+import { ServicesMenu } from "./site-nav/services-menu";
 
-export function SiteNav({ t, locale }: SectionProps<"nav">) {
+export function SiteNav({ t, locale, services }: SectionProps<"nav"> & { services: Home["platforms"] }) {
   const languages = (
     <nav aria-label={t.langLabel} className="flex items-center gap-3 px-1 text-sm font-medium">
       {(["th", "en"] as const).map((code) => (
@@ -29,7 +30,9 @@ export function SiteNav({ t, locale }: SectionProps<"nav">) {
         <Image {...logoWhite} alt={logoWhite.alt} preload sizes="126px" className="h-7 w-auto" />
       </a>
       <nav className="hidden gap-7 text-sm font-medium lg:flex xl:gap-10">
-        {t.links.map(({ href, label }) => (
+        {t.links.map(({ href, label, menu }) => menu ? (
+          <ServicesMenu key={href} label={label} href={href} copy={t.servicesMenu} services={services} />
+        ) : (
           <a
             key={href}
             href={href}

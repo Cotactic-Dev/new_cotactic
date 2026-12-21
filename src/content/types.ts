@@ -34,7 +34,9 @@ export type Metric = {
 export type Home = {
   meta: { title: string; description: string; ogLocale: string };
   nav: {
-    links: Link[];
+    /** `menu: true` turns that link into the services mega-menu trigger (desktop). */
+    links: (Link & { menu?: true })[];
+    servicesMenu: { featured: string; channels: string; all: Link };
     cta: Link;
     langLabel: string; // aria-label for the TH/EN switch
     menuLabel: string;

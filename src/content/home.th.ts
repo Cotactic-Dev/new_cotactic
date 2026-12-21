@@ -11,11 +11,12 @@ export const th: Home = {
   nav: {
     links: [
       { label: "เกี่ยวกับเรา", href: "#about" },
-      { label: "บริการ", href: "#process" },
+      { label: "บริการ", href: "#platforms", menu: true },
       { label: "ผลงาน", href: "#results" },
       { label: "บทความ", href: "#insights" },
     ],
     cta: { label: "รับกลยุทธ์", href: "#contact" },
+    servicesMenu: { featured: "บริการแนะนำ", channels: "ช่องทาง", all: { label: "ดูบริการทั้งหมด", href: "#platforms" } },
     langLabel: "เปลี่ยนภาษา",
     menuLabel: "เปิดเมนู",
     closeLabel: "ปิดเมนู",
