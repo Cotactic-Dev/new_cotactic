@@ -59,7 +59,8 @@
     inset-inline: 0;
     top: 50%;
     translate: 0 -50%;
-    margin: 0;
+    margin-block: 0;
+    margin-inline: auto; /* keep container-page centred past its max width */
     color: var(--navy); /* sits on the gold fill */
     opacity: calc(1 - var(--exit));
     transform: translateY(calc(-40px * var(--exit)));
