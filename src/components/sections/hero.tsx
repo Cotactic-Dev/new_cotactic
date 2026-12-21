@@ -10,18 +10,13 @@ import { ReviewTunnel } from "./hero/review-tunnel";
 export function Hero({ t, locale }: SectionProps<"hero">) {
   return (
     <Section id="top" aria-labelledby="top-title" contained={false} padded={false} className="bg-navy text-white">
-      {/* Opening: headline + concave review tunnel on a lit navy stage (reference: horizonx.so). */}
+      {/* Opening: headline + WebGL review tunnel on the Cotactic hero background. */}
       <div className="relative isolate flex h-svh min-h-[36rem] flex-col overflow-hidden pt-[clamp(5rem,13svh,7rem)] pb-[clamp(1.5rem,4svh,3rem)]">
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="absolute inset-x-0 top-[-20%] mx-auto h-[70%] w-[80%] rounded-full bg-[radial-gradient(closest-side,rgb(254_211_18/.22),transparent)] blur-2xl" />
-          <div className="absolute -left-[15%] top-[30%] h-[60%] w-[50%] rounded-full bg-[radial-gradient(closest-side,var(--navy-2),transparent)]" />
-          <div className="absolute -right-[15%] top-[20%] h-[60%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(239_241_243/.09),transparent)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_50%_40%,#000_20%,transparent_70%)]" />
-        </div>
+        {/* Cotactic hero background (from cotactic.com, Hero_Form_Page_1). */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[url(/images/hero/hero-bg.svg)] bg-cover bg-center bg-no-repeat" />
 
         <div className="container-page relative z-10 text-center">
           <p className="eyebrow hidden items-center gap-3 rounded-full sm:inline-flex border border-white/15 bg-white/5 px-4 py-2 text-white/85 backdrop-blur">
-            <span aria-hidden className="size-2 rounded-full bg-gold" />
             {t.kicker}
           </p>
           <h1 id="top-title" className="mx-auto mt-4 max-w-[20ch] font-display text-[clamp(2rem,min(4.4vw,7svh),4.5rem)] leading-[1.05] uppercase">
