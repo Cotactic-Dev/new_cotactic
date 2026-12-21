@@ -6,7 +6,7 @@ import type { SectionProps } from "@/content/types";
 
 export function Insights({ t, locale }: SectionProps<"insights">) {
   return (
-    <Section id="insights" aria-labelledby="insights-title" className="bg-navy">
+    <Section id="insights" aria-labelledby="insights-title" className="bg-navy-2">
       <p className="eyebrow mb-4">{t.eyebrow}</p>
       <h2 id="insights-title" className="text-[clamp(1.875rem,3.4vw,3.25rem)] text-white">
         <LetterDodge text={t.heading} />

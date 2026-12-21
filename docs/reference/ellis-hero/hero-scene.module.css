@@ -1,0 +1,88 @@
+.scene {
+  --logo-width: min(78vw, 1100px);
+}
+
+.caption {
+  display: none;
+  /* The SVG is 114 × 24.2. Start below its resting lower edge. */
+  top: calc(50% + var(--logo-width) * 24.2 / 228 + 1.25rem);
+}
+
+@media (width >= 64rem) and (prefers-reduced-motion: no-preference) {
+  .scene:not([data-reduced-motion]) {
+    height: 220svh;
+
+    .frame {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      background-color: var(--light-green);
+    }
+
+    .photo {
+      /* Fade a solid mask layer away to reveal the oversized logo's gaps. */
+      --full-bleed-mask: linear-gradient(
+        rgb(0 0 0 / var(--full-bleed-opacity, 1)),
+        rgb(0 0 0 / var(--full-bleed-opacity, 1))
+      );
+      -webkit-mask-image: url("/images/brand/ellis-logo.svg"), var(--full-bleed-mask);
+      -webkit-mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      -webkit-mask-size: var(--mask-size, 3600%) auto, 100% 100%;
+      mask-image: url("/images/brand/ellis-logo.svg"), var(--full-bleed-mask);
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: var(--mask-size, 3600%) auto, 100% 100%;
+    }
+
+    .caption {
+      display: block;
+    }
+  }
+}
+
+@media (width < 64rem), (prefers-reduced-motion: reduce) {
+  .photo,
+  .image,
+  .copy {
+    transform: none !important;
+  }
+
+  .scrim,
+  .copy {
+    opacity: 1 !important;
+  }
+
+  .copy {
+    filter: none !important;
+    pointer-events: auto !important;
+  }
+}
+
+.scene[data-reduced-motion],
+.frame:has(.copy :focus-visible) {
+  .photo,
+  .image,
+  .copy {
+    transform: none !important;
+  }
+
+  .photo {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  .scrim,
+  .copy {
+    opacity: 1 !important;
+  }
+
+  .copy {
+    filter: none !important;
+    pointer-events: auto !important;
+  }
+
+  .caption {
+    display: none !important;
+  }
+}

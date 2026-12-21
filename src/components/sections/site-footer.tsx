@@ -15,7 +15,7 @@ function FooterLink({ href, label }: Link) {
 
 export function SiteFooter({ t, locale }: SectionProps<"footer">) {
   return (
-    <footer className="overflow-x-clip bg-night pt-14 pb-24 text-sm text-fog lg:pt-20">
+    <footer className="overflow-x-clip bg-navy pt-14 pb-24 text-sm text-fog lg:pt-20">
       <div className="container-page">
         <div aria-hidden className="mb-12 border-b border-line-dark pb-10 lg:mb-16 lg:pb-16">
           <WeightWave text="COTACTIC"

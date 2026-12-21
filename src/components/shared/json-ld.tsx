@@ -13,7 +13,7 @@ export function JsonLd({ locale }: { locale: Locale }) {
     url: `${site.url}/${locale}`,
     description: meta.description,
     telephone: site.phone.href.replace("tel:", "+66").replace("+660", "+66"),
-    image: `${site.url}/images/hero/studio.webp`,
+    image: `${site.url}/images/hero/mascot.webp`,
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,

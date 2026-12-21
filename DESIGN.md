@@ -7,32 +7,30 @@ description: Quiet, dark, premium agency site. Deep navy + a disciplined touch o
 
 Brand facts from the live site (`docs/scrape/HOME.md`). Motion language from the "18 text animations"
 reference video (`docs/reference/*.jpg`, one sheet per technique). The user asked for **luxury / premium**:
-restraint, space, hairlines, one accent. Not the live site's busy yellow bands and cartoon mascots.
+restraint, space, hairlines, one accent — and it must be *stunning*: this is an agency selling marketing; the site is the portfolio.
+- **Glass nav:** floating liquid-glass pill (reference: horizonx.so) — see ticket R2-H. Not the live site's busy yellow bands and cartoon mascots.
 
-## 1. Color
+## 1. Color — Cotactic CI only (user rule, round 2: no off-CI backgrounds such as near-black or warm ivory)
 
 Tokens live in `src/app/[lang]/globals.css`. Never hard-code hex; never use Tailwind's default palette.
 
 | Token | Hex | Role |
 |---|---|---|
-| `night` | `#020C1A` | deepest base — hero, platforms, testimonials, footer |
-| `navy` | `#041936` | **brand navy** — page base (`main`), most sections |
-| `navy-2` | `#14263F` | raised surfaces on navy: cards, inputs, chips |
-| `gold` | `#FED312` | **brand yellow** — accent only: primary CTA, highlighted words, active markers, progress. Contact band background is the one big gold moment. |
-| `gold-soft` | gold 14% | chip / pill tint on dark |
-| `ivory` | `#F5F2EA` | warm light band (beliefs, clients). Text on it = `ink`. |
-| `paper` / `mist` | `#F6F8FB` / `#EFF1F3` | CI lights, rarely |
-| `ink` | `#0A1424` | text on light bands and on gold |
-| `fog` | `#8D9BB0` | secondary text on dark (≥ 4.5:1 on navy/night) |
+| `navy` | `#041936` | **brand navy** — page base, hero, services, results, testimonials, footer |
+| `navy-2` | `#14263F` | CI raised navy — process, insights bands; cards on navy |
+| `gold` | `#FED312` | **brand yellow** — CTAs, highlights (as marker background on light), active markers, contact band, one card per stack |
+| `gold-soft` | gold 14% | chip tint on navy |
+| `paper` | `#F6F8FB` | CI light — about, beliefs |
+| `mist` | `#EFF1F3` | CI light 2 — clients |
+| `ink` | `#0A1424` | text on light / gold |
+| `fog` | `#8D9BB0` | secondary text on navy |
 | `stone` | `#5A6577` | secondary text on light |
-| `line-dark` / `line` | white 12% / `#DDE2E9` | hairlines on dark / light |
+| `line-dark` / `line` | white 12% / `#DDE2E9` | hairlines |
 
-Rules: gold covers < 10% of any screen except the contact band. Gold text only ≥ 18px or as a highlight
-on dark. White body text on navy is `text-white/85` max for long copy; headings pure white.
+Gold text only on navy (≥ 18px or highlights). On paper/mist, highlight with a gold *background* (marker) and navy text — never gold text on light.
 
-Section rhythm (backgrounds): hero `night` → about `navy` → platforms `night` → process `navy` → beliefs
-`ivory` → results `navy` → clients `ivory` → insights `navy` → testimonials `night` → contact `gold` →
-footer `night`. Seams between bands are hard edges (no gradients) unless a ticket says otherwise.
+Section rhythm: hero `navy` → about `paper` → services `navy` → process `navy-2` → beliefs `paper` → results `navy` →
+clients `mist` → insights `navy-2` → testimonials `navy` → contact `gold` → footer `navy`.
 
 ## 2. Typography
 
@@ -58,9 +56,8 @@ footer `night`. Seams between bands are hard edges (no gradients) unless a ticke
 
 ## 4. Imagery
 
-- next/image everywhere with `sizes`. Hero photo `preload`. Team photos appear small (inline pills) — they are
-  real staff photos; never stretch them full-bleed.
-- Logos (media, clients) are colored JPG-on-white → only on `ivory` bands, `grayscale` + `mix-blend-multiply`,
+- next/image everywhere with `sizes`. Hero photo `preload`. No staff/team photos on the home page (user, round 2).
+- Logos (media, clients) are colored JPG-on-white → only on `paper`/`mist` bands, `grayscale` + `mix-blend-multiply`,
   color on hover. Case-study logos are round badges (320²) → show at 56–72px on dark.
 
 ## 5. Accessibility / SEO

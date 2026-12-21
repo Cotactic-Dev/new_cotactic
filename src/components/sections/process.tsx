@@ -6,7 +6,7 @@ import { ProcessSteps } from "./process/process-steps";
 
 export function Process({ t, locale }: SectionProps<"process">) {
   return (
-    <Section id="process" aria-labelledby="process-title" padded={false} className="bg-navy text-white">
+    <Section id="process" aria-labelledby="process-title" padded={false} className="bg-navy-2 text-white">
       <ProcessSteps steps={t.steps} locale={locale}>
         <SectionHeading
           id="process-title"

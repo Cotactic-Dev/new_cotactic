@@ -2,7 +2,7 @@
 .frame {
   padding-block: 8rem 4.5rem;
   text-align: center;
-  background: var(--night);
+  background: var(--navy);
 }
 .photo {
   position: relative;
@@ -61,7 +61,7 @@
     border: 0;
     margin: 0;
     padding-block: 24svh 9svh;
-    background: linear-gradient(transparent, var(--night) 80%);
+    background: linear-gradient(transparent, var(--navy) 80%);
     opacity: var(--enter);
     transform: translateY(calc(30px * (1 - var(--enter))));
     pointer-events: none;
@@ -76,16 +76,4 @@
     .copy { top: calc(50% + var(--half-word) + 2svh); }
     .copy h1 { font-size: min(6vw, 9svh); }
   }
-}
-
-/* Lead QA: the studio photo is very dark on the left — lift the letters so the whole word reads on night,
-   then fade the lift out as the zoom starts (--exit is inherited from .frame; 0 when not pinned). */
-.photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: white;
-  mix-blend-mode: screen;
-  opacity: calc(0.2 * (1 - var(--exit, 0)));
-  pointer-events: none;
 }

@@ -5,7 +5,7 @@ import type { SectionProps } from "@/content/types";
 
 export function Beliefs({ t, locale }: SectionProps<"beliefs">) {
   return (
-    <Section id="why" aria-labelledby="why-title" className="bg-ivory py-18 text-ink lg:py-32">
+    <Section id="why" aria-labelledby="why-title" className="bg-paper py-18 text-ink lg:py-32">
       <div className="@container">
         <OutlineFill
           lines={t.statement}

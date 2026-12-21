@@ -3,7 +3,7 @@ import type { Img } from "./types";
 
 export const logoWhite: Img = { src: "/images/brand/cotactic-logo-white.webp", alt: "Cotactic Media", width: 725, height: 161 };
 
-export const heroPhoto = { src: "/images/hero/studio.webp", width: 2560, height: 1709 };
+export const heroPhoto = { src: "/images/hero/mascot.webp", width: 2560, height: 1440 };
 
 export const team = {
   villa: { src: "/images/team/team-villa.webp", width: 1600, height: 900 },

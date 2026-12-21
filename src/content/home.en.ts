@@ -1,4 +1,4 @@
-import { articleImages, caseLogos, clients, media, team, heroPhoto, testimonialLogos } from "./assets";
+import { articleImages, caseLogos, clients, media, heroPhoto, testimonialLogos } from "./assets";
 import type { Home } from "./types";
 
 export const en: Home = {
@@ -22,7 +22,7 @@ export const en: Home = {
   },
   hero: {
     maskWord: "COTACTIC",
-    image: { ...heroPhoto, alt: "A creative team's desk at night, two monitors glowing in a dark room" },
+    image: { ...heroPhoto, alt: "Cotactic's tiger mascots with a phone, an online store and a website, surrounded by Facebook, Instagram, LINE, YouTube and Google Ads icons" },
     kicker: "Cotactic Media · Bangkok",
     h1: "Digital Marketing Agency",
     sub: "The online advertising agency that grows your sales — sustainably.",
@@ -36,13 +36,14 @@ export const en: Home = {
     heading: "A digital marketing agency that works like your private team",
     statement: [
       { text: "We plan proactive online marketing" },
-      { photo: { ...team.villa, alt: "The Cotactic team together by a pool" } },
-      { text: "for businesses of every size — family firms," },
+      { platform: "facebook" },
+      { platform: "google" },
+      { platform: "tiktok" },
+      { text: "for businesses of every size — from" },
       { text: "SMEs", tone: "gold" },
-      { text: "and large enterprises" },
-      { photo: { ...team.beach, alt: "The Cotactic team on a company trip by the sea" } },
-      { text: "public and private." },
+      { text: "to large enterprises, public and private." },
     ],
+    badge: "Digital Marketing Agency • Bangkok • 9 years • ",
     paragraphs: [
       "Our strategy follows your budget, your challenges and your goals — Brand Awareness, Lead Generation or B2B Marketing — on a timeline that fits your business.",
       "We build strategies that fit each kind of business, across the channels people actually use: Facebook, Instagram, Google Ads, YouTube, LINE, LinkedIn and X.",
@@ -53,9 +54,22 @@ export const en: Home = {
     media,
   },
   platforms: {
-    eyebrow: "Online marketing platforms",
-    heading: "Strategy and creative, shaped for every platform",
+    eyebrow: "Services",
+    heading: "Full-service online marketing, on every platform",
     quote: "So your business runs efficiently — and gets the best possible results.",
+    services: [
+      { title: "SEO", body: "Rank on Google's first page with technical SEO, content and backlinks you can measure.", tags: ["Google", "Content", "Technical"], href: "#" },
+      { title: "Google Ads", body: "Search, Display, YouTube and Performance Max — keywords and budgets planned for every click to pay off.", tags: ["SEM", "YouTube", "PMax"], href: "#" },
+      { title: "Facebook Ads", body: "Facebook and Instagram campaigns from awareness to sales, with creative that stops the scroll.", tags: ["Facebook", "Instagram", "Meta"], href: "#" },
+      { title: "TikTok & Influencer Marketing", body: "Short-form content and the right creators to reach new audiences naturally.", tags: ["TikTok", "KOL", "Creator"], href: "#" },
+      { title: "E‑Commerce Marketing", body: "More sales on Shopee, Lazada, TikTok Shop and your own site, with ads and promotions that measure up.", tags: ["Marketplace", "Shop Ads", "ROAS"], href: "#" },
+      { title: "Lead Generation", body: "Genuinely qualified leads at a lower cost per lead, handed straight to your sales team.", tags: ["B2B", "Real Estate", "CPL"], href: "#" },
+      { title: "Lead Combo", body: "SEO, Google and Facebook combined into one system for steady leads, short and long term.", tags: ["SEO", "Google", "Facebook"], href: "#" },
+      { title: "Creative & Graphic Design", body: "Images, video and ads designed for each platform — and for your brand.", tags: ["Ads", "Video", "Branding"], href: "#" },
+      { title: "WordPress Websites", body: "Beautiful, fast, SEO-ready sites from day one, built to turn visitors into customers.", tags: ["WordPress", "UX/UI", "Speed"], href: "#" },
+      { title: "Marketing Consultant", body: "Strategy, KPIs and online marketing plans — like having a marketing team in-house.", tags: ["Strategy", "KPI", "Planning"], href: "#" },
+    ],
+    servicesCta: { label: "All services", href: "#" },
     rows: [
       { direction: 1, outlineIndex: 2, items: [{ word: "SEO" }, { platform: "google" }, { word: "SEM" }, { platform: "youtube" }, { word: "Lead Gen" }] },
       { direction: -1, outlineIndex: 0, items: [{ word: "Facebook" }, { platform: "instagram" }, { word: "TikTok" }, { platform: "line" }, { word: "E‑Commerce" }] },

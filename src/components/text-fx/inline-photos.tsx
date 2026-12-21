@@ -27,14 +27,14 @@ export function InlinePhotos({ parts, as: Tag = "p", className }: Props) {
         {parts.map((part, i) => (
           <Fragment key={i}>
             {i > 0 && " "}
-            {"photo" in part ? (
+            {"platform" in part ? (
               <motion.span
                 className={cn("inline-block h-[0.85em] w-[2.2em] origin-left overflow-hidden rounded-full align-middle", fallback)}
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: open ? 1 : 0 }}
                 transition={{ duration: 0.8, ease, delay: order++ * 0.06 }}
               >
-                <Image {...part.photo} alt={part.photo.alt} sizes="160px" className="size-full object-cover" />
+                <span className="grid size-full place-items-center bg-gold text-[0.35em] font-semibold text-navy uppercase">{part.platform}</span>
               </motion.span>
             ) : splitWords(part.text).map(({ text, space }, j) => space ? text : (
               <motion.span

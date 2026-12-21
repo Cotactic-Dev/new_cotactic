@@ -15,8 +15,8 @@ export type Locale = "th" | "en";
 export type Img = { src: string; alt: string; width: number; height: number };
 export type Link = { label: string; href: string };
 
-/** A headline split into parts; `photo` parts render as inline photo pills (technique: inline photos). */
-export type RichPart = { text: string; tone?: "gold" | "muted" } | { photo: Img };
+/** A headline split into parts; `platform` parts render as inline icon pills (technique: inline pills). */
+export type RichPart = { text: string; tone?: "gold" | "muted" } | { platform: PlatformKey };
 
 export type Metric = {
   /** Rendered with the number-roll: prefix + rolling digits + suffix. `value` is the target number. */
@@ -56,8 +56,10 @@ export type Home = {
   about: {
     eyebrow: string;
     heading: string;
-    /** Big statement under the h2 with inline photo pills. */
+    /** Big statement with inline platform-icon pills. */
     statement: RichPart[];
+    /** Text that runs around the rotating circular badge (text on a path). */
+    badge: string;
     /** Read with the scroll-lit effect (word by word). */
     paragraphs: string[];
     /** Phrases inside `paragraphs` to tint gold when lit (matched as substrings). */
@@ -70,6 +72,9 @@ export type Home = {
     eyebrow: string;
     heading: string;
     quote: string;
+    /** The full service index — every service must be visible. */
+    services: { title: string; body: string; tags: string[]; href: string }[];
+    servicesCta: Link;
     /** Kinetic rows. Each row is a list of platform keys + words. */
     rows: { items: ({ word: string } | { platform: PlatformKey })[]; direction: 1 | -1; outlineIndex?: number }[];
   };

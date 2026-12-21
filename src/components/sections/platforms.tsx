@@ -26,7 +26,7 @@ function PlatformPill({ platform }: { platform: PlatformKey }) {
 
 export function Platforms({ t, locale }: SectionProps<"platforms">) {
   return (
-    <Section id="platforms" aria-labelledby="platforms-title" lang={locale} contained={false} className="bg-night py-18 lg:py-28">
+    <Section id="platforms" aria-labelledby="platforms-title" lang={locale} contained={false} className="bg-navy py-18 lg:py-28">
       <div className="container-page text-center">
         <SectionHeading id="platforms-title" eyebrow={t.eyebrow} heading={t.heading} align="center" />
         <p className="mx-auto mt-5 max-w-[60ch] text-fog lg:text-lg">{t.quote}</p>

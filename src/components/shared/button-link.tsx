@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 type Variant = "gold" | "ghost" | "ink";
 
 const variants: Record<Variant, string> = {
-  gold: "bg-gold text-night hover:bg-white",
+  gold: "bg-gold text-navy hover:bg-white",
   ghost: "border border-line-dark text-white hover:border-gold hover:text-gold",
   ink: "bg-ink text-white hover:bg-navy",
 };

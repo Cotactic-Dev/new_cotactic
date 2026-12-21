@@ -10,9 +10,7 @@
   --paper: #f6f8fb; /* CI light */
   --mist: #eff1f3; /* CI light 2 */
 
-  /* premium extensions (derived, not new brand colors) */
-  --night: #020c1a; /* deepest — hero, footer, pinned scenes */
-  --ivory: #f5f2ea; /* warm light band (logos, testimonials) */
+  /* neutrals for text + hairlines (CI backgrounds only: navy, navy-2, gold, paper, mist) */
   --ink: #0a1424; /* text on light bands */
   --fog: #8d9bb0; /* secondary text on dark (5.6:1 on navy) */
   --stone: #5a6577; /* secondary text on light */
@@ -23,7 +21,7 @@
   --background: var(--navy);
   --foreground: #ffffff;
   --primary: var(--gold);
-  --primary-foreground: var(--night);
+  --primary-foreground: var(--navy);
   --muted: var(--navy-2);
   --muted-foreground: var(--fog);
   --border: var(--line-dark);
@@ -43,12 +41,10 @@
 
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
-  --color-night: var(--night);
   --color-gold: var(--gold);
   --color-gold-soft: var(--gold-soft);
   --color-paper: var(--paper);
   --color-mist: var(--mist);
-  --color-ivory: var(--ivory);
   --color-ink: var(--ink);
   --color-fog: var(--fog);
   --color-stone: var(--stone);
@@ -113,7 +109,7 @@
     scroll-margin-top: 5rem;
   }
   html {
-    background: var(--night);
+    background: var(--navy);
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
@@ -138,5 +134,5 @@
     outline: 2px solid var(--gold);
     outline-offset: 3px;
   }
-  ::selection { background: var(--gold); color: var(--night); }
+  ::selection { background: var(--gold); color: var(--navy); }
 }

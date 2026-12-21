@@ -6,7 +6,7 @@ import { Testimonial } from "./testimonials/testimonial";
 
 export function Testimonials({ t, locale }: SectionProps<"testimonials">) {
   return (
-    <Section id="testimonials" aria-labelledby="testimonials-title" className="bg-night">
+    <Section id="testimonials" aria-labelledby="testimonials-title" className="bg-navy">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
         <SectionHeading
           id="testimonials-title"

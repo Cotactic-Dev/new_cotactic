@@ -1,4 +1,4 @@
-import { articleImages, caseLogos, clients, media, team, heroPhoto, testimonialLogos } from "./assets";
+import { articleImages, caseLogos, clients, media, heroPhoto, testimonialLogos } from "./assets";
 import type { Home } from "./types";
 
 export const th: Home = {
@@ -22,7 +22,7 @@ export const th: Home = {
   },
   hero: {
     maskWord: "COTACTIC",
-    image: { ...heroPhoto, alt: "โต๊ะทำงานของทีมครีเอทีฟในยามค่ำ จอคอมพิวเตอร์สองจอสว่างอยู่ในห้องมืด" },
+    image: { ...heroPhoto, alt: "น้องเสือ mascot ของ Cotactic กับมือถือ ร้านค้าออนไลน์ และเว็บไซต์ รายล้อมด้วยไอคอน Facebook, Instagram, LINE, YouTube และ Google Ads" },
     kicker: "Cotactic Media · Bangkok",
     h1: "Digital Marketing Agency",
     sub: "เอเจนซี่โฆษณาออนไลน์ ที่จะช่วยคุณเพิ่มยอดขายอย่างยั่งยืน",
@@ -36,13 +36,14 @@ export const th: Home = {
     heading: "Digital Marketing Agency ที่ดูแลธุรกิจของคุณเหมือนทีมส่วนตัว",
     statement: [
       { text: "เราวางแผนการตลาดออนไลน์เชิงรุก" },
-      { photo: { ...team.villa, alt: "ทีม Cotactic ถ่ายรูปร่วมกันริมสระ" } },
-      { text: "ให้ธุรกิจทุกขนาด ตั้งแต่ธุรกิจครอบครัว" },
+      { platform: "facebook" },
+      { platform: "google" },
+      { platform: "tiktok" },
+      { text: "ให้ธุรกิจทุกขนาด ตั้งแต่" },
       { text: "SME", tone: "gold" },
-      { text: "ไปจนถึงองค์กรใหญ่" },
-      { photo: { ...team.beach, alt: "ทีม Cotactic ทริปบริษัทริมทะเล" } },
-      { text: "ทั้งภาครัฐและเอกชน" },
+      { text: "ไปจนถึงองค์กรใหญ่ ทั้งภาครัฐและเอกชน" },
     ],
+    badge: "Digital Marketing Agency • Bangkok • 9 ปี • ",
     paragraphs: [
       "กลยุทธ์ของเราขึ้นอยู่กับงบประมาณ ความท้าทาย และเป้าหมายของคุณ ไม่ว่าจะเป็น Brand Awareness, Lead Generation หรือ B2B Marketing พร้อมกรอบเวลาที่เหมาะกับแต่ละธุรกิจ",
       "เราสร้างกลยุทธ์ที่ตอบโจทย์ธุรกิจแต่ละประเภท ผ่านสื่อออนไลน์ยอดนิยมอย่าง Facebook, Instagram, Google Ads, YouTube, LINE, LinkedIn และ X",
@@ -53,9 +54,22 @@ export const th: Home = {
     media,
   },
   platforms: {
-    eyebrow: "Online marketing platforms",
-    heading: "เชี่ยวชาญการคิดกลยุทธ์และสร้างสรรค์สื่อ ให้สอดคล้องกับทุกแพลตฟอร์ม",
+    eyebrow: "Services",
+    heading: "บริการการตลาดออนไลน์ครบวงจร ในทุกแพลตฟอร์ม",
     quote: "เพื่อให้ธุรกิจของคุณเกิดประสิทธิภาพ และได้ผลลัพธ์ที่ดีที่สุด",
+    services: [
+      { title: "รับทำ SEO", body: "ดันเว็บไซต์ให้ติดหน้าแรก Google ด้วย Technical SEO, Content และ Backlink ที่วัดผลได้", tags: ["Google", "Content", "Technical"], href: "#" },
+      { title: "รับทำโฆษณา Google", body: "Search, Display, YouTube และ Performance Max วางคีย์เวิร์ดและงบให้คุ้มทุกคลิก", tags: ["SEM", "YouTube", "PMax"], href: "#" },
+      { title: "รับทำโฆษณา Facebook", body: "แคมเปญ Facebook และ Instagram ตั้งแต่ Awareness จนถึงยอดขาย พร้อมครีเอทีฟที่หยุดนิ้วโป้ง", tags: ["Facebook", "Instagram", "Meta"], href: "#" },
+      { title: "TikTok & Influencer Marketing", body: "คอนเทนต์สั้นและครีเอเตอร์ที่ใช่ เพื่อเข้าถึงกลุ่มเป้าหมายใหม่อย่างเป็นธรรมชาติ", tags: ["TikTok", "KOL", "Creator"], href: "#" },
+      { title: "E‑Commerce Marketing", body: "เพิ่มยอดขายบน Shopee, Lazada, TikTok Shop และเว็บไซต์ ด้วยโฆษณาและโปรโมชันที่วัดผลได้", tags: ["Marketplace", "Shop Ads", "ROAS"], href: "#" },
+      { title: "Lead Generation", body: "สร้างรายชื่อลูกค้าที่มีคุณภาพจริง ลด Cost per Lead และส่งต่อให้ทีมขายได้ทันที", tags: ["B2B", "Real Estate", "CPL"], href: "#" },
+      { title: "Lead Combo", body: "ผสาน SEO, Google และ Facebook เป็นระบบเดียว เพื่อ Lead ที่สม่ำเสมอทั้งระยะสั้นและยาว", tags: ["SEO", "Google", "Facebook"], href: "#" },
+      { title: "Creative & Graphic Design", body: "ออกแบบภาพ วิดีโอ และสื่อโฆษณาที่สอดคล้องกับแพลตฟอร์มและแบรนด์ของคุณ", tags: ["Ads", "Video", "Branding"], href: "#" },
+      { title: "รับทำเว็บไซต์ WordPress", body: "เว็บไซต์ที่สวย เร็ว และพร้อม SEO ตั้งแต่วันแรก ออกแบบมาเพื่อเปลี่ยนผู้เข้าชมเป็นลูกค้า", tags: ["WordPress", "UX/UI", "Speed"], href: "#" },
+      { title: "Marketing Consultant", body: "ที่ปรึกษาวางกลยุทธ์ การตั้ง KPI และแผนการตลาดออนไลน์ เหมือนมีทีมการตลาดในบ้าน", tags: ["Strategy", "KPI", "Planning"], href: "#" },
+    ],
+    servicesCta: { label: "ดูบริการทั้งหมด", href: "#" },
     rows: [
       { direction: 1, outlineIndex: 2, items: [{ word: "SEO" }, { platform: "google" }, { word: "SEM" }, { platform: "youtube" }, { word: "Lead Gen" }] },
       { direction: -1, outlineIndex: 0, items: [{ word: "Facebook" }, { platform: "instagram" }, { word: "TikTok" }, { platform: "line" }, { word: "E‑Commerce" }] },

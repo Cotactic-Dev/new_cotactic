@@ -7,7 +7,7 @@ import { PhotoScene } from "./hero/photo-scene";
 
 export function Hero({ t, locale }: SectionProps<"hero">) {
   return (
-    <Section id="top" aria-labelledby="top-title" contained={false} padded={false} className="bg-night text-white">
+    <Section id="top" aria-labelledby="top-title" contained={false} padded={false} className="bg-navy text-white">
       <PhotoScene
         kicker={t.kicker}
         photo={

@@ -20,7 +20,7 @@ export function NavHeader({ children }: { children: ReactNode }) {
   return (
     <header
       ref={header}
-      className="fixed inset-x-0 top-0 z-50 h-[72px] text-white data-scrolled:border-b data-scrolled:border-line-dark data-scrolled:bg-night/80 data-scrolled:backdrop-blur motion-safe:transition-transform motion-safe:duration-300 motion-safe:data-away:-translate-y-full focus-within:translate-y-0! has-open:translate-y-0!"
+      className="fixed inset-x-0 top-0 z-50 h-[72px] text-white data-scrolled:border-b data-scrolled:border-line-dark data-scrolled:bg-navy/85 data-scrolled:backdrop-blur motion-safe:transition-transform motion-safe:duration-300 motion-safe:data-away:-translate-y-full focus-within:translate-y-0! has-open:translate-y-0!"
     >
       <div className="container-page flex h-full items-center justify-between">{children}</div>
     </header>
@@ -67,7 +67,7 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
         id="mobile-menu"
         ref={dialog}
         aria-label={t.menuLabel}
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-night text-white"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-navy text-white"
         onClose={() => {
           setOpen(false);
           button.current?.focus({ preventScroll: true });

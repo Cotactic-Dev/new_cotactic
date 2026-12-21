@@ -31,13 +31,13 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
       siteName: site.name,
       title: meta.title,
       description: meta.description,
-      images: [{ url: "/images/hero/studio.webp", width: 2560, height: 1709 }],
+      images: [{ url: "/images/hero/mascot.webp", width: 2560, height: 1440 }],
     },
     twitter: { card: "summary_large_image", title: meta.title, description: meta.description },
   };
 }
 
-export const viewport: Viewport = { themeColor: "#020c1a", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#041936", colorScheme: "dark" };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;

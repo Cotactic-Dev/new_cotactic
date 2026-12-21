@@ -23,7 +23,7 @@ export function About({ t, locale }: SectionProps<"about">) {
           <ButtonLink variant="ghost" href={t.cta.href}>{t.cta.label}</ButtonLink>
         </div>
       </div>
-      <div className="mt-16 rounded-lg bg-ivory px-6 py-9 lg:mt-24 lg:px-12 lg:py-12">
+      <div className="mt-16 rounded-lg bg-paper px-6 py-9 lg:mt-24 lg:px-12 lg:py-12">
         <p className="eyebrow text-center text-stone">{t.mediaLabel}</p>
         <ul className="mt-8 grid grid-cols-2 items-center justify-items-center gap-6 lg:grid-cols-5 lg:gap-10">
           {t.media.map((logo) => (
