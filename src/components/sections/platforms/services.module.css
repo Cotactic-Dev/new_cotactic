@@ -1,0 +1,45 @@
+@media (width >= 64rem) and (hover: hover) {
+  .row::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-gold);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  .description {
+    grid-template-rows: 0fr;
+  }
+
+  .row:is(:hover, :focus) {
+    color: var(--color-navy);
+
+    &::before {
+      transform: scaleX(1);
+    }
+
+    & .number, & p {
+      color: inherit;
+    }
+
+    & .description {
+      grid-template-rows: 1fr;
+    }
+
+    & svg {
+      transform: rotate(-45deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .row::before, .row svg {
+      transition: transform 0.55s var(--ease-expo);
+    }
+
+    .description {
+      transition: grid-template-rows 0.5s var(--ease-expo);
+    }
+  }
+}
