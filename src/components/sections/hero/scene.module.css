@@ -30,8 +30,9 @@
 }
 .progress { display: none; }
 
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  .track { height: 360svh; }
+/* Scroll scene on every width when motion is allowed; phones get a shorter track. */
+@media (prefers-reduced-motion: no-preference) {
+  .track { height: 280svh; }
   .frame {
     position: sticky;
     top: 0;
@@ -91,6 +92,7 @@
     inset: auto 0 0;
     height: 1px;
   }
+  @media (min-width: 64rem) { .track { height: 360svh; } }
   /* Keyboard users tabbing to the CTA always see it. */
   .frame:has(.copy :focus-visible) .copy {
     opacity: 1;
