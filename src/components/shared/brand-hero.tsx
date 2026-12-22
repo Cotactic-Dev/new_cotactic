@@ -31,7 +31,7 @@ export function BrandHero({ id, lead, box, tail, plain, eyebrow, children }: Pro
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
 
   return (
-    <section ref={ref} aria-labelledby={id} className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[linear-gradient(180deg,#041936_13%,#163E71_100%)] text-white">
+    <section ref={ref} aria-labelledby={id} className="relative isolate flex min-h-svh items-end overflow-hidden bg-[linear-gradient(180deg,#041936_13%,#163E71_100%)] text-white">
       <motion.div aria-hidden className="absolute inset-0 -z-10 flex items-center justify-center lg:justify-end lg:pr-[6vw]" style={{ y }}>
         <motion.div
           className="w-[min(90vw,40rem)] lg:w-[min(46vw,44rem)]"
