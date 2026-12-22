@@ -1244,7 +1244,7 @@
     },
     "hero": {
       "eyebrow": "Insights",
-      "heading": "Knowledge shared from an agency's point of view",
+      "title": { "lead": "Our Most", "box": "Popular", "tail": "Articles" },
       "sub": "Trends and techniques from digital marketing in Thailand"
     },
     "all": "All",

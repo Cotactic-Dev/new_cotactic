@@ -1,0 +1,79 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "motion/react";
+import Image from "next/image";
+import { useRef, type ReactNode } from "react";
+import { Reveal } from "@/components/shared/reveal";
+import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
+
+const ease = [0.16, 1, 0.3, 1] as const;
+
+type Props = {
+  id: string;
+  /** Title in three parts; the middle one gets the gold box. */
+  lead: string;
+  box: string;
+  tail?: string;
+  /** Replaces the boxed title with plain text (e.g. a category name). */
+  plain?: string;
+  eyebrow?: string;
+  children?: ReactNode;
+};
+
+/**
+ * Subpage hero (about, blog): navy→blue gradient with the faint Cotactic C mark (as on the live site),
+ * the mark settles in and drifts on scroll; a gold box wipes in behind the middle word.
+ */
+export function BrandHero({ id, lead, box, tail, plain, eyebrow, children }: Props) {
+  const reduce = usePrefersReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
+
+  return (
+    <section ref={ref} aria-labelledby={id} className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[linear-gradient(180deg,#041936_13%,#163E71_100%)] text-white">
+      <motion.div aria-hidden className="absolute inset-0 -z-10 flex items-center justify-center lg:justify-end lg:pr-[6vw]" style={{ y }}>
+        <motion.div
+          className="w-[min(90vw,40rem)] lg:w-[min(46vw,44rem)]"
+          initial={reduce ? false : { scale: 1.15, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 2.4, ease }}
+        >
+          <Image src="/images/brand/about-hero-bg.webp" width={642} height={586} alt="" priority sizes="(min-width: 1024px) 46vw, 90vw" className="h-auto w-full" />
+        </motion.div>
+      </motion.div>
+
+      <div className="container-page pt-40 pb-16 lg:pb-24">
+        {eyebrow && <Reveal><p className="eyebrow mb-5">{eyebrow}</p></Reveal>}
+        <h1 id={id} className="font-display text-[clamp(2.5rem,7vw,6.5rem)] leading-[1.05] uppercase">
+          {plain ? (
+            <Reveal><span className="block">{plain}</span></Reveal>
+          ) : (
+            <>
+              <Reveal><span className="block">{lead}</span></Reveal>
+              <span className="relative mt-2 inline-block px-[0.18em] text-navy">
+                <motion.span
+                  aria-hidden
+                  className="absolute inset-0 -z-10 origin-left rounded-[0.12em] bg-gold"
+                  initial={reduce ? false : { scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.9, delay: 0.35, ease }}
+                />
+                <motion.span
+                  className="inline-block"
+                  initial={reduce ? false : { opacity: 0, y: "0.3em" }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.8, delay: 0.75, ease }}
+                >
+                  {box}
+                </motion.span>
+              </span>
+              {tail && <Reveal delay={0.4}><span className="mt-2 block">{tail}</span></Reveal>}
+            </>
+          )}
+        </h1>
+        {children && <Reveal delay={0.5}><div className="mt-7 max-w-2xl text-white/80 lg:text-lg">{children}</div></Reveal>}
+      </div>
+    </section>
+  );
+}

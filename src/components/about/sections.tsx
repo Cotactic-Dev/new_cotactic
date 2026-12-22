@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import { useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
+import { BrandHero } from "@/components/shared/brand-hero";
 import { CountUp } from "@/components/shared/count-up";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
@@ -13,59 +13,18 @@ import { logoWhite, serviceImages, team as photos } from "@/content/assets";
 import type { Img } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-const ease = [0.16, 1, 0.3, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Page hero: navy→blue gradient with the faint Cotactic C mark (as on the live site), slow settle + scroll parallax; gold box wipes in behind its word. */
+/** Page hero: shared BrandHero (gradient + C mark, gold box behind "Agency"). */
 export function AboutHero({ t }: { t: About["hero"] }) {
-  const reduce = usePrefersReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
-
   return (
-    <section ref={ref} aria-labelledby="about-title" className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[linear-gradient(180deg,#041936_13%,#163E71_100%)] text-white">
-      <motion.div aria-hidden className="absolute inset-0 -z-10 flex items-center justify-center lg:justify-end lg:pr-[6vw]" style={{ y }}>
-        <motion.div
-          className="w-[min(90vw,40rem)] lg:w-[min(46vw,44rem)]"
-          initial={reduce ? false : { scale: 1.15, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 2.4, ease }}
-        >
-          <Image src="/images/brand/about-hero-bg.webp" width={642} height={586} alt="" priority sizes="(min-width: 1024px) 46vw, 90vw" className="h-auto w-full" />
-        </motion.div>
-      </motion.div>
-
-      <div className="container-page pt-40 pb-16 lg:pb-24">
-        <h1 id="about-title" className="font-display text-[clamp(2.5rem,7vw,6.5rem)] leading-[1.05] uppercase">
-          <Reveal><span className="block">{t.lead}</span></Reveal>
-          <span className="relative mt-2 inline-block px-[0.18em] text-navy">
-            <motion.span
-              aria-hidden
-              className="absolute inset-0 -z-10 origin-left rounded-[0.12em] bg-gold"
-              initial={reduce ? false : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 0.9, delay: 0.35, ease }}
-            />
-            <motion.span
-              className="inline-block"
-              initial={reduce ? false : { opacity: 0, y: "0.3em" }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.75, ease }}
-            >
-              {t.box}
-            </motion.span>
-          </span>
-        </h1>
-        <Reveal delay={0.5}>
-          <p className="mt-7 max-w-2xl text-white/80 lg:text-lg">
-            {t.sub.map((phrase, i) => (
-              <span key={phrase}>{i > 0 && " "}<span className="inline-block">{phrase}</span></span>
-            ))}
-          </p>
-        </Reveal>
-      </div>
-    </section>
+    <BrandHero id="about-title" lead={t.lead} box={t.box}>
+      <p>
+        {t.sub.map((phrase, i) => (
+          <span key={phrase}>{i > 0 && " "}<span className="inline-block">{phrase}</span></span>
+        ))}
+      </p>
+    </BrandHero>
   );
 }
 
