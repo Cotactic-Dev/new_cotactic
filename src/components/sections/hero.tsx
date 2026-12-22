@@ -9,7 +9,7 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
   return (
     <Section id="top" aria-labelledby="top-title" contained={false} padded={false} className="bg-navy text-white">
       {/* Opening: headline + WebGL review tunnel on the Cotactic hero background. */}
-      <div className="relative isolate flex h-svh min-h-[36rem] flex-col overflow-hidden pt-[clamp(7rem,20svh,10rem)] pb-[clamp(3rem,9svh,6rem)]">
+      <div className="relative isolate flex h-svh min-h-[36rem] flex-col overflow-hidden bg-[linear-gradient(180deg,#041936_0%,#163E71_100%)] pt-[clamp(7rem,20svh,10rem)] pb-[clamp(3rem,9svh,6rem)]">
         {/* Navy stage with a fading 64px grid. */}
         <div aria-hidden className="absolute inset-0 -z-10">
           <div className="absolute -left-[15%] top-[30%] h-[60%] w-[50%] rounded-full bg-[radial-gradient(closest-side,var(--navy-2),transparent)]" />
