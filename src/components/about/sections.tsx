@@ -15,10 +15,10 @@ import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Page hero: shared BrandHero (gradient + C mark, gold box behind "Agency"). */
+/** Page hero: shared BrandHero with the full team photo (gold box behind "Agency"). */
 export function AboutHero({ t }: { t: About["hero"] }) {
   return (
-    <BrandHero id="about-title" lead={t.lead} box={t.box}>
+    <BrandHero id="about-title" lead={t.lead} box={t.box} photo={{ ...photos.hero, alt: t.photoAlt }}>
       <p>
         {t.sub.map((phrase, i) => (
           <span key={phrase}>{i > 0 && " "}<span className="inline-block">{phrase}</span></span>

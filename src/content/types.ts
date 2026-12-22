@@ -172,7 +172,7 @@ export type TeamMember = { name: string; role: string; photo: Img };
 export type About = {
   meta: { title: string; description: string };
   /** `sub` phrases never break internally; lines wrap only between them. */
-  hero: { lead: string; box: string; sub: string[] };
+  hero: { lead: string; box: string; sub: string[]; photoAlt: string };
   intro: { company: string; name: string; body: string[] };
   beliefs: { eyebrow: string; statement: string; items: { title: string; body: string }[] };
   why: {

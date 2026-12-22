@@ -6,6 +6,7 @@ export const logoWhite: Img = { src: "/images/brand/cotactic-logo-white.webp", a
 export const heroPhoto = { src: "/images/hero/mascot.webp", width: 2560, height: 1440 };
 
 export const team = {
+  hero: { src: "/images/team/team-hero.webp", width: 2400, height: 1544 },
   villa: { src: "/images/team/team-villa.webp", width: 1600, height: 900 },
   beach: { src: "/images/team/team-beach.webp", width: 1600, height: 900 },
   office: { src: "/images/team/team-office.webp", width: 1600, height: 1200 },
