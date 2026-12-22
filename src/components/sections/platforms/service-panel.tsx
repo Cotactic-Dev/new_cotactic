@@ -19,7 +19,7 @@ export function ServicePanel({ services }: { services: Services }) {
   ];
 
   return (
-    <div className={`${styles.panel} group relative mx-auto grid aspect-4/3 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] w-full max-w-[40rem] overflow-hidden rounded-xl bg-paper text-ink lg:shadow-[0_40px_80px_-30px_rgb(4_25_54/.35),0_12px_24px_-12px_rgb(4_25_54/.12),0_0_0_1px_rgb(4_25_54/.06)]`}>
+    <div className={`${styles.panel} group relative mx-auto grid aspect-4/3 grid-cols-1 grid-rows-[auto_minmax(0,1fr)] w-full max-w-[40rem] overflow-hidden rounded-xl text-ink shadow-[inset_0_0_0_1px_var(--line-dark)] lg:shadow-[0_40px_80px_-30px_rgb(4_25_54/.35),0_12px_24px_-12px_rgb(4_25_54/.12),0_0_0_1px_rgb(4_25_54/.06)]`}>
       <div className="relative z-10 mx-auto mt-[4cqw] w-[90%] rounded-lg bg-white p-[3cqw] shadow-xl shadow-navy/15 motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:-translate-y-1">
         <div className="flex items-center gap-[2.5cqw]">
           <span aria-hidden className="grid size-[10cqw] shrink-0 place-items-center rounded-full bg-gold font-display text-[5cqw] text-navy">

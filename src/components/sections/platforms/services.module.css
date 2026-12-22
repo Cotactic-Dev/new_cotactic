@@ -1,8 +1,10 @@
 .panel {
   container-type: inline-size;
+  /* Navy card so it stands out on the paper panels; gold glow top right, lighter navy bottom left. */
+  background-color: var(--color-navy);
   background-image:
-    radial-gradient(ellipse at 85% 22%, color-mix(in srgb, var(--color-gold) 32%, transparent), transparent 65%),
-    radial-gradient(ellipse at 10% 95%, color-mix(in srgb, var(--color-navy-2) 22%, transparent), transparent 70%);
+    radial-gradient(ellipse at 88% 12%, color-mix(in srgb, var(--color-gold) 30%, transparent), transparent 55%),
+    radial-gradient(ellipse at 8% 100%, #163e71, transparent 70%);
 }
 
 .strip {
