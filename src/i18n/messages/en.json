@@ -702,19 +702,293 @@
       "display": "Let’s grow",
       "body": "Leave your details and we’ll call you back with a strategy built on {years} years of real digital marketing experience.",
       "form": {
-        "goalLabel": "What do you need?",
-        "goalPlaceholder": "Choose one",
-        "goals": [
-          "Our credentials",
-          "A quotation",
-          "I’m ready to brief"
+        "steps": [
+          {
+            "title": "Contact Goal",
+            "questions": [
+              {
+                "key": "contact_goal",
+                "label": "Please select your contact goal",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Request Credential",
+                  "Request Quotation",
+                  "Brief the Project Now"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Business Information",
+            "questions": [
+              {
+                "key": "service_interest",
+                "label": "Which Cotactic service are you interested in?",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Paid Advertising",
+                  "GEO/SEO Marketing",
+                  "Website Development",
+                  "Marketing Consultation",
+                  "Social Media Content",
+                  "KOL Marketing",
+                  "Lead Management Platform",
+                  "Creative Solution"
+                ]
+              },
+              {
+                "key": "avg_order_value",
+                "label": "Average order value per customer purchase",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Less than 1,000 THB/purchase",
+                  "1,000 - 2,999 THB/purchase",
+                  "3,000 - 9,999 THB/purchase",
+                  "10,000 - 29,999 THB/purchase",
+                  "30,000 - 49,999 THB/purchase",
+                  "50,000 - 99,000 THB/purchase",
+                  "100,000 - 299,999 THB/purchase",
+                  "300,000 - 499,999 THB/purchase",
+                  "500,000 - 999,999 THB/purchase",
+                  "1,000,000+ THB/purchase"
+                ]
+              },
+              {
+                "key": "annual_revenue_target",
+                "label": "What is your annual revenue target?",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Less than 1M",
+                  "1M - 4.9M",
+                  "5M - 9.9M",
+                  "10M - 14.9M",
+                  "15M - 19.9M",
+                  "20M - 24.9M",
+                  "25M - 29.9M",
+                  "30M - 34.9M",
+                  "35M - 39.9M",
+                  "40M - 44.9M",
+                  "45M - 49.9M",
+                  "50M+"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Paid Advertising",
+                    "Marketing Consultation",
+                    "Social Media Content",
+                    "KOL Marketing",
+                    "Creative Solution",
+                    "Lead Management Platform"
+                  ]
+                }
+              },
+              {
+                "key": "seo_monthly_budget",
+                "label": "Monthly GEO/SEO budget",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Less than 40,000 THB/month",
+                  "40,000 - 65,000 THB/month",
+                  "65,000 - 80,000 THB/month",
+                  "80,000 - 100,000 THB/month",
+                  "100,000 - 120,000 THB/month",
+                  "More than 120,000 THB/month"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "GEO/SEO Marketing"
+                  ]
+                }
+              },
+              {
+                "key": "website_budget",
+                "label": "Website development budget",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Below 100,000 THB (not eligible for Cotactic service)",
+                  "100,000 - 200,000 THB",
+                  "200,000 - 300,000 THB",
+                  "300,000 - 400,000 THB",
+                  "400,000 - 500,000 THB",
+                  "More than 500,000 THB"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Website Development"
+                  ]
+                }
+              },
+              {
+                "key": "marketing_monthly_budget",
+                "label": "Planned monthly marketing budget for the next 12 months",
+                "type": "text",
+                "required": true,
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Paid Advertising",
+                    "GEO/SEO Marketing",
+                    "Marketing Consultation",
+                    "Social Media Content",
+                    "KOL Marketing",
+                    "Creative Solution"
+                  ]
+                }
+              },
+              {
+                "key": "has_existing_website",
+                "label": "Do you already have a website?",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Yes",
+                  "No"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Website Development"
+                  ]
+                }
+              },
+              {
+                "key": "use_facebook_lead_form",
+                "label": "Are you currently using Facebook Lead Form?",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Yes",
+                  "No"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Lead Management Platform"
+                  ]
+                }
+              },
+              {
+                "key": "business_problem",
+                "label": "What is the main challenge your business is facing?",
+                "type": "text",
+                "required": true,
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Paid Advertising",
+                    "Marketing Consultation",
+                    "Social Media Content",
+                    "KOL Marketing",
+                    "Creative Solution"
+                  ]
+                }
+              },
+              {
+                "key": "seo_target_website",
+                "label": "Website URL to optimize with GEO/SEO",
+                "type": "text",
+                "required": true,
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "GEO/SEO Marketing"
+                  ]
+                }
+              },
+              {
+                "key": "website_purpose",
+                "label": "Purpose of the website",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Increase sales",
+                  "Build brand identity",
+                  "Generate leads",
+                  "Other"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Website Development"
+                  ]
+                }
+              },
+              {
+                "key": "sales_team_size",
+                "label": "How many people are in your sales team?",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "1-2 people",
+                  "3-5 people",
+                  "6-20 people",
+                  "More than 20 people"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Lead Management Platform"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "title": "Contact Details",
+            "questions": [
+              {
+                "key": "full_name",
+                "label": "Full Name",
+                "type": "text",
+                "required": true
+              },
+              {
+                "key": "mobile_number",
+                "label": "Phone Number",
+                "type": "phone",
+                "required": true
+              },
+              {
+                "key": "email",
+                "label": "Email Address",
+                "type": "email",
+                "required": true
+              },
+              {
+                "key": "job_position",
+                "label": "Job Title",
+                "type": "text"
+              },
+              {
+                "key": "company_name",
+                "label": "Company Name",
+                "type": "text"
+              }
+            ]
+          }
         ],
-        "nameLabel": "Full name",
-        "phoneLabel": "Phone",
-        "emailLabel": "Email",
-        "companyLabel": "Company / brand",
-        "consent": "I agree to the data use policy",
-        "submit": "Send",
+        "start": "Consult Us Today",
+        "next": "Next",
+        "back": "Back",
+        "submit": "Submit",
+        "stepLabel": "Step {n} / {total}",
+        "required": "Please fill in this field.",
+        "phoneError": "Please enter a valid phone number (9-10 digits).",
+        "emailError": "Please enter a valid email address.",
+        "consent": "I consent to the data usage policy",
+        "policyLink": "Read more about our data usage policy",
+        "policyHref": "https://cotactic.com/pdpa/",
+        "consentError": "Please accept the data usage policy before submitting.",
+        "success": "Thank you! Our team will contact you shortly.",
         "privacy": "Worry-free submission. Your privacy is our first priority.",
         "demoNote": "Thank you! (Demo — this form doesn’t send anything yet.)"
       },

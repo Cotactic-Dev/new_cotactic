@@ -702,19 +702,293 @@
       "display": "Let’s grow",
       "body": "ลงทะเบียนให้เราติดต่อกลับ เพื่อรับกลยุทธ์ที่อิงประสบการณ์จริงจากการทำ Digital Marketing ตลอด {years} ปี",
       "form": {
-        "goalLabel": "เป้าหมายในการติดต่อ",
-        "goalPlaceholder": "กรุณาเลือกเป้าหมาย",
-        "goals": [
-          "ต้องการขอ Credential",
-          "ต้องการขอ Quotation",
-          "ต้องการบรีฟงานเลย"
+        "steps": [
+          {
+            "title": "เป้าหมายในการติดต่อ",
+            "questions": [
+              {
+                "key": "contact_goal",
+                "label": "กรุณาเลือกเป้าหมายในการติดต่อ",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "ต้องการขอ Credential",
+                  "ต้องการขอ Quotation",
+                  "ต้องการบรีฟงานเลย"
+                ]
+              }
+            ]
+          },
+          {
+            "title": "ข้อมูลธุรกิจ",
+            "questions": [
+              {
+                "key": "service_interest",
+                "label": "คุณสนใจบริการใดของ Cotactic",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "Paid Advertising",
+                  "GEO/SEO Marketing",
+                  "Website Development",
+                  "Marketing Consultation",
+                  "Social Media Content",
+                  "KOL Marketing",
+                  "Lead Management Platform",
+                  "Creative Solution"
+                ]
+              },
+              {
+                "key": "avg_order_value",
+                "label": "มูลค่าเฉลี่ยต่อการซื้อของลูกค้า",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "น้อยกว่า 1,000 บาท/การซื้อ",
+                  "1,000-2,999 บาท/การซื้อ",
+                  "3,000-9,999 บาท/การซื้อ",
+                  "10,000-29,999 บาท/การซื้อ",
+                  "30,000-49,999 บาท/การซื้อ",
+                  "50,000-99,000 บาท/การซื้อ",
+                  "100,000-299,999 บาท/การซื้อ",
+                  "300,000-499,999 บาท/การซื้อ",
+                  "500,000-999,999 บาท/การซื้อ",
+                  "1 ล้านบาท/การซื้อ"
+                ]
+              },
+              {
+                "key": "annual_revenue_target",
+                "label": "ใน 1 ปีตั้งเป้ารายได้ไว้เท่าไหร่",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "น้อยกว่า 1 ล้าน",
+                  "1-4.9 ล้าน",
+                  "5-9.9 ล้าน",
+                  "10-14.9 ล้าน",
+                  "15-19.9 ล้าน",
+                  "20-24.9 ล้าน",
+                  "25-29.9 ล้าน",
+                  "30-34.9 ล้าน",
+                  "35-39.9 ล้าน",
+                  "40-44.9 ล้าน",
+                  "45-49.9 ล้าน",
+                  "50 ล้านขึ้นไป"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Paid Advertising",
+                    "Marketing Consultation",
+                    "Social Media Content",
+                    "KOL Marketing",
+                    "Creative Solution",
+                    "Lead Management Platform"
+                  ]
+                }
+              },
+              {
+                "key": "seo_monthly_budget",
+                "label": "งบทำ GEO/SEO ต่อเดือน",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "น้อยกว่า 40,000 บาท/เดือน",
+                  "40,000 - 65,000 บาท/เดือน",
+                  "65,000 - 80,000 บาท/เดือน",
+                  "80,000 - 100,000 บาท/เดือน",
+                  "100,000 - 120,000 บาท/เดือน",
+                  "มากกว่า 120,000 บาท/เดือน"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "GEO/SEO Marketing"
+                  ]
+                }
+              },
+              {
+                "key": "website_budget",
+                "label": "งบประมาณในการทำเว็บไซต์",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "ต่ำกว่า 100,000 บาท (ไม่สามารถใช้บริการ Cotactic ได้)",
+                  "100,000 - 200,000 บาท",
+                  "200,000 - 300,000 บาท",
+                  "300,000 - 400,000 บาท",
+                  "400,000 - 500,000 บาท",
+                  "มากกว่า 500,000 บาท"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Website Development"
+                  ]
+                }
+              },
+              {
+                "key": "marketing_monthly_budget",
+                "label": "ตั้งงบการตลาดต่อเดือนในอีก 1 ปีข้างหน้าไว้เท่าไหร่",
+                "type": "text",
+                "required": true,
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Paid Advertising",
+                    "GEO/SEO Marketing",
+                    "Marketing Consultation",
+                    "Social Media Content",
+                    "KOL Marketing",
+                    "Creative Solution"
+                  ]
+                }
+              },
+              {
+                "key": "has_existing_website",
+                "label": "คุณมีเว็บไซต์อยู่แล้วหรือไม่",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "มี",
+                  "ไม่มี"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Website Development"
+                  ]
+                }
+              },
+              {
+                "key": "use_facebook_lead_form",
+                "label": "ปัจจุบันนี้ใช้ Facebook Lead Form อยู่หรือไม่",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "ใช้",
+                  "ไม่ใช้"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Lead Management Platform"
+                  ]
+                }
+              },
+              {
+                "key": "business_problem",
+                "label": "ปัญหาที่ธุรกิจของคุณเจออยู่ตอนนี้?",
+                "type": "text",
+                "required": true,
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Paid Advertising",
+                    "Marketing Consultation",
+                    "Social Media Content",
+                    "KOL Marketing",
+                    "Creative Solution"
+                  ]
+                }
+              },
+              {
+                "key": "seo_target_website",
+                "label": "เว็บไซต์ที่ต้องการทำ GEO/SEO",
+                "type": "text",
+                "required": true,
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "GEO/SEO Marketing"
+                  ]
+                }
+              },
+              {
+                "key": "website_purpose",
+                "label": "จุดประสงค์ในการทำเว็บไซต์",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "ทำเว็บไซต์เพื่อเพิ่มยอดขาย",
+                  "ทำเว็บไซต์เพื่อสร้าง Branding",
+                  "ทำเว็บไซต์เพื่อหา Lead",
+                  "อื่น ๆ"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Website Development"
+                  ]
+                }
+              },
+              {
+                "key": "sales_team_size",
+                "label": "ทีม Sales ของคุณมีกี่คน",
+                "type": "choice",
+                "required": true,
+                "choices": [
+                  "1-2 คน",
+                  "3-5 คน",
+                  "6-20 คน",
+                  "มากกว่า 20 คน"
+                ],
+                "when": {
+                  "field": "service_interest",
+                  "values": [
+                    "Lead Management Platform"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "title": "ข้อมูลติดต่อ",
+            "questions": [
+              {
+                "key": "full_name",
+                "label": "ชื่อ-นามสกุล",
+                "type": "text",
+                "required": true
+              },
+              {
+                "key": "mobile_number",
+                "label": "เบอร์ติดต่อ",
+                "type": "phone",
+                "required": true
+              },
+              {
+                "key": "email",
+                "label": "อีเมล",
+                "type": "email",
+                "required": true
+              },
+              {
+                "key": "job_position",
+                "label": "ตำแหน่งงาน",
+                "type": "text"
+              },
+              {
+                "key": "company_name",
+                "label": "ชื่อบริษัท",
+                "type": "text"
+              }
+            ]
+          }
         ],
-        "nameLabel": "ชื่อ-นามสกุล",
-        "phoneLabel": "เบอร์โทรศัพท์",
-        "emailLabel": "อีเมล",
-        "companyLabel": "บริษัท / แบรนด์",
-        "consent": "ยินยอมตามนโยบายการใช้ข้อมูล",
+        "start": "ปรึกษาเราวันนี้",
+        "next": "ถัดไป",
+        "back": "ย้อนกลับ",
         "submit": "ส่งข้อมูล",
+        "stepLabel": "ขั้นตอน {n} / {total}",
+        "required": "กรุณากรอกข้อมูลนี้",
+        "phoneError": "กรุณากรอกเบอร์โทรให้ถูกต้อง (ตัวเลข 9-10 หลัก)",
+        "emailError": "กรุณากรอกอีเมลให้ถูกต้อง",
+        "consent": "ยินยอมตามนโยบายการใช้ข้อมูล",
+        "policyLink": "อ่านเพิ่มเติมเกี่ยวกับนโยบายการใช้ข้อมูล",
+        "policyHref": "https://cotactic.com/pdpa/",
+        "consentError": "กรุณายอมรับนโยบายการใช้ข้อมูลก่อนส่งข้อมูล",
+        "success": "ขอบคุณครับ ทีมงานจะติดต่อกลับโดยเร็วที่สุด",
         "privacy": "ส่งข้อมูลได้อย่างสบายใจ เราให้ความสำคัญกับความเป็นส่วนตัวของคุณเป็นอันดับแรก",
         "demoNote": "ขอบคุณ! (เดโม — แบบฟอร์มนี้ยังไม่ได้ส่งข้อมูลจริง)"
       },

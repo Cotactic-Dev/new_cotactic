@@ -132,16 +132,22 @@ export type Home = {
     /** Big variable-weight line (weight-wave / text-pressure). */
     display: string;
     body: string;
+    /** Multi-step lead form, data from the WordPress plugin "cotactic-form" (default-config.php / -en.php). */
     form: {
-      goalLabel: string;
-      goalPlaceholder: string;
-      goals: string[];
-      nameLabel: string;
-      phoneLabel: string;
-      emailLabel: string;
-      companyLabel: string;
-      consent: string;
+      steps: LeadStep[];
+      start: string; // next-button label on step 1
+      next: string;
+      back: string;
       submit: string;
+      stepLabel: string; // "{n}" / "{total}"
+      required: string;
+      phoneError: string;
+      emailError: string;
+      consent: string;
+      policyLink: string;
+      policyHref: string;
+      consentError: string;
+      success: string; // plugin success message (shown once submissions are wired)
       privacy: string;
       demoNote: string; // shown after the (UI-only) submit
     };
@@ -227,3 +233,14 @@ export type BlogCopy = {
   /** Accessible name of the animated consult banner beside an article (its wording, from the live site). */
   cta: { title: string; sub: string };
 };
+
+/** One question of the lead form. `when`: shown only if the answer to `field` is one of `values`. */
+export type LeadQuestion = {
+  key: string;
+  label: string;
+  type: "choice" | "text" | "phone" | "email";
+  required?: boolean;
+  choices?: string[];
+  when?: { field: string; values: string[] };
+};
+export type LeadStep = { title: string; questions: LeadQuestion[] };
