@@ -224,4 +224,6 @@ export type BlogCopy = {
   hero: { eyebrow: string; title: { lead: string; box: string; tail: string }; sub: string };
   all: string; latest: string; read: string; minutes: string; toc: string; share: string; copy: string; copied: string;
   related: string; back: string; empty: string; by: string; count: string;
+  /** Sidebar call-to-action beside an article (wording from the live site). */
+  cta: { title: string; sub: string; button: string };
 };
