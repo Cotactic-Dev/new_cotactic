@@ -6,7 +6,7 @@ import styles from "./review-tunnel.module.css";
 
 type Card = { src: string; width: number; height: number };
 
-const EDGE = 1.08; // tunnel angle (rad) at the screen edge → edge cards ≈ sec²(1.08) ≈ 4.4× the centre
+const EDGE = 0.98; // tunnel angle (rad) at the screen edge → edge cards ≈ sec²(0.98) ≈ 3.2× the centre
 const GAP = 0.07; // gap between cards, in centre-card heights
 const SPEED = 0.05; // tunnel angle per second
 const DRAG = 0.45; // tunnel moves slower than the hand: a drag nudges it, never flings it
@@ -148,9 +148,9 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         // Flatter curve on narrow screens: full EDGE stretches the side walls into smears on a phone.
         edge = w < 640 ? 0.78 : w < 1024 ? 0.95 : EDGE;
         a = w / 2 / Math.tan(edge);
-        // Centre cards ≈ 1/3 of the stage: edge walls (≈4.4×) overflow it like the reference.
-        // Narrow screens get proportionally bigger cards, or the centre shrinks to thumbnails.
-        const share = w < 640 ? 0.36 : w < 1024 ? 0.16 : 0.11;
+        // Centre card height as a share of the width: smaller = more cards across
+        // (≈5 on desktop, 3 on tablet, 2 on phones). Edge walls (≈3.2×) still overflow the stage.
+        const share = w < 640 ? 0.24 : w < 1024 ? 0.12 : 0.07;
         h0 = Math.max(64, Math.min(w * share, h / 3));
         dirty = true;
       };
