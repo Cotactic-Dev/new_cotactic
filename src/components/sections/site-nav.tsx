@@ -24,7 +24,7 @@ export function SiteNav({ t, locale, services, page = "/" }: SectionProps<"nav">
       ))}
     </nav>
   );
-  const cta = <ButtonLink href={t.cta.href} className="min-h-10 px-5">{t.cta.label}</ButtonLink>;
+  const cta = <ButtonLink href={t.cta.href} className="min-h-10 px-5 text-[0.9375rem]!">{t.cta.label}</ButtonLink>;
 
   return (
     <NavHeader>

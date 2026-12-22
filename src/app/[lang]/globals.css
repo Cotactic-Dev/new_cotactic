@@ -101,12 +101,17 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.75rem 1.875rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.5rem;
   border-radius: 9999px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 1.125rem;
+  /* 15px on phones, 16px from 40rem: in step with the 16px body copy (the display face reads larger). */
+  font-size: 0.9375rem;
+  @media (min-width: 40rem) {
+    font-size: 1rem;
+    padding-inline: 1.75rem;
+  }
   line-height: 1.2;
   text-transform: uppercase;
   font-variant-ligatures: none;
