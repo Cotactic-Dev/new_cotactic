@@ -17,6 +17,10 @@ function subscribe(onChange: () => void) {
 }
 
 const number = (value: number) => String(value).padStart(2, "0");
+const position = (i: number, index: number) => (i < index ? "before" : i > index ? "after" : "current");
+// Stacked in one grid cell; only transform/opacity change, so the swap stays on the compositor.
+const slide =
+  "col-start-1 row-start-1 block whitespace-nowrap will-change-transform transition-[translate,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] data-[pos=after]:translate-y-full data-[pos=after]:opacity-0 data-[pos=before]:-translate-y-full data-[pos=before]:opacity-0";
 
 function StepCopy({ step }: { step: Props["steps"][number] }) {
   return (
@@ -48,16 +52,10 @@ function PinnedSteps({ children, steps, locale }: Props) {
         <div className="relative col-span-4 pr-10">
           {children}
           <p aria-hidden className="mt-10 font-display text-3xl text-stone tabular-nums">
-            <span className="inline-block overflow-hidden align-bottom text-5xl text-navy">
-              <motion.span
-                key={index}
-                className="inline-block"
-                initial={{ y: "100%", opacity: 0 }}
-                animate={{ y: "0%", opacity: 1 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {number(index + 1)}
-              </motion.span>
+            <span className="inline-grid overflow-hidden align-bottom text-5xl text-navy">
+              {steps.map((step, i) => (
+                <span key={step.latin} className={slide} data-pos={position(i, index)}>{number(i + 1)}</span>
+              ))}
             </span>{" "}
             / {number(steps.length)}
           </p>
@@ -66,8 +64,11 @@ function PinnedSteps({ children, steps, locale }: Props) {
           </div>
         </div>
         <div className="col-span-8 min-w-0 pl-[3vw]">
-          <div aria-hidden lang="en" className="font-display text-[clamp(4rem,10vw,10rem)] leading-none uppercase">
-            <FlipLetters trigger="manual" text={steps[index].latin} />
+          {/* Ticker: every word is already in the DOM; a step change only slides transforms (no re-mount, no per-letter 3D). */}
+          <div aria-hidden lang="en" className="grid overflow-hidden py-[0.06em] font-display text-[clamp(4rem,10vw,10rem)] leading-none uppercase">
+            {steps.map((step, i) => (
+              <span key={step.latin} className={slide} data-pos={position(i, index)}>{step.latin}</span>
+            ))}
           </div>
           <ol className="mt-8 grid">
             {steps.map((step, i) => (

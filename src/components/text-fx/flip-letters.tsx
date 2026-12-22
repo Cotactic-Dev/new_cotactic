@@ -22,9 +22,6 @@ export function FlipLetters({ text, active = true, trigger = "inView", className
   const reduced = usePrefersReducedMotion();
   const show = active && (trigger === "manual" || inView);
   const words = splitWords(text);
-  // Manual swaps (step changers) run tighter: the old word clears fast, the new one follows close behind.
-  const swap = trigger === "manual";
-  const step = swap ? 0.022 : 0.035;
 
   return (
     <span ref={ref} className={cn("relative inline-block", className)}>
@@ -42,10 +39,10 @@ export function FlipLetters({ text, active = true, trigger = "inView", className
                     className="inline-block origin-bottom backface-hidden motion-reduce:transform-none! motion-reduce:opacity-100! [@media(scripting:none)]:opacity-100! [@media(scripting:none)]:transform-none!"
                     initial={reduced ? false : start}
                     animate={reduced || show ? { rotateX: 0, y: "0em", opacity: 1 } : start}
-                    transition={{ duration: swap ? 0.5 : 0.65, ease, delay: (swap ? 0.12 : 0) + (offset + j) * step }}
+                    transition={{ duration: 0.65, ease, delay: (offset + j) * 0.035 }}
                     exit={reduced ? undefined : {
                       rotateX: 90, y: "-0.3em", opacity: 0,
-                      transition: { duration: swap ? 0.28 : 0.5, ease, delay: swap ? (offset + j) * 0.01 : 0 },
+                      transition: { duration: 0.5, ease },
                     }}
                   >
                     {char}
