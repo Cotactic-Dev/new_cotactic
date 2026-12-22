@@ -2,7 +2,6 @@ import { ButtonLink } from "@/components/shared/button-link";
 import { Section } from "@/components/shared/section";
 import { tunnelImages } from "@/content/assets";
 import type { SectionProps } from "@/content/types";
-import { BrandScene } from "./hero/brand-scene";
 import { ReviewTunnel } from "./hero/review-tunnel";
 
 export function Hero({ t, locale }: SectionProps<"hero">) {
@@ -34,14 +33,6 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
           </div>
         </div>
       </div>
-
-      {/* Brand scene: a gold card grows to full screen, the intro lights up word by word, then the closing line. */}
-      <BrandScene
-        kicker={t.kicker}
-        intro={{ eyebrow: t.intro.eyebrow, line: t.intro.line }}
-        reveal={{ eyebrow: t.revealEyebrow, line: t.revealLine }}
-        locale={locale}
-      />
     </Section>
   );
 }
