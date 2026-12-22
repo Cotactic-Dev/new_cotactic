@@ -15,8 +15,8 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
   const lastLine = words.slice(pause + 1).map(({ text }) => text).join("").trim();
 
   return (
-    <Section id="platforms" aria-labelledby="platforms-title" lang={locale} className="bg-navy py-24 lg:py-40">
-      <header className="text-center">
+    <Section id="platforms" aria-labelledby="platforms-title" lang={locale} contained={false} className="bg-navy py-24 lg:pt-40 lg:pb-0">
+      <header className="container-page text-center">
         <Reveal><p className="eyebrow inline-block rounded-full border border-line-dark px-5 py-2">{t.eyebrow}</p></Reveal>
         <Reveal delay={0.08}>
         <h2 id="platforms-title" className="mt-6 text-[clamp(1.875rem,3.4vw,3.25rem)] text-balance text-white">
@@ -60,7 +60,7 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
         })}
       </ServiceStack>
 
-      <Reveal className="mt-16 text-center lg:mt-24">
+      <Reveal className="container-page mt-16 text-center lg:mt-0 lg:py-24">
         <ButtonLink variant="ghost" href={t.servicesCta.href}>{t.servicesCta.label}</ButtonLink>
       </Reveal>
     </Section>

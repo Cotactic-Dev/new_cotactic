@@ -3,6 +3,7 @@
 import { motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
+import { cn } from "@/lib/utils";
 
 /**
  * Service groups as a stack of sticky cards (lg+, motion allowed): each card rises from below tilted back
@@ -15,7 +16,7 @@ type Stack = { scrollY: MotionValue<number>; metrics: { current: { top: number; 
 
 const StackContext = createContext<Stack | null>(null);
 
-const STICK_REM = 6; // sticky top (rem), keep in sync with lg:top-24
+const STICK_REM = 0; // sticky top (rem), keep in sync with lg:top-0
 
 function useDesktop() {
   const [on, setOn] = useState(false);
@@ -64,7 +65,7 @@ export function ServiceStack({ children }: { children: ReactNode }) {
 
   return (
     <StackContext.Provider value={{ scrollY, metrics, on }}>
-      <ol ref={list} className="mt-16 space-y-24 lg:mt-24 lg:space-y-0">
+      <ol ref={list} className="container-page mt-16 space-y-24 lg:mt-24 lg:max-w-none lg:space-y-0 lg:px-0">
         {children}
       </ol>
     </StackContext.Provider>
@@ -81,6 +82,9 @@ function useLanding(k: number) {
   });
 }
 
+// Each panel a step lighter (navy → the home hero's #163E71), so a rising panel reads clearly over the last.
+const panelTones = ["lg:bg-[#0A2349]", "lg:bg-[#0F2D59]", "lg:bg-[#133766]", "lg:bg-[#163E71]"];
+
 export function ServiceRow({ index, children }: { index: number; children: ReactNode }) {
   const stack = useContext(StackContext)!;
   const landing = useLanding(index);
@@ -88,22 +92,25 @@ export function ServiceRow({ index, children }: { index: number; children: React
 
   const rotateX = useTransform(landing, [0, 1], [32, 0]);
   const y = useTransform(landing, [0, 1], [80, 0]);
-  const scale = useTransform(covered, [0, 1], [1, 0.9]);
+  const scale = useTransform(covered, [0, 1], [1, 0.92]);
   const shade = useTransform(covered, [0, 1], [0, 0.55]);
 
   return (
     <li
-      className="lg:sticky lg:top-24 lg:mb-[14svh] lg:h-[min(38rem,calc(100svh-8rem))] lg:last:mb-0"
-      style={{ zIndex: index + 1, perspective: stack.on ? 1400 : undefined }}
+      className="lg:sticky lg:top-0 lg:h-svh"
+      style={{ zIndex: index + 1, perspective: stack.on ? 1600 : undefined }}
     >
       <motion.div style={stack.on ? { scale, transformOrigin: "50% 0%" } : undefined} className="h-full">
-      <motion.div
-        style={stack.on ? { rotateX, y, transformOrigin: "50% 100%" } : undefined}
-        className="relative grid h-full items-center gap-9 lg:grid-cols-2 lg:gap-16 lg:overflow-hidden lg:rounded-xl lg:bg-[linear-gradient(160deg,var(--navy-2),var(--navy))] lg:p-12 lg:shadow-[0_-20px_60px_rgb(0_0_0/.35),inset_0_0_0_1px_var(--line-dark)]"
-      >
-        {children}
-        {stack.on && <motion.div aria-hidden style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-navy" />}
-      </motion.div>
+        <motion.div
+          style={stack.on ? { rotateX, y, transformOrigin: "50% 100%" } : undefined}
+          className={cn("relative h-full lg:overflow-hidden", panelTones[index % panelTones.length])}
+        >
+          {/* Full-bleed panel, content in the page container, clear of the fixed nav. */}
+          <div className="grid h-full items-center gap-9 lg:mx-auto lg:max-w-[82.5rem] lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-24 lg:pb-10">
+            {children}
+          </div>
+          {stack.on && <motion.div aria-hidden style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-navy" />}
+        </motion.div>
       </motion.div>
     </li>
   );
