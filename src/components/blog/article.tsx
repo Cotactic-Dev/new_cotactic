@@ -6,7 +6,11 @@ import { localePath } from "@/content";
 import type { BlogCopy, Locale } from "@/content/types";
 import { fill, type PostSummary } from "@/lib/blog-format";
 import type { Post } from "@/lib/wp";
-import { ReadingProgress, Share, Toc } from "./article-tools";
+import { ConsultBanner, ReadingProgress, Share, Toc } from "./article-tools";
+
+// Same destination as the banner on cotactic.com (lead-gen landing page, with its UTM tags).
+const CONSULT_URL =
+  "https://cotactic.com/promotion/digital-lead-magnet/cotactic-leadgen/?utm_source=website&utm_medium=banner&utm_campaign=conversion_rate_optimization&utm_content=lead_generation";
 
 /**
  * One article, laid out like the live cotactic.com post: navy header with the cover beside the title,
@@ -75,7 +79,7 @@ export function Article({ post, summary, related, t, locale }: { post: Post; sum
 
           <aside className="lg:col-span-3">
             <div className="space-y-10 lg:sticky lg:top-28">
-              <ConsultCard t={t.cta} />
+              <ConsultBanner href={CONSULT_URL} label={`${t.cta.title} ${t.cta.sub}`} />
               {related.length > 0 && (
                 <section aria-labelledby="related-title">
                   <h2 id="related-title" className="mb-5 font-sans text-lg font-semibold normal-case text-ink">{t.related}</h2>
@@ -91,18 +95,6 @@ export function Article({ post, summary, related, t, locale }: { post: Post; sum
         </div>
       </div>
     </>
-  );
-}
-
-/** Navy consult card: question, promise, gold button to the contact form at the bottom of the page. */
-function ConsultCard({ t }: { t: BlogCopy["cta"] }) {
-  return (
-    <div className="relative isolate overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#041936_0%,#163E71_100%)] p-6 text-white shadow-[0_20px_44px_-24px_rgb(4_25_54/.8)]">
-      <div aria-hidden className="absolute -top-16 -right-16 -z-10 size-48 rounded-full bg-gold/25 blur-3xl" />
-      <p className="font-sans text-[1.375rem] leading-snug font-semibold text-balance text-gold">{t.title}</p>
-      <p className="mt-2 text-white/80">{t.sub}</p>
-      <a href="#contact" className="btn-cotactic mt-6 w-full justify-center">{t.button}</a>
-    </div>
   );
 }
 

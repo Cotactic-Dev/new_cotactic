@@ -3,7 +3,7 @@
 import { SiFacebook, SiLine, SiX } from "@icons-pack/react-simple-icons";
 import { Check, Link2 } from "lucide-react";
 import { motion, useScroll, useSpring } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Gold reading-progress bar pinned to the top of the viewport. */
@@ -86,5 +86,41 @@ export function Share({ label, copyLabel, copiedLabel, title }: { label: string;
         {copied ? <Check aria-hidden className="size-4" /> : <Link2 aria-hidden className="size-4" />}
       </button>
     </div>
+  );
+}
+
+const BANNER = 276; // the Google Web Designer banner is authored at 276×276
+
+/**
+ * The live site's animated consult banner (Cotactic's own Google Web Designer export, copied to
+ * public/banners/consult), scaled to the column width. The iframe ignores pointer events so the
+ * whole square clicks through to the lead-generation page, as on cotactic.com.
+ */
+export function ConsultBanner({ href, label }: { href: string; label: string }) {
+  const box = useRef<HTMLAnchorElement>(null);
+  const [scale, setScale] = useState(1);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / BANNER));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <a ref={box} href={href} target="_blank" rel="noopener" aria-label={label}
+      className="relative mx-auto block aspect-square w-full max-w-[22rem] overflow-hidden rounded-[10px] transition-transform duration-500 ease-[var(--ease-expo)] hover:-translate-y-1">
+      <iframe
+        src="/banners/consult/index.html"
+        title={label}
+        tabIndex={-1}
+        aria-hidden
+        loading="lazy"
+        width={BANNER}
+        height={BANNER}
+        scrolling="no"
+        style={{ transform: `scale(${scale})` }}
+        className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"
+      />
+    </a>
   );
 }
