@@ -23,6 +23,14 @@ export function holdScroll(hold: boolean) {
   }
 }
 
+let holdTimer: number | undefined;
+/** Hold the page for `ms` (default 500), then let it scroll again. Re-calling restarts the hold. */
+export function holdScrollFor(ms = 500) {
+  window.clearTimeout(holdTimer);
+  holdScroll(true);
+  holdTimer = window.setTimeout(() => holdScroll(false), ms);
+}
+
 /**
  * Weighted wheel/trackpad scrolling (Lenis). The window still scrolls natively underneath,
  * so `position: sticky` and Motion's `useScroll` keep working unchanged.

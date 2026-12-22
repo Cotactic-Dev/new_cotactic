@@ -2,6 +2,7 @@
 
 import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { holdScrollFor } from "@/components/shared/smooth-scroll";
 import { FlipLetters } from "@/components/text-fx/flip-letters";
 import type { Home, Locale } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
@@ -34,6 +35,8 @@ function PinnedSteps({ children, steps, locale }: Props) {
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
     const next = Math.min(steps.length - 1, Math.floor(progress * steps.length));
     if (next !== current.current) {
+      // Moving down to a new step holds the page for 500ms before it can scroll on.
+      if (next > current.current) holdScrollFor(500);
       current.current = next;
       setIndex(next);
     }
