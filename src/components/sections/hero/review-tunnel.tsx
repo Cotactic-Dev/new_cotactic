@@ -146,11 +146,11 @@ export function ReviewTunnel({ images }: { images: Card[] }) {
         camera.bottom = -ch / 2;
         camera.updateProjectionMatrix();
         // Flatter curve on narrow screens: full EDGE stretches the side walls into smears on a phone.
-        edge = w < 640 ? 0.78 : w < 1024 ? 0.95 : EDGE;
+        edge = w < 640 ? 0.62 : w < 1024 ? 0.95 : EDGE;
         a = w / 2 / Math.tan(edge);
         // Centre card height as a share of the width: smaller = more cards across
-        // (≈5 on desktop, 3 on tablet, 2 on phones). Edge walls (≈3.2×) still overflow the stage.
-        const share = w < 640 ? 0.24 : w < 1024 ? 0.12 : 0.07;
+        // (≈5 on desktop, 3 on tablet; phones get a flatter curve and bigger cards so the band fills the middle). Edge walls (≈3.2×) still overflow the stage.
+        const share = w < 640 ? 0.34 : w < 1024 ? 0.12 : 0.07;
         h0 = Math.max(64, Math.min(w * share, h / 3));
         dirty = true;
       };

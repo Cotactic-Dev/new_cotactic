@@ -6,6 +6,12 @@
   padding: clamp(1rem, 4vw, 4rem);
 }
 
+/* Swipe reel on phones/tablets: tighter, so the card is not taller than it needs to be. */
+.compact {
+  gap: 1.25rem;
+  padding: 1.25rem;
+}
+
 @media (min-width: 64rem) {
   .slide {
     min-height: 66svh;

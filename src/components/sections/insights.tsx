@@ -82,13 +82,16 @@ export function Insights({ t, locale }: SectionProps<"insights">) {
         </Reveal>
       </div>
 
-      <div className="mt-10 flex gap-5 max-sm:-mx-5 max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:px-5 max-sm:py-2 sm:grid sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
-        {t.posts.map((post, i) => (
-          <Reveal key={post.title} delay={i * 0.1} className="h-full min-w-0 max-sm:w-[82vw] max-sm:shrink-0 max-sm:snap-start">
+      <Reveal delay={0.1}>
+      {/* Phones: a horizontal carousel only (y locked, so a vertical swipe scrolls the page, not the cards). */}
+      <div className="mt-10 flex gap-4 max-sm:-mx-5 max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-5 max-sm:overflow-x-auto max-sm:overflow-y-hidden max-sm:overscroll-x-contain max-sm:px-5 max-sm:pt-2 max-sm:pb-4 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        {t.posts.map((post) => (
+          <div key={post.title} className="h-full min-w-0 max-sm:w-[calc((100vw-2.25rem)/1.5)] max-sm:shrink-0 max-sm:snap-start">
             <PostCard post={post} locale={locale} />
-          </Reveal>
+          </div>
         ))}
       </div>
+      </Reveal>
     </Section>
   );
 }

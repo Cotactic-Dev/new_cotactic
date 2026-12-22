@@ -45,9 +45,9 @@ function Figure({ metric, active, gold }: { metric: Metric; active?: boolean; go
 export function Stats({ metrics }: { metrics: Metric[] }) {
   const animate = useReelMode() !== "static";
   return (
-    <ul className="mt-20 grid divide-y divide-line-dark sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-32">
+    <ul className="mt-16 grid grid-cols-3 divide-x divide-line-dark lg:mt-32">
       {metrics.map((metric) => (
-        <li key={metric.label} className="px-3 py-8 text-[clamp(4rem,9vw,8.5rem)] sm:py-0">
+        <li key={metric.label} className="px-1.5 text-[clamp(2rem,9vw,8.5rem)] whitespace-nowrap sm:px-3 [&_p]:text-[0.6875rem] [&_p]:whitespace-normal sm:[&_p]:text-sm lg:[&_p:first-of-type]:text-lg">
           <Figure metric={metric} active={animate ? undefined : false} />
         </li>
       ))}
@@ -72,18 +72,18 @@ function Slide({ item, position, index, active, outline, compact, objectiveLabel
   ]);
 
   return (
-    <article className={cn("relative isolate overflow-hidden rounded-xl bg-paper text-ink shadow-[0_40px_100px_-40px_rgb(0_0_0/.6)]", styles.slide)}>
+    <article className={cn("relative isolate overflow-hidden rounded-xl bg-paper text-ink shadow-[0_40px_100px_-40px_rgb(0_0_0/.6)]", styles.slide, compact && styles.compact)}>
       <div aria-hidden className="pointer-events-none absolute -top-1/3 -right-[15%] -z-10 size-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(254_211_18/.22),transparent)]" />
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <Image {...logo} alt={logo.alt} sizes="72px" className="size-16 shrink-0 rounded-full object-contain shadow-[0_0_0_1px_var(--line),0_8px_20px_-8px_rgb(4_25_54/.3)] sm:size-18" />
+      <div className={cn("flex gap-4 sm:flex-row sm:items-center sm:gap-6", compact ? "flex-row items-center" : "flex-col")}>
+        <Image {...logo} alt={logo.alt} sizes="72px" className={cn("shrink-0 rounded-full object-contain shadow-[0_0_0_1px_var(--line),0_8px_20px_-8px_rgb(4_25_54/.3)] sm:size-18", compact ? "size-12" : "size-16")} />
         <h3 className="relative w-fit text-[clamp(1.625rem,7vw,7.5rem)] uppercase sm:text-[min(5vw,11svh)]">
           <span className={outline ? "text-outline" : undefined}>{brand}</span>
           {outline && <motion.span aria-hidden className="absolute inset-0" style={{ clipPath }}>{brand}</motion.span>}
         </h3>
       </div>
-      <dl className="flex flex-wrap gap-3">
+      <dl className={cn("flex flex-wrap", compact ? "gap-2" : "gap-3")}>
         {[[objectiveLabel, objective], [channelLabel, channels]].map(([label, value]) => (
-          <div key={label} className="flex flex-wrap items-baseline gap-x-3 rounded-lg bg-mist px-4 py-2">
+          <div key={label} className={cn("flex flex-wrap items-baseline gap-x-3 rounded-lg bg-mist", compact ? "px-3 py-1.5 text-sm" : "px-4 py-2")}>
             <dt className="text-sm text-stone">{label}</dt>
             <dd className="font-medium">{value}</dd>
           </div>
@@ -93,7 +93,7 @@ function Slide({ item, position, index, active, outline, compact, objectiveLabel
         {metrics.map((metric, i) => (
           <li key={metric.label} className={cn(
             "flex flex-col justify-center rounded-lg px-2 py-6 text-6xl lg:py-[4svh]",
-            compact && "py-4 text-[clamp(2rem,10vw,3.5rem)] [&_p]:text-xs sm:[&_p]:text-sm",
+            compact && "py-3 text-[clamp(1.75rem,9vw,3rem)] [&_p]:mt-1.5 [&_p]:text-xs sm:[&_p]:text-sm",
             compact && i === 0 && "col-span-2",
             compact && i === metrics.length - 1 && metrics.length % 2 === 0 && "col-span-2",
             metrics.length === 4 ? "lg:text-[min(5vw,10svh)]" : "lg:text-[min(7vw,13svh)]",

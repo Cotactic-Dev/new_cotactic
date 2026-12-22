@@ -56,7 +56,7 @@ export function SiteFooter({ t, locale }: SectionProps<"footer">) {
             <p className="mt-[clamp(1.5rem,4svh,2.5rem)] max-w-[40ch] leading-relaxed text-fog">{t.blurb}</p>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-3 lg:col-span-7 lg:gap-8">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-7 lg:gap-8 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
             {t.columns.map(({ heading, links }) => (
               <Column key={heading} heading={heading}>
                 <ul>{links.map((link) => <li key={link.label}><FooterLink {...link} /></li>)}</ul>
