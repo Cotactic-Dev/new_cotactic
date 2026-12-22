@@ -9,12 +9,6 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
     <Section id="top" aria-labelledby="top-title" contained={false} padded={false} className="bg-navy text-white">
       {/* Opening: headline + WebGL review tunnel on the Cotactic hero background. */}
       <div className="relative isolate flex h-svh min-h-[36rem] flex-col overflow-hidden bg-[linear-gradient(180deg,#041936_0%,#163E71_100%)] pt-[clamp(7rem,20svh,10rem)] pb-[clamp(3rem,9svh,6rem)]">
-        {/* Navy stage with a fading 64px grid. */}
-        <div aria-hidden className="absolute inset-0 -z-10">
-          <div className="absolute -left-[15%] top-[30%] h-[60%] w-[50%] rounded-full bg-[radial-gradient(closest-side,var(--navy-2),transparent)]" />
-          <div className="absolute -right-[15%] top-[20%] h-[60%] w-[50%] rounded-full bg-[radial-gradient(closest-side,rgb(239_241_243/.09),transparent)]" />
-          <div className="absolute inset-0 bg-[linear-gradient(rgb(255_255_255/.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_50%_40%,#000_20%,transparent_70%)]" />
-        </div>
 
         <div className="container-page relative z-10 text-center">
           <h1 id="top-title" className="mx-auto max-w-[20ch] font-display text-[clamp(2rem,min(4.4vw,7svh),4.5rem)] leading-[1.05] uppercase sm:max-w-none sm:text-[clamp(1.75rem,min(4.2vw,8svh),4.25rem)] sm:whitespace-nowrap">

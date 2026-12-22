@@ -199,7 +199,7 @@ export function Gallery({ t }: { t: About["gallery"] }) {
   ];
 
   return (
-    <section aria-label={t.villa} className="bg-paper pb-24 lg:pb-32">
+    <section aria-label={t.villa} className="bg-paper pb-24 lg:pb-24">
       <div
         className={`group/gallery container-page grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 ${reduce ? "" : "h-[80svh] min-h-[32rem] overflow-hidden mask-[linear-gradient(transparent,#000_12%,#000_88%,transparent)] lg:h-[92svh]"}`}
       >
