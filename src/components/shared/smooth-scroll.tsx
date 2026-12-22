@@ -23,9 +23,19 @@ export function holdScroll(hold: boolean) {
   }
 }
 
+/**
+ * Set while an anchor link is gliding the page to its target (e.g. a "#contact" button). Sections that hold
+ * the page on a step change (process, testimonials) must not stop that glide halfway, so holds are skipped.
+ * Cleared on arrival, or after a few seconds in case the glide was interrupted by the user.
+ */
+let navigatingUntil = 0;
+const startNavigation = () => { navigatingUntil = performance.now() + 4000; };
+const endNavigation = () => { navigatingUntil = 0; };
+
 let holdTimer: number | undefined;
 /** Hold the page for `ms` (default 500), then let it scroll again. Re-calling restarts the hold. */
 export function holdScrollFor(ms = 500) {
+  if (performance.now() < navigatingUntil) return;
   window.clearTimeout(holdTimer);
   holdScroll(true);
   holdTimer = window.setTimeout(() => holdScroll(false), ms);
@@ -53,7 +63,7 @@ export function SmoothScroll() {
             lerp: 0.085, // lower = heavier glide (default 0.1)
             wheelMultiplier: 0.9,
             syncTouch: false,
-            anchors: true,
+            anchors: { onStart: startNavigation, onComplete: endNavigation },
             autoToggle: true,
             autoRaf: true,
           });
