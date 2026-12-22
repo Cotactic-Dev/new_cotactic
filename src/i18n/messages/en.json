@@ -53,24 +53,11 @@
       "closeLabel": "Close menu"
     },
     "hero": {
-      "maskWord": "COTACTIC",
-      "image": {
-        "$img": "heroPhoto",
-        "alt": "Cotactic's tiger mascots with a phone, an online store and a website, surrounded by Facebook, Instagram, LINE, YouTube and Google Ads icons"
-      },
-      "kicker": "Cotactic Media · Bangkok",
       "h1": "Digital Marketing Agency",
       "sub": "The online advertising agency that grows your sales — sustainably.",
       "cta": {
         "label": "Talk to us today",
         "href": "#contact"
-      },
-      "scrollHint": "Scroll to step inside",
-      "revealEyebrow": "10 years · one team · every platform",
-      "revealLine": "We run your marketing like your own team.",
-      "intro": {
-        "eyebrow": "Why Cotactic",
-        "line": "We don't just run ads. We build sales you can measure."
       }
     },
     "about": {

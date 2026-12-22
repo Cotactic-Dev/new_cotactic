@@ -53,24 +53,11 @@
       "closeLabel": "ปิดเมนู"
     },
     "hero": {
-      "maskWord": "COTACTIC",
-      "image": {
-        "$img": "heroPhoto",
-        "alt": "น้องเสือ mascot ของ Cotactic กับมือถือ ร้านค้าออนไลน์ และเว็บไซต์ รายล้อมด้วยไอคอน Facebook, Instagram, LINE, YouTube และ Google Ads"
-      },
-      "kicker": "Cotactic Media · Bangkok",
       "h1": "Digital Marketing Agency",
       "sub": "เอเจนซี่โฆษณาออนไลน์ ที่จะช่วยคุณเพิ่มยอดขายอย่างยั่งยืน",
       "cta": {
         "label": "ปรึกษาเราวันนี้",
         "href": "#contact"
-      },
-      "scrollHint": "เลื่อนลงเพื่อเข้าไปข้างใน",
-      "revealEyebrow": "10 ปี · ทีมเดียว · ทุกแพลตฟอร์ม",
-      "revealLine": "ดูแลธุรกิจของคุณ เหมือนทีมส่วนตัว",
-      "intro": {
-        "eyebrow": "ทำไมต้อง Cotactic",
-        "line": "เราไม่ได้แค่ยิงโฆษณา แต่สร้างยอดขายที่วัดผลได้จริง"
       }
     },
     "about": {

@@ -44,19 +44,9 @@ export type Home = {
     closeLabel: string;
   };
   hero: {
-    /** The giant masked word. Decorative (aria-hidden); always Latin. */
-    maskWord: string;
-    image: Img;
-    kicker: string;
     h1: string;
     sub: string;
     cta: Link;
-    scrollHint: string;
-    /** Caption shown when the photo has opened to full-bleed. */
-    revealEyebrow: string;
-    revealLine: string;
-    /** Intro shown on the full-bleed gold fill before it contracts into the wordmark. */
-    intro: { eyebrow: string; line: string };
   };
   about: {
     eyebrow: string;
