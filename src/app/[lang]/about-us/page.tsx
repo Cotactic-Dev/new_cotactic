@@ -35,7 +35,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about-us"
         <AboutHero t={t.hero} />
         <Intro t={t.intro} />
         <Beliefs t={t.beliefs} />
-        <Why t={t.why} gallery={t.gallery} />
+        <Why t={t.why} />
         <Gallery t={t.gallery} />
         <Team t={t.team} />
         <Focus t={t.focus} services={home.nav.servicesMenu.items.map((i) => home.platforms.services[i].title)} logos={home.clients.logos} />
