@@ -13,7 +13,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 
 /**
  * Floating contact (shows after the first screen, hides over #contact). Trigger: gold pill with a
- * pulsing ring and a chat icon that nudges every few seconds; label shows from sm. Open: a navy card
+ * chat icon that nudges every few seconds; label shows from sm. Open: a navy card
  * springs out of the corner with LINE and phone rows staggering in.
  */
 export function ContactMenu({ t, locale }: SectionProps<"floating">) {
@@ -104,8 +104,6 @@ export function ContactMenu({ t, locale }: SectionProps<"floating">) {
           onClick={() => setOpen(!open)}
           className="relative isolate flex h-14 cursor-pointer items-center gap-2.5 rounded-full bg-[linear-gradient(90deg,#FED312_0%,#FFB010_100%)] px-1.5 text-ink shadow-[0_14px_30px_-10px_rgb(254_211_18/.7)] transition-transform duration-300 hover:-translate-y-0.5 sm:pl-5"
         >
-          {/* Pulsing ring while closed. */}
-          {!open && !reduce && <span aria-hidden className="absolute inset-0 -z-10 animate-ping rounded-full bg-gold/35 [animation-duration:2.4s]" />}
           <span className="hidden text-[0.9375rem] font-semibold sm:inline">{t.label}</span>
           {/* Outer span nudges the icon every few seconds while closed; inner swap spins chat ↔ X. */}
           <motion.span
