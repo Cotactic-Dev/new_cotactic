@@ -45,8 +45,7 @@ function TileColumn({ images, duration, reverse }: { images: Img[]; duration: nu
 export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: Img[] }) {
   const columns = [0, 1, 2].map((c) => images.filter((_, i) => i % 3 === c));
   return (
-    <section aria-labelledby="services-title" className="relative isolate overflow-hidden bg-navy text-white lg:min-h-[92svh]">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(255_255_255/.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_30%_40%,#000_10%,transparent_65%)]" />
+    <section aria-labelledby="services-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#041936_0%,#163E71_100%)] text-white lg:min-h-[92svh]">
 
       {/* Tile wall: tilted and faded on every edge (left fade lets the first column slip softly under
           the copy); sits behind the copy, dimmed, on small screens. */}
