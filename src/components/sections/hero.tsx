@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/shared/button-link";
 import { Section } from "@/components/shared/section";
 import { tunnelImages } from "@/content/assets";
 import type { SectionProps } from "@/content/types";
-import { PhotoScene } from "./hero/photo-scene";
+import { BrandScene } from "./hero/brand-scene";
 import { ReviewTunnel } from "./hero/review-tunnel";
 
 export function Hero({ t, locale }: SectionProps<"hero">) {
@@ -35,24 +35,13 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
         </div>
       </div>
 
-      {/* Brand reveal: a solid gold→white fill contracts into the COTACTIC wordmark (no photo). */}
-      <PhotoScene
+      {/* Brand scene: a gold card grows to full screen, the intro lights up word by word, then the closing line. */}
+      <BrandScene
         kicker={t.kicker}
-        photo={<div className="size-full bg-[linear-gradient(115deg,var(--gold)_0%,var(--gold)_35%,var(--paper)_100%)]" />}
-        reveal={
-          <div className="container-page">
-            <p className="eyebrow text-white/85">{t.revealEyebrow}</p>
-            <p className="mt-3 max-w-[24ch] font-display text-[clamp(2rem,4.5vw,5rem)] leading-tight text-balance">
-              {t.revealLine}
-            </p>
-          </div>
-        }
-      >
-        <p className="eyebrow text-current/70">{t.intro.eyebrow}</p>
-        <p className="mx-auto mt-5 max-w-[20ch] font-display text-[clamp(2.25rem,5vw,4.75rem)] leading-[1.15] text-balance">
-          {t.intro.line}
-        </p>
-      </PhotoScene>
+        intro={{ eyebrow: t.intro.eyebrow, line: t.intro.line }}
+        reveal={{ eyebrow: t.revealEyebrow, line: t.revealLine }}
+        locale={locale}
+      />
     </Section>
   );
 }
