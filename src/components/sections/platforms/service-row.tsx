@@ -5,8 +5,9 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
 /**
- * Service groups as a stack of sticky cards (lg+, motion allowed): each card rises from below tilted back
- * (rotateX → it reads as a trapezoid), flattens as it lands, and covers the one before, which shrinks and dims.
+ * Service groups as a stack of sticky cards (lg+, motion allowed): each card sticks at the top and the next one
+ * slides up flat over it. While being covered, the stuck card sinks back: it shrinks to 0.92, tilts away
+ * (rotateX 0 → 6deg around its top edge), rounds its corners (0 → 24px) and dims under a navy veil.
  *
  * Sticky elements report their stuck position, so progress is computed from the list's own (non-sticky) top
  * plus each card's slot: slot k lands when the page has scrolled k × (card height + gap) past the list top.
@@ -83,31 +84,28 @@ function useLanding(k: number) {
 
 export function ServiceRow({ index, children }: { index: number; children: ReactNode }) {
   const stack = useContext(StackContext)!;
-  const landing = useLanding(index);
   const covered = useLanding(index + 1);
 
-  const rotateX = useTransform(landing, [0, 1], [32, 0]);
-  const y = useTransform(landing, [0, 1], [80, 0]);
   const scale = useTransform(covered, [0, 1], [1, 0.92]);
-  const shade = useTransform(covered, [0, 1], [0, 0.35]);
+  const rotateX = useTransform(covered, [0, 1], [0, 6]);
+  const borderRadius = useTransform(covered, [0, 1], [0, 24]);
+  const shade = useTransform(covered, [0, 1], [0, 0.5]);
 
   return (
     <li
       className="lg:sticky lg:top-0 lg:h-svh"
-      style={{ zIndex: index + 1, perspective: stack.on ? 1600 : undefined }}
+      style={{ zIndex: index + 1, perspective: stack.on ? 1200 : undefined }}
     >
-      <motion.div style={stack.on ? { scale, transformOrigin: "50% 0%" } : undefined} className="h-full">
-        <motion.div
-          style={stack.on ? { rotateX, y, transformOrigin: "50% 100%" } : undefined}
-          // Light panels (paper) on desktop: dark text, and the sweep heading switches to ink.
-          className="relative h-full lg:overflow-hidden lg:bg-paper lg:[--sweep-heading:var(--ink)]"
-        >
+      <motion.div
+        style={stack.on ? { scale, rotateX, borderRadius, transformOrigin: "50% 0%" } : undefined}
+        // Light panels (paper) on desktop: dark text, and the sweep heading switches to ink.
+        className="relative h-full will-change-transform lg:overflow-hidden lg:bg-paper lg:[--sweep-heading:var(--ink)]"
+      >
           {/* Full-bleed panel, content in the page container, clear of the fixed nav. */}
           <div className="grid h-full items-center gap-9 lg:mx-auto lg:max-w-[82.5rem] lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-24 lg:pb-10">
             {children}
           </div>
           {stack.on && <motion.div aria-hidden style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-navy" />}
-        </motion.div>
       </motion.div>
     </li>
   );
