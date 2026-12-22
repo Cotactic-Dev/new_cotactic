@@ -83,11 +83,6 @@ export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: I
             <a href="#list-title" className="btn-ghost">{t.browse}</a>
           </div>
         </Reveal>
-        <Reveal delay={0.32}>
-          <p className="mt-10 flex items-center gap-3 text-sm text-fog">
-            <span className="h-px w-10 bg-gold" />{t.count}
-          </p>
-        </Reveal>
       </div>
     </section>
   );
