@@ -85,11 +85,11 @@ export function Beliefs({ t }: { t: About["beliefs"] }) {
 /** White card with a mascot illustration (transparent PNG) on a mist well with a soft gold glow. */
 function ArtCard({ title, body, art }: { title: string; body: string; art: Omit<Img, "alt"> }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-white p-7 text-ink">
+    <article className="flex h-full flex-col overflow-hidden rounded-xl bg-white p-7 text-ink">
       <h3 className="text-2xl leading-snug font-semibold">{title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-ink/70">{body}</p>
       <div className="relative mt-auto aspect-4/3 overflow-hidden rounded-lg bg-mist bg-[radial-gradient(circle_at_70%_30%,rgb(254_211_18/.28),transparent_60%)]">
-        <Image {...art} alt="" sizes="(min-width: 1024px) 22vw, 90vw" className="absolute inset-0 size-full object-contain p-5 transition-transform duration-700 ease-[var(--ease-expo)] group-hover:-translate-y-1 group-hover:scale-[1.04]" />
+        <Image {...art} alt="" sizes="(min-width: 1024px) 22vw, 90vw" className="absolute inset-0 size-full object-contain p-5" />
       </div>
     </article>
   );
