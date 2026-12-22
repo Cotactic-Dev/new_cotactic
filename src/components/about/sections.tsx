@@ -16,7 +16,7 @@ import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 const ease = [0.16, 1, 0.3, 1] as const;
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Page hero: team photo under a navy wash, slow settle + scroll parallax; gold box wipes in behind its word. */
+/** Page hero: navy→blue gradient with the faint Cotactic C mark (as on the live site), slow settle + scroll parallax; gold box wipes in behind its word. */
 export function AboutHero({ t }: { t: About["hero"] }) {
   const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLElement>(null);
@@ -24,19 +24,17 @@ export function AboutHero({ t }: { t: About["hero"] }) {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
 
   return (
-    <section ref={ref} aria-labelledby="about-title" className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-navy text-white">
-      <motion.div className="absolute inset-0 -z-10" style={{ y }}>
+    <section ref={ref} aria-labelledby="about-title" className="relative isolate flex min-h-[78svh] items-end overflow-hidden bg-[linear-gradient(180deg,#041936_13%,#163E71_100%)] text-white">
+      <motion.div aria-hidden className="absolute inset-0 -z-10 flex items-center justify-center lg:justify-end lg:pr-[6vw]" style={{ y }}>
         <motion.div
-          className="absolute inset-0"
-          initial={reduce ? false : { scale: 1.12 }}
-          animate={{ scale: 1 }}
+          className="w-[min(90vw,40rem)] lg:w-[min(46vw,44rem)]"
+          initial={reduce ? false : { scale: 1.15, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 2.4, ease }}
         >
-          <Image {...photos.villa} alt="" priority sizes="100vw" className="size-full object-cover" />
+          <Image src="/images/brand/about-hero-bg.webp" width={642} height={586} alt="" priority sizes="(min-width: 1024px) 46vw, 90vw" className="h-auto w-full" />
         </motion.div>
       </motion.div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_25_54/.92)_0%,rgb(4_25_54/.7)_45%,rgb(4_25_54/.35)_100%)]" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/2 bg-linear-to-t from-navy to-transparent" />
 
       <div className="container-page pt-40 pb-16 lg:pb-24">
         <h1 id="about-title" className="font-display text-[clamp(2.5rem,7vw,6.5rem)] leading-[1.05] uppercase">
