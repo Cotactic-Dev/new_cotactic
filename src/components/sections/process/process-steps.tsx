@@ -48,7 +48,18 @@ function PinnedSteps({ children, steps, locale }: Props) {
         <div className="relative col-span-4 pr-10">
           {children}
           <p aria-hidden className="mt-10 font-display text-3xl text-stone tabular-nums">
-            <span className="text-5xl text-navy">{number(index + 1)}</span> / {number(steps.length)}
+            <span className="inline-block overflow-hidden align-bottom text-5xl text-navy">
+              <motion.span
+                key={index}
+                className="inline-block"
+                initial={{ y: "100%", opacity: 0 }}
+                animate={{ y: "0%", opacity: 1 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {number(index + 1)}
+              </motion.span>
+            </span>{" "}
+            / {number(steps.length)}
           </p>
           <div aria-hidden className="absolute inset-y-0 right-0 w-px bg-line">
             <motion.div className="h-full origin-top bg-gold" style={{ scaleY: scrollYProgress }} />
@@ -62,8 +73,10 @@ function PinnedSteps({ children, steps, locale }: Props) {
             {steps.map((step, i) => (
               <li
                 key={step.latin}
-                className="col-start-1 row-start-1 data-[inactive=true]:pointer-events-none data-[inactive=true]:opacity-0 data-[inactive=true]:select-none"
+                // Crossfade: the old copy leaves quickly, the new one rises in just after.
+                className="col-start-1 row-start-1 transition-[opacity,translate] delay-150 duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] data-[inactive=true]:pointer-events-none data-[inactive=true]:opacity-0 data-[inactive=true]:delay-0 data-[inactive=true]:duration-200 data-[inactive=true]:select-none data-[pos=after]:translate-y-4 data-[pos=before]:-translate-y-4"
                 data-inactive={i !== index}
+                data-pos={i < index ? "before" : i > index ? "after" : undefined}
               >
                 {locale === "th" && <span className="sr-only" lang="en">{step.latin}</span>}
                 <StepCopy step={step} />
