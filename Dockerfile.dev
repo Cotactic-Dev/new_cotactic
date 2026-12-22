@@ -11,8 +11,12 @@ RUN mkdir -p node_modules .next && chown -R node:node /app
 USER node
 
 COPY --chown=node:node package.json package-lock.json ./
-RUN npm ci
+RUN npm ci && sha256sum package-lock.json > node_modules/.lock-hash
 
 EXPOSE 3000
 
-CMD ["npm", "run", "dev", "--", "--hostname", "0.0.0.0", "--port", "3000"]
+# Self-healing deps: node_modules lives in a volume seeded from this image, so a lockfile that
+# changed after the image was built (e.g. a new package) would be missing. On every start,
+# compare the lockfile hash with the one node_modules was installed from and run `npm ci` if
+# they differ. No manual `npm install` or image rebuild needed after dependency changes.
+CMD ["sh", "-c", "sha256sum -c --status node_modules/.lock-hash 2>/dev/null || { echo 'package-lock.json changed: npm ci'; npm ci && sha256sum package-lock.json > node_modules/.lock-hash; }; exec npm run dev -- --hostname 0.0.0.0 --port 3000"]

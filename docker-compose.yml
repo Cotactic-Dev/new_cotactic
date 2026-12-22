@@ -5,8 +5,9 @@
 #   docker compose down           stop
 #
 # Editing files under src/, public/, messages/ … reloads instantly — no rebuild.
-# Rebuild only after changing package.json / package-lock.json:
-#   docker compose up -d --build --renew-anon-volumes
+# After changing package.json / package-lock.json nothing is needed: on start the container
+# notices the new lockfile and runs `npm ci` itself (see Dockerfile.dev). `docker compose restart web`
+# picks it up. Rebuilding (`docker compose build web`) just makes later fresh starts faster.
 name: cotactic-home
 services:
   web:
