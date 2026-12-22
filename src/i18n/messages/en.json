@@ -791,6 +791,7 @@
     },
     "floating": {
       "label": "Contact",
+      "title": "Talk to the Cotactic team",
       "phone": "Call",
       "line": "LINE"
     }

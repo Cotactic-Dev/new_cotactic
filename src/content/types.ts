@@ -159,7 +159,7 @@ export type Home = {
     copyright: string;
     legal: Link[];
   };
-  floating: { label: string; phone: string; line: string };
+  floating: { label: string; phone: string; line: string; title: string };
 };
 
 export type PlatformKey = "facebook" | "instagram" | "google" | "youtube" | "tiktok" | "line" | "linkedin" | "x";
