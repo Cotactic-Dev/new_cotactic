@@ -72,9 +72,10 @@ function Slide({ item, position, index, active, outline, compact, objectiveLabel
   ]);
 
   return (
-    <article className={cn("rounded-xl border border-line-dark bg-navy", styles.slide)}>
+    <article className={cn("relative isolate overflow-hidden rounded-xl bg-paper text-ink shadow-[0_40px_100px_-40px_rgb(0_0_0/.6)]", styles.slide)}>
+      <div aria-hidden className="pointer-events-none absolute -top-1/3 -right-[15%] -z-10 size-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(254_211_18/.22),transparent)]" />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-        <Image {...logo} alt={logo.alt} sizes="72px" className="size-16 shrink-0 rounded-lg bg-paper object-contain sm:size-18" />
+        <Image {...logo} alt={logo.alt} sizes="72px" className="size-16 shrink-0 rounded-full object-contain shadow-[0_0_0_1px_var(--line),0_8px_20px_-8px_rgb(4_25_54/.3)] sm:size-18" />
         <h3 className="relative w-fit text-[clamp(1.625rem,7vw,7.5rem)] uppercase sm:text-[min(5vw,11svh)]">
           <span className={outline ? "text-outline" : undefined}>{brand}</span>
           {outline && <motion.span aria-hidden className="absolute inset-0" style={{ clipPath }}>{brand}</motion.span>}
@@ -82,8 +83,8 @@ function Slide({ item, position, index, active, outline, compact, objectiveLabel
       </div>
       <dl className="flex flex-wrap gap-3">
         {[[objectiveLabel, objective], [channelLabel, channels]].map(([label, value]) => (
-          <div key={label} className="flex flex-wrap items-baseline gap-x-3 rounded-xl border border-line-dark px-4 py-2">
-            <dt className="text-sm text-fog">{label}</dt>
+          <div key={label} className="flex flex-wrap items-baseline gap-x-3 rounded-lg bg-mist px-4 py-2">
+            <dt className="text-sm text-stone">{label}</dt>
             <dd className="font-medium">{value}</dd>
           </div>
         ))}
@@ -96,7 +97,7 @@ function Slide({ item, position, index, active, outline, compact, objectiveLabel
             compact && i === 0 && "col-span-2",
             compact && i === metrics.length - 1 && metrics.length % 2 === 0 && "col-span-2",
             metrics.length === 4 ? "lg:text-[min(5vw,10svh)]" : "lg:text-[min(7vw,13svh)]",
-            i === 0 ? "bg-gold text-ink" : "border border-line-dark",
+            i === 0 ? "bg-gold text-ink" : "bg-navy text-white",
             metrics.length === 3 && i === 0 && "sm:col-span-2 lg:col-span-1",
           )}>
             <Figure metric={metric} active={active} gold={i === 0} />
