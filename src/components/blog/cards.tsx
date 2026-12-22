@@ -78,31 +78,40 @@ export function PostCard({ post, t }: { post: PostSummary; t: BlogCopy }) {
 export function FeaturedPost({ post, t }: { post: PostSummary; t: BlogCopy }) {
   return (
     <Link href={post.href} className="group block rounded-3xl outline-offset-4">
-      <Cover post={post} sizes="(min-width: 1024px) 760px, 92vw" chip={false} className="rounded-3xl" />
+      <Cover post={post} sizes="(min-width: 1024px) 540px, 92vw" chip={false} className="rounded-3xl" />
       <div className="mt-6 px-1">
         <PostMeta post={post} t={t} />
-        <h3 className="mt-4 font-sans text-[clamp(1.5rem,2.6vw,2.375rem)] leading-tight font-semibold normal-case text-ink">
+        <h3 className="mt-4 font-sans text-[clamp(1.5rem,2.1vw,2rem)] leading-tight font-semibold normal-case text-ink">
           <span className={underline}>{post.title}</span>
         </h3>
-        <p className="mt-4 line-clamp-3 max-w-[62ch] leading-relaxed text-stone">{post.excerpt}</p>
-        <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-navy">
-          {t.read}
-          <ArrowUpRight aria-hidden className="size-4 transition-transform duration-500 ease-[var(--ease-expo)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-        </span>
+        <p className="mt-3 line-clamp-2 max-w-[62ch] leading-relaxed text-stone">{post.excerpt}</p>
       </div>
     </Link>
   );
 }
 
-/** Side story next to the lead: cover (chip on it), date line, title; no excerpt so two stack to the lead's height. */
-export function SidePost({ post, t }: { post: PostSummary; t: BlogCopy }) {
+/** Dense news-style card: cover, title, then date · category. `small` for the tiles beside the lead. */
+export function CompactPost({ post, small = false }: { post: PostSummary; small?: boolean }) {
   return (
-    <Link href={post.href} className="group block rounded-2xl outline-offset-4">
-      <Cover post={post} sizes="(min-width: 1024px) 500px, (min-width: 640px) 46vw, 92vw" />
-      <p className="mt-4 flex flex-wrap items-center gap-x-2 px-1 text-xs text-stone"><DateLine post={post} t={t} /></p>
-      <h3 className="mt-2 line-clamp-2 px-1 font-sans text-lg leading-snug font-semibold normal-case text-ink">
+    <Link href={post.href} className="group flex h-full flex-col rounded-xl outline-offset-4">
+      <Cover
+        post={post}
+        chip={false}
+        sizes={small ? "(min-width: 1024px) 260px, (min-width: 640px) 30vw, 46vw" : "(min-width: 1320px) 300px, (min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw"}
+        className={small ? "rounded-xl [&>span:last-child]:size-8" : "rounded-xl"}
+      />
+      <h3 className={cn("mt-3 font-sans leading-snug font-semibold normal-case text-ink", small ? "line-clamp-3 text-sm" : "line-clamp-2 text-base lg:text-[1.0625rem]")}>
         <span className={underline}>{post.title}</span>
       </h3>
+      <p className="mt-auto flex flex-wrap items-center gap-x-2 pt-2.5 text-xs text-stone">
+        <time dateTime={post.date}>{post.dateLabel}</time>
+        {post.category && (
+          <>
+            <span aria-hidden>·</span>
+            <span className="font-medium text-navy">{post.category.name}</span>
+          </>
+        )}
+      </p>
     </Link>
   );
 }

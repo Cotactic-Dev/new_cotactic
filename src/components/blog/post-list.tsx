@@ -7,14 +7,14 @@ import type { BlogCopy } from "@/content/types";
 import type { PostSummary } from "@/lib/blog-format";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
-import { FeaturedPost, PostCard, SidePost } from "./cards";
+import { CompactPost, FeaturedPost } from "./cards";
 
-const PER_PAGE = 9; // 1 lead + 2 side stories + 6 cards
-const SIDE = 2;
+const PER_PAGE = 15; // 1 lead + 6 tiles beside it + 8 cards (2 rows of 4)
+const SIDE = 6;
 
 /**
  * Filter by category and page through the list in place (no navigation, like the old site's AJAX filter).
- * Every page opens magazine-style: its first article as the lead story, the next two stacked beside it.
+ * Every page opens magazine-style: its first article as the lead story, the next six as a 3×2 tile grid beside it (news-portal density), then rows of four.
  */
 export function PostList({ posts, categories, t, initial = "" }: { posts: PostSummary[]; categories: { slug: string; name: string }[]; t: BlogCopy; initial?: string }) {
   const [filter, setFilter] = useState(initial);
@@ -44,7 +44,8 @@ export function PostList({ posts, categories, t, initial = "" }: { posts: PostSu
   return (
     <div ref={top} className="scroll-mt-28">
       <div className="mb-8 flex items-end justify-between gap-6 lg:mb-10">
-        <h2 className="font-sans text-[clamp(1.75rem,3.4vw,3rem)] leading-tight font-semibold normal-case text-ink">{t.latest}</h2>
+        {/* Section title with a short gold bar under it. */}
+        <h2 className="relative pb-3 font-sans text-[clamp(1.75rem,3.4vw,3rem)] leading-tight font-semibold normal-case text-ink after:absolute after:bottom-0 after:left-0 after:h-1 after:w-14 after:rounded-full after:bg-gold">{t.latest}</h2>
         <span className="shrink-0 pb-1.5 text-sm text-stone tabular-nums">{t.count.replace("{n}", String(shown.length))}</span>
       </div>
       <div role="group" aria-label={t.hero.eyebrow} className="mb-12 flex flex-wrap items-center gap-2 border-b border-line pb-6 lg:mb-14">
@@ -78,12 +79,12 @@ export function PostList({ posts, categories, t, initial = "" }: { posts: PostSu
         >
           {first ? (
             <>
-              <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-                <div className={side.length ? "lg:col-span-7" : "lg:col-span-12"}>
+              <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+                <div className={side.length ? "lg:col-span-5" : "lg:col-span-12"}>
                   <FeaturedPost post={first} t={t} />
                 </div>
                 {side.length > 0 && (
-                  <ul className="grid content-start gap-x-6 gap-y-10 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1 lg:gap-y-8">
+                  <ul className="grid grid-cols-2 content-start gap-x-4 gap-y-7 sm:grid-cols-3 lg:col-span-7">
                     {side.map((post, i) => (
                       <motion.li
                         key={post.id}
@@ -91,14 +92,14 @@ export function PostList({ posts, categories, t, initial = "" }: { posts: PostSu
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.08 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
                       >
-                        <SidePost post={post} t={t} />
+                        <CompactPost post={post} small />
                       </motion.li>
                     ))}
                   </ul>
                 )}
               </div>
               {rest.length > 0 && (
-                <ul className="mt-16 grid gap-x-6 gap-y-12 border-t border-line pt-14 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:pt-16">
+                <ul className="mt-14 grid gap-x-5 gap-y-10 border-t border-line pt-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:pt-14">
                   {rest.map((post, i) => (
                     <motion.li
                       key={post.id}
@@ -106,7 +107,7 @@ export function PostList({ posts, categories, t, initial = "" }: { posts: PostSu
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.5, delay: 0.05 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
                     >
-                      <PostCard post={post} t={t} />
+                      <CompactPost post={post} />
                     </motion.li>
                   ))}
                 </ul>
