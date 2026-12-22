@@ -176,29 +176,79 @@ export function Why({ t, gallery }: { t: About["why"]; gallery: About["gallery"]
   );
 }
 
-/** Team photos: two rows drifting in opposite directions as the section scrolls by. */
+type GalleryTile = { photo: Omit<Img, "alt">; alt: string; ratio: string; focus?: string };
+
+/**
+ * One masonry column: COPIES stacked copies of its tiles, each sliding up by its own height
+ * (marquee-vertical, gap 0; tiles use pb so the seam is exact). Hovering the gallery pauses it.
+ */
+function GalleryColumn({ tiles, duration, reverse, reduce }: { tiles: GalleryTile[]; duration: number; reverse?: boolean; reduce: boolean }) {
+  const copies = reduce ? 1 : 2;
+  return (
+    <div className="flex flex-col" style={{ "--duration": `${duration}s`, "--gap": "0px" } as CSSProperties}>
+      {Array.from({ length: copies }, (_, copy) => (
+        <ul
+          key={copy}
+          aria-hidden={copy > 0 || undefined}
+          className={reduce ? undefined : `shrink-0 animate-marquee-vertical group-hover/gallery:[animation-play-state:paused] ${reverse ? "[animation-direction:reverse]" : ""}`}
+        >
+          {tiles.map((tile, i) => (
+            <li key={i} className="pb-3 sm:pb-4">
+              <figure className="group/tile relative overflow-hidden rounded-xl bg-mist" style={{ aspectRatio: tile.ratio }}>
+                <Image
+                  {...tile.photo}
+                  alt={copy > 0 ? "" : tile.alt}
+                  sizes="(min-width: 1024px) 30vw, 50vw"
+                  className="size-full object-cover transition-transform duration-700 ease-out group-hover/tile:scale-105"
+                  style={{ objectPosition: tile.focus ?? "center" }}
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy/75 to-transparent px-3 pt-10 pb-2.5 text-xs font-medium text-white sm:px-4 sm:pb-3 sm:text-sm">
+                  {tile.alt}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
+/**
+ * Team photos as a masonry carousel: three columns (two on phones) of mixed-ratio tiles drifting
+ * vertically at different speeds, the middle one the other way; edges fade, hover pauses.
+ * Reduced motion: a still masonry.
+ */
 export function Gallery({ t }: { t: About["gallery"] }) {
   const reduce = usePrefersReducedMotion();
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const left = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["4%", "-8%"]);
-  const right = useTransform(scrollYProgress, [0, 1], reduce ? ["0%", "0%"] : ["-8%", "4%"]);
-  const rows = [
-    { x: left, items: [[photos.villa, t.villa], [photos.office, t.office]] as const },
-    { x: right, items: [[photos.kitchen, t.kitchen], [photos.beach, t.beach]] as const },
+  const p = {
+    villa: { photo: photos.villa, alt: t.villa },
+    beach: { photo: photos.beach, alt: t.beach },
+    office: { photo: photos.office, alt: t.office },
+    kitchen: { photo: photos.kitchen, alt: t.kitchen },
+  };
+  // Same four photos, different crops and order per column so neighbours never match.
+  const columns: { tiles: GalleryTile[]; duration: number; reverse?: boolean; className?: string }[] = [
+    { duration: 46, tiles: [
+      { ...p.villa, ratio: "4/5" }, { ...p.office, ratio: "4/3" }, { ...p.beach, ratio: "1/1", focus: "60% center" }, { ...p.kitchen, ratio: "3/4" },
+    ] },
+    { duration: 58, reverse: true, tiles: [
+      { ...p.kitchen, ratio: "4/3" }, { ...p.beach, ratio: "3/4", focus: "35% center" }, { ...p.villa, ratio: "1/1" }, { ...p.office, ratio: "4/5" },
+    ] },
+    { duration: 50, className: "hidden lg:block", tiles: [
+      { ...p.office, ratio: "1/1" }, { ...p.villa, ratio: "3/4", focus: "70% center" }, { ...p.kitchen, ratio: "4/5" }, { ...p.beach, ratio: "4/3" },
+    ] },
   ];
 
   return (
-    <section ref={ref} aria-label={t.villa} className="overflow-hidden bg-paper pb-24 lg:pb-32">
-      <div className="flex flex-col gap-4">
-        {rows.map((row, r) => (
-          <motion.div key={r} style={{ x: row.x }} className="flex gap-4 px-[4vw]">
-            {row.items.map(([photo, alt], i) => (
-              <div key={photo.src} className={`relative aspect-16/10 shrink-0 overflow-hidden rounded-xl ${(r + i) % 2 ? "w-[42vw]" : "w-[54vw]"}`}>
-                <Image {...photo} alt={alt} sizes="55vw" className="size-full object-cover" />
-              </div>
-            ))}
-          </motion.div>
+    <section aria-label={t.villa} className="bg-paper pb-24 lg:pb-32">
+      <div
+        className={`group/gallery container-page grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 ${reduce ? "" : "h-[80svh] min-h-[32rem] overflow-hidden mask-[linear-gradient(transparent,#000_12%,#000_88%,transparent)] lg:h-[92svh]"}`}
+      >
+        {columns.map((col, c) => (
+          <div key={c} className={col.className}>
+            <GalleryColumn tiles={col.tiles} duration={col.duration} reverse={col.reverse} reduce={reduce} />
+          </div>
         ))}
       </div>
     </section>
