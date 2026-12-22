@@ -1,14 +1,110 @@
 "use client";
 
-import { motion, useInView } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 
-/** One service group: plain grid row. Its pieces fade in up on their own (Reveal in platforms.tsx). */
-export function ServiceRow({ children }: { index?: number; children: ReactNode }) {
+/**
+ * Service groups as a stack of sticky cards (lg+, motion allowed): each card rises from below tilted back
+ * (rotateX → it reads as a trapezoid), flattens as it lands, and covers the one before, which shrinks and dims.
+ *
+ * Sticky elements report their stuck position, so progress is computed from the list's own (non-sticky) top
+ * plus each card's slot: slot k lands when the page has scrolled k × (card height + gap) past the list top.
+ */
+type Stack = { scrollY: MotionValue<number>; metrics: { current: { top: number; step: number; vh: number; stick: number } }; on: boolean };
+
+const StackContext = createContext<Stack | null>(null);
+
+const STICK_REM = 6; // sticky top (rem), keep in sync with lg:top-24
+
+function useDesktop() {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 64rem)");
+    const update = () => setOn(query.matches);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return on;
+}
+
+export function ServiceStack({ children }: { children: ReactNode }) {
+  const list = useRef<HTMLOListElement>(null);
+  const metrics = useRef({ top: 0, step: 1, vh: 1, stick: 96 });
+  const { scrollY } = useScroll();
+  const desktop = useDesktop();
+  const reduced = usePrefersReducedMotion();
+  const on = desktop && !reduced;
+
+  useEffect(() => {
+    const el = list.current;
+    if (!el) return;
+    const measure = () => {
+      const first = el.firstElementChild as HTMLElement | null;
+      if (!first) return;
+      const gap = parseFloat(getComputedStyle(first).marginBottom) || 0;
+      const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      metrics.current = {
+        top: el.getBoundingClientRect().top + window.scrollY,
+        step: first.offsetHeight + gap,
+        vh: window.innerHeight,
+        stick: STICK_REM * rem,
+      };
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(el);
+    window.addEventListener("resize", measure);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
   return (
-    <li className="grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
-      {children}
+    <StackContext.Provider value={{ scrollY, metrics, on }}>
+      <ol ref={list} className="mt-16 space-y-24 lg:mt-24 lg:space-y-0">
+        {children}
+      </ol>
+    </StackContext.Provider>
+  );
+}
+
+/** 0 while card `k` is still below the viewport, 1 once it has landed at the sticky top. */
+function useLanding(k: number) {
+  const stack = useContext(StackContext)!;
+  return useTransform(stack.scrollY, (y) => {
+    const { top, step, vh, stick } = stack.metrics.current;
+    const screenTop = top + k * step - y;
+    return Math.min(1, Math.max(0, (vh - screenTop) / (vh - stick)));
+  });
+}
+
+export function ServiceRow({ index, children }: { index: number; children: ReactNode }) {
+  const stack = useContext(StackContext)!;
+  const landing = useLanding(index);
+  const covered = useLanding(index + 1);
+
+  const rotateX = useTransform(landing, [0, 1], [32, 0]);
+  const y = useTransform(landing, [0, 1], [80, 0]);
+  const scale = useTransform(covered, [0, 1], [1, 0.9]);
+  const shade = useTransform(covered, [0, 1], [0, 0.55]);
+
+  return (
+    <li
+      className="lg:sticky lg:top-24 lg:mb-[14svh] lg:h-[min(38rem,calc(100svh-8rem))] lg:last:mb-0"
+      style={{ zIndex: index + 1, perspective: stack.on ? 1400 : undefined }}
+    >
+      <motion.div style={stack.on ? { scale, transformOrigin: "50% 0%" } : undefined} className="h-full">
+      <motion.div
+        style={stack.on ? { rotateX, y, transformOrigin: "50% 100%" } : undefined}
+        className="relative grid h-full items-center gap-9 lg:grid-cols-2 lg:gap-16 lg:overflow-hidden lg:rounded-xl lg:bg-[linear-gradient(160deg,var(--navy-2),var(--navy))] lg:p-12 lg:shadow-[0_-20px_60px_rgb(0_0_0/.35),inset_0_0_0_1px_var(--line-dark)]"
+      >
+        {children}
+        {stack.on && <motion.div aria-hidden style={{ opacity: shade }} className="pointer-events-none absolute inset-0 bg-navy" />}
+      </motion.div>
+      </motion.div>
     </li>
   );
 }

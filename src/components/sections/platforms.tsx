@@ -4,7 +4,7 @@ import { Section } from "@/components/shared/section";
 import type { SectionProps } from "@/content/types";
 import { splitWords } from "@/lib/split-text";
 import { ServicePanel, serviceLink } from "./platforms/service-panel";
-import { HeadingUnderline, ServiceRow } from "./platforms/service-row";
+import { HeadingUnderline, ServiceRow, ServiceStack } from "./platforms/service-row";
 import { SweepHeading } from "./platforms/sweep-heading";
 import { Reveal } from "@/components/shared/reveal";
 
@@ -31,7 +31,7 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
         <Reveal delay={0.16}><p className="mx-auto mt-8 max-w-[60ch] text-sm text-balance text-fog lg:text-base">{t.quote}</p></Reveal>
       </header>
 
-      <ol className="mt-16 space-y-24 lg:mt-24 lg:space-y-32">
+      <ServiceStack>
         {t.groups.map(({ lead, rest, blurb, services }, index) => {
           const items = services.map((id) => t.services[id]);
           return (
@@ -58,7 +58,7 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
             </ServiceRow>
           );
         })}
-      </ol>
+      </ServiceStack>
 
       <Reveal className="mt-16 text-center lg:mt-24">
         <ButtonLink variant="ghost" href={t.servicesCta.href}>{t.servicesCta.label}</ButtonLink>
