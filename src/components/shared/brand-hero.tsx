@@ -24,7 +24,7 @@ type Props = {
 
 /**
  * Subpage hero (about, blog). With `photo`: full-screen photo under a navy wash (dark at the bottom
- * left where the copy sits). Without: a shorter navy→blue gradient with the faint Cotactic C mark
+ * left where the copy sits) that slowly zooms in and back out. Without: a shorter navy→blue gradient with the faint Cotactic C mark
  * (as on the live site). The background settles in and drifts on scroll; a gold box wipes in behind
  * the middle word.
  */
@@ -41,9 +41,9 @@ export function BrandHero({ id, lead, box, tail, plain, eyebrow, children, photo
           <motion.div className="absolute inset-0 -z-10" style={{ y }}>
             <motion.div
               className="absolute inset-0"
-              initial={reduce ? false : { scale: 1.1 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 2.4, ease }}
+              // Ken Burns: slow zoom in, then back out, forever (still with reduced motion).
+              animate={reduce ? undefined : { scale: [1, 1.14] }}
+              transition={{ duration: 12, ease: "easeInOut", repeat: Infinity, repeatType: "mirror" }}
             >
               <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} priority sizes="100vw" className="size-full object-cover object-[50%_30%]" />
             </motion.div>
