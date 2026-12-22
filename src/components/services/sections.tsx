@@ -68,12 +68,12 @@ export function ServicesHero({ t, images }: { t: ServicesPage["hero"]; images: I
       <div className="container-page flex min-h-[inherit] flex-col justify-center pt-40 pb-24 lg:pt-36">
         <Reveal><p className="eyebrow mb-5">{t.eyebrow}</p></Reveal>
         <Reveal delay={0.08}>
-          <h1 id="services-title" className="max-w-[12ch] font-display text-[clamp(2.75rem,7.2vw,7rem)] leading-[0.98] uppercase">
+          <h1 id="services-title" className="max-w-[12ch] font-display text-[clamp(2.5rem,7vw,6.5rem)] leading-[1.05] uppercase">
             <LetterDodge text={t.heading} />
           </h1>
         </Reveal>
         <Reveal delay={0.16}>
-          <p className="mt-6 text-[clamp(1.25rem,2.2vw,1.875rem)] text-fog">
+          <p className="mt-7 max-w-2xl text-white/80 lg:text-lg">
             {t.sub[0]} <span className="text-gold">{t.sub[1]}</span>
           </p>
         </Reveal>
