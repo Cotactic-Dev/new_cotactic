@@ -11,6 +11,8 @@ const sans = Anuphan({ variable: "--font-anuphan", subsets: ["thai", "latin"], d
 const display = localFont({ src: "./Cotactic-Font.ttf", variable: "--font-cotactic", display: "swap" });
 
 export const dynamicParams = false;
+// Re-render daily so the years-in-business count (site.founded) rolls over without a deploy.
+export const revalidate = 86400;
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }

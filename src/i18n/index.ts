@@ -1,4 +1,5 @@
 import * as assets from "@/content/assets";
+import { yearsInBusiness } from "@/content/site";
 import type { About, BlogCopy, Home, Img, Locale, ServiceDetail, ServicesPage } from "@/content/types";
 import en from "./messages/en.json";
 import th from "./messages/th.json";
@@ -57,4 +58,22 @@ const messages: Record<Locale, Messages> = {
   en: resolve(fallback(th, en)) as Messages,
 };
 
-export const getMessages = (locale: Locale): Messages => messages[locale];
+/**
+ * Years in business, filled in at render time: "$years" (whole value) → the number, "{years}" inside
+ * any string → the number as text. Pages revalidate daily, so the count rolls over on its own.
+ */
+function fillYears(node: unknown, years: number): unknown {
+  if (node === "$years") return years;
+  if (typeof node === "string") return node.includes("{years}") ? node.replaceAll("{years}", String(years)) : node;
+  if (Array.isArray(node)) return node.map((item) => fillYears(item, years));
+  if (isRecord(node)) return Object.fromEntries(Object.entries(node).map(([key, value]) => [key, fillYears(value, years)]));
+  return node;
+}
+
+const filled = new Map<string, Messages>();
+export const getMessages = (locale: Locale): Messages => {
+  const years = yearsInBusiness();
+  const key = `${locale}:${years}`;
+  if (!filled.has(key)) filled.set(key, fillYears(messages[locale], years) as Messages);
+  return filled.get(key)!;
+};

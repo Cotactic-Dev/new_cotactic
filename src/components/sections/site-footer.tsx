@@ -1,3 +1,4 @@
+import { SocialIcon, type SocialName } from "@/components/shared/social-icon";
 import { site } from "@/content/site";
 import type { Link, SectionProps } from "@/content/types";
 
@@ -68,7 +69,22 @@ export function SiteFooter({ t, locale }: SectionProps<"footer">) {
               </address>
               <ul className="pt-2">
                 <li><FooterLink href={site.phone.href} label={site.phone.display} /></li>
-                {site.social.map((link) => <li key={link.label}><FooterLink {...link} /></li>)}
+              </ul>
+              {/* Social links as round icons, like the footer on cotactic.com. */}
+              <ul className="mt-5 flex flex-wrap gap-2.5">
+                {site.social.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.label}
+                      className="grid size-10 place-items-center rounded-full border border-white/15 text-white transition-colors duration-300 hover:border-gold hover:bg-gold hover:text-navy"
+                    >
+                      <SocialIcon name={link.label as SocialName} className="size-4" />
+                    </a>
+                  </li>
+                ))}
               </ul>
             </Column>
           </div>

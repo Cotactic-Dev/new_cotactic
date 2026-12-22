@@ -87,7 +87,7 @@
           "text": "to large enterprises, public and private."
         }
       ],
-      "badge": "Digital Marketing Agency • Bangkok • 10 years • ",
+      "badge": "Digital Marketing Agency • Bangkok • {years} years • ",
       "paragraphs": [
         "Strategy shaped to your budget, goals and timeline."
       ],
@@ -853,8 +853,8 @@
       },
       "years": {
         "label": "Year of Exp.",
-        "value": 10,
-        "title": "10 years in",
+        "value": "$years",
+        "title": "{years} years in",
         "body": "Growing businesses since 2016, from SMEs to leading brands."
       },
       "clear": {
@@ -895,7 +895,7 @@
           "label": "Core services"
         },
         {
-          "value": "10",
+          "value": "{years}",
           "label": "Years"
         }
       ],
@@ -1050,7 +1050,7 @@
       "body": "We are ready to advise you and solve your online marketing problems, because we know your time is valuable.",
       "stats": [
         {
-          "value": 10,
+          "value": "$years",
           "suffix": "+",
           "label": "Years in Digital Marketing",
           "body": "Planning and running digital marketing for businesses across many industries"

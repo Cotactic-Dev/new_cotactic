@@ -87,7 +87,7 @@
           "text": "ไปจนถึงองค์กรใหญ่ ทั้งภาครัฐและเอกชน"
         }
       ],
-      "badge": "Digital Marketing Agency • Bangkok • 10 ปี • ",
+      "badge": "Digital Marketing Agency • Bangkok • {years} ปี • ",
       "paragraphs": [
         "กลยุทธ์ออกแบบตามงบ เป้าหมาย และกรอบเวลาของแต่ละธุรกิจ"
       ],
@@ -854,8 +854,8 @@
       },
       "years": {
         "label": "Year of Exp.",
-        "value": 10,
-        "title": "ประสบการณ์ 10 ปี",
+        "value": "$years",
+        "title": "ประสบการณ์ {years} ปี",
         "body": "ดูแลธุรกิจมาตั้งแต่ปี 2559 ทั้ง SME และองค์กรชั้นนำ"
       },
       "clear": {
@@ -896,7 +896,7 @@
           "label": "บริการหลัก"
         },
         {
-          "value": "10",
+          "value": "{years}",
           "label": "ปีประสบการณ์"
         }
       ],
@@ -1051,7 +1051,7 @@
       "body": "เราพร้อมให้คำปรึกษาและแก้ไขปัญหาการตลาดออนไลน์ให้คุณ เพราะเรารู้ว่าเวลาของคุณมีค่า",
       "stats": [
         {
-          "value": 10,
+          "value": "$years",
           "suffix": "+",
           "label": "Years in Digital Marketing",
           "body": "วางแผนและดูแล Digital Marketing ให้ธุรกิจหลากหลายอุตสาหกรรม"
@@ -1164,7 +1164,7 @@
         "service": 1,
         "heading": "รับทำ Google Ads",
         "sections": [
-          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า 9 ปี",
+          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า {years} ปี",
           "ถึงเวลาขยายธุรกิจให้เติบโตด้วยบริการรับทำ Google Ads",
           "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ"
         ]
@@ -1175,7 +1175,7 @@
         "sections": [
           "Facebook Advertising เหมาะกับธุรกิจแบบไหนบ้าง?",
           "4 เหตุผลที่ “เจ้าของธุรกิจ” เลือก COTACTIC เป็น Facebook Ads Expert",
-          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า 9 ปี",
+          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า {years} ปี",
           "อย่ารอช้า! โอกาสสร้างกำไรให้ธุรกิจด้วยโฆษณา Facebook",
           "เลือกบริการ Facebook Advertising ดีกว่าอย่างไร?",
           "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ"
@@ -1198,7 +1198,7 @@
         "sections": [
           "Lead Generation เหมาะกับธุรกิจแบบไหนบ้าง?",
           "ทำ Lead Generation กับ COTACTIC แตกต่างจากที่อื่นอย่างไร",
-          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า 9 ปี",
+          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า {years} ปี",
           "TACT Lead Generation คืออะไร?",
           "เลือกบริการ Lead Generation ดีกว่าอย่างไร?",
           "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ"
@@ -1210,7 +1210,7 @@
         "sections": [
           "Content Creation เหมาะกับธุรกิจแบบไหนบ้าง?",
           "4 เหตุผลที่ “เจ้าของธุรกิจ” ควรทำ Creative Asset Service กับ COTACTIC",
-          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า 9 ปี",
+          "ความเชี่ยวชาญ Digital Marketing ในช่องทางเหล่านี้กว่า {years} ปี",
           "เทคนิคออกแบบสื่อโฆษณาเพื่อเพิ่มยอดขาย",
           "ทำ Creative Asset Service ช่วย Online Marketing ได้อย่างไร",
           "ประสบการณ์ร่วมงานกับธุรกิจชั้นนำ"
