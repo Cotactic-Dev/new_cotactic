@@ -29,7 +29,7 @@
    Gradient is 300% wide; the band sits in the middle third (33.33%–66.67%), so moving background-position
    from 100% to 0% carries it across the text. Band uses CI colours (mist → gold → white). */
 .sweep {
-  --heading: #fff;
+  --heading: var(--sweep-heading, #fff);
   --sweep-mist: var(--color-mist);
   --sweep-gold-light: color-mix(in srgb, var(--color-gold) 55%, #fff);
   --sweep-gold: var(--color-gold);

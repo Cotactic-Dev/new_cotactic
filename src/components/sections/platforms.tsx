@@ -38,12 +38,12 @@ export function Platforms({ t, locale }: SectionProps<"platforms">) {
             <ServiceRow key={lead} index={index}>
               <div className={index % 2 ? "lg:order-last" : undefined}>
                 <Reveal><SweepHeading lead={lead} rest={rest} /></Reveal>
-                <Reveal delay={0.1}><p className="mt-5 max-w-[45ch] text-fog lg:text-lg">{blurb}</p></Reveal>
-                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white">
+                <Reveal delay={0.1}><p className="mt-5 max-w-[45ch] text-fog lg:text-lg lg:text-stone">{blurb}</p></Reveal>
+                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white lg:text-ink">
                   {items.map(({ title, href }, j) => (
                     <li key={title}>
                       <Reveal delay={0.25 + j * 0.08} y={16}>
-                      <a {...serviceLink(href)} className="inline-flex items-center gap-1 border-b border-line-dark py-1 hover:border-gold">
+                      <a {...serviceLink(href)} className="inline-flex items-center gap-1 border-b border-line-dark py-1 hover:border-gold lg:border-line">
                         {title}
                         <ArrowUpRight aria-hidden className="size-4" />
                       </a>

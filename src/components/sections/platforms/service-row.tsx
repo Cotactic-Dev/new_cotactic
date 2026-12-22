@@ -3,7 +3,6 @@
 import { motion, useInView, useScroll, useTransform, type MotionValue } from "motion/react";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
-import { cn } from "@/lib/utils";
 
 /**
  * Service groups as a stack of sticky cards (lg+, motion allowed): each card rises from below tilted back
@@ -82,9 +81,6 @@ function useLanding(k: number) {
   });
 }
 
-// Each panel a step lighter (navy → the home hero's #163E71), so a rising panel reads clearly over the last.
-const panelTones = ["lg:bg-[#0A2349]", "lg:bg-[#0F2D59]", "lg:bg-[#133766]", "lg:bg-[#163E71]"];
-
 export function ServiceRow({ index, children }: { index: number; children: ReactNode }) {
   const stack = useContext(StackContext)!;
   const landing = useLanding(index);
@@ -93,7 +89,7 @@ export function ServiceRow({ index, children }: { index: number; children: React
   const rotateX = useTransform(landing, [0, 1], [32, 0]);
   const y = useTransform(landing, [0, 1], [80, 0]);
   const scale = useTransform(covered, [0, 1], [1, 0.92]);
-  const shade = useTransform(covered, [0, 1], [0, 0.55]);
+  const shade = useTransform(covered, [0, 1], [0, 0.35]);
 
   return (
     <li
@@ -103,7 +99,8 @@ export function ServiceRow({ index, children }: { index: number; children: React
       <motion.div style={stack.on ? { scale, transformOrigin: "50% 0%" } : undefined} className="h-full">
         <motion.div
           style={stack.on ? { rotateX, y, transformOrigin: "50% 100%" } : undefined}
-          className={cn("relative h-full lg:overflow-hidden", panelTones[index % panelTones.length])}
+          // Light panels (paper) on desktop: dark text, and the sweep heading switches to ink.
+          className="relative h-full lg:overflow-hidden lg:bg-paper lg:[--sweep-heading:var(--ink)]"
         >
           {/* Full-bleed panel, content in the page container, clear of the fixed nav. */}
           <div className="grid h-full items-center gap-9 lg:mx-auto lg:max-w-[82.5rem] lg:grid-cols-2 lg:gap-16 lg:px-10 lg:pt-24 lg:pb-10">
