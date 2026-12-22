@@ -2,7 +2,7 @@
 
 import { ChevronDown, ChevronLeft, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { site } from "@/content/site";
 import type { Home, LeadQuestion } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
@@ -10,6 +10,9 @@ import { cn } from "@/lib/utils";
 
 type Form = Home["contact"]["form"];
 type Answers = Record<string, string>;
+
+const FADE = 0.4; // s, intro fade
+const MOVE = 0.9; // s, form glide to/from the centre
 
 const shown = (q: LeadQuestion, answers: Answers) => !q.when || q.when.values.includes(answers[q.when.field] ?? "");
 
@@ -29,8 +32,12 @@ const goldButton =
  * Lead form styled like cotactic.com (plugin "cotactic-form"): step 1 is one white pill with the gold
  * "consult us" button inside it; steps 2–3 are white floating-label cards; under the form, a privacy line
  * and "reveal the number / chat on LINE". Questions in step 2 follow the chosen service. UI-only (mockup).
+ *
+ * Layout follows the live hero: on step 1 the section's intro (heading, body, call/LINE) sits beside the
+ * form; from step 2 the intro fades away and the form moves to the centre on its own, until the visitor
+ * goes back to step 1.
  */
-export function ContactForm({ form }: { form: Form }) {
+export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
   const [errors, setErrors] = useState<Answers>({});
@@ -40,6 +47,7 @@ export function ContactForm({ form }: { form: Form }) {
   const [direction, setDirection] = useState(1);
   const [phone, setPhone] = useState(false);
   const legend = useRef<HTMLLegendElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
 
   const total = form.steps.length;
@@ -68,10 +76,63 @@ export function ContactForm({ form }: { form: Form }) {
   const go = (next: number) => {
     setDirection(next > step ? 1 : -1);
     setStep(next);
-    requestAnimationFrame(() => legend.current?.focus());
+    if (next === 0) {
+      setCentered(false);
+      setShift(0);
+    }
+    requestAnimationFrame(() => legend.current?.focus({ preventScroll: true }));
   };
 
+  // Focus mode, in two beats so nothing rushes: leaving step 1, the intro fades out first (FADE), then the
+  // form glides to the centre (MOVE, a pure translateX so its contents never stretch). Coming back, the form
+  // glides back first and the intro fades in behind it.
+  const [centered, setCentered] = useState(false);
+  const [shift, setShift] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (first || centered) return; // going back to step 1 un-centres in go()
+    const timer = window.setTimeout(() => {
+      const grid = root.current;
+      const box = panel.current;
+      if (!grid || !box) return;
+      if (window.matchMedia("(min-width: 64rem)").matches) {
+        const style = getComputedStyle(grid);
+        const rect = grid.getBoundingClientRect();
+        const left = rect.left + parseFloat(style.paddingLeft);
+        const width = rect.width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+        const own = box.getBoundingClientRect();
+        setShift(left + width / 2 - (own.left + own.width / 2));
+      }
+      setCentered(true);
+      // Keep the form in view (phones: the intro above it has just collapsed).
+      const top = grid.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.4) window.scrollBy({ top: top - 72, behavior: reduced ? "auto" : "smooth" });
+    }, reduced ? 0 : FADE * 1000);
+    return () => window.clearTimeout(timer);
+  }, [first, centered, reduced]);
+
+  const introShown = first && !centered;
+
   return (
+    <div ref={root} data-lead-focus={!first} className="container-page grid w-full gap-10 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+      {/* Intro stays in the DOM (it labels the section) but fades out and collapses from step 2. */}
+      <motion.div
+        initial={false}
+        animate={introShown ? { opacity: 1, display: "block" } : { opacity: 0, transitionEnd: { display: "none" } }}
+        transition={{ duration: reduced ? 0 : FADE, delay: introShown && !reduced ? MOVE * 0.6 : 0, ease: "easeInOut" }}
+        aria-hidden={!first || undefined}
+        inert={!first}
+        className="lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:self-center"
+      >
+        {intro}
+      </motion.div>
+      <motion.div
+        ref={panel}
+        initial={false}
+        animate={{ x: centered ? shift : 0 }}
+        transition={{ duration: reduced ? 0 : MOVE, ease: [0.65, 0, 0.35, 1] }}
+        className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-start-1"
+      >
     <div className="min-w-0 rounded-xl bg-navy p-5 text-sm text-white shadow-2xl shadow-navy/25 sm:p-8">
       <form
         noValidate
@@ -187,6 +248,8 @@ export function ContactForm({ form }: { form: Form }) {
           <a href={site.line.href} target="_blank" rel="noopener" className="text-[#06C755] underline underline-offset-2">{form.line}</a>
         </p>
       </div>
+    </div>
+      </motion.div>
     </div>
   );
 }

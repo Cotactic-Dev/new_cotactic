@@ -15,7 +15,7 @@ export function Contact({ t, locale }: SectionProps<"contact">) {
       className="bg-navy">
       <ContactStage
         marquee={
-          <div aria-hidden className="border-b border-navy/15 py-5 lg:py-7">
+          <div aria-hidden className="border-b border-navy/15 py-5 group-has-[[data-lead-focus=true]]/contact:hidden lg:py-7">
             <Marquee repeat={3} className="[--duration:32s] [--gap:2.5rem] p-0">
               {ticker.map((item) => (
                 <span key={item} className="flex items-center gap-10 font-display text-[clamp(2.5rem,6vw,6rem)] leading-none whitespace-nowrap">
@@ -27,8 +27,10 @@ export function Contact({ t, locale }: SectionProps<"contact">) {
           </div>
         }
       >
-        <div className="container-page grid w-full gap-10 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
-          <div className="lg:col-span-5 lg:self-center">
+        <ContactForm
+          form={t.form}
+          intro={
+          <>
             <p className="eyebrow inline-flex items-center gap-3 rounded-full border border-navy/20 px-4 py-2 text-navy">
               <span aria-hidden className="size-2 rounded-full bg-navy" />
               {t.eyebrow}
@@ -39,11 +41,9 @@ export function Contact({ t, locale }: SectionProps<"contact">) {
               <ButtonLink variant="ink" href={site.phone.href}>{t.phoneLabel} · {site.phone.display}</ButtonLink>
               <ButtonLink variant="ink" href={site.line.href}>{t.lineLabel}</ButtonLink>
             </div>
-          </div>
-          <div className="lg:col-span-7">
-            <ContactForm form={t.form} />
-          </div>
-        </div>
+          </>
+          }
+        />
       </ContactStage>
     </Section>
   );
