@@ -150,6 +150,10 @@ export type Home = {
       success: string; // plugin success message (shown once submissions are wired)
       privacy: string;
       demoNote: string; // shown after the (UI-only) submit
+      /** Links under the form (live site): reveal-the-number button, "or", LINE chat. */
+      revealPhone: string;
+      or: string;
+      line: string;
     };
     phoneLabel: string;
     lineLabel: string;

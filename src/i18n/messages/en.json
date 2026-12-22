@@ -990,7 +990,10 @@
         "consentError": "Please accept the data usage policy before submitting.",
         "success": "Thank you! Our team will contact you shortly.",
         "privacy": "Worry-free submission. Your privacy is our first priority.",
-        "demoNote": "Thank you! (Demo — this form doesn’t send anything yet.)"
+        "demoNote": "Thank you! (Demo — this form doesn’t send anything yet.)",
+        "revealPhone": "Tap to see our number",
+        "or": "or",
+        "line": "Chat on LINE"
       },
       "phoneLabel": "Call us",
       "lineLabel": "Chat on LINE"
