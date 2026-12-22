@@ -110,7 +110,7 @@ function ConsultCard({ t }: { t: BlogCopy["cta"] }) {
 function RelatedPost({ post }: { post: PostSummary }) {
   return (
     <Link href={post.href} className="group grid grid-cols-[7.5rem_1fr] items-start gap-3.5">
-      <div className="relative aspect-[1200/630] overflow-hidden rounded-lg bg-navy">
+      <div className="relative aspect-[1200/630] overflow-hidden rounded bg-navy">
         {post.cover && (
           <Image src={post.cover.src} width={post.cover.width} height={post.cover.height} alt={post.cover.alt} sizes="120px"
             className="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.06]" />
