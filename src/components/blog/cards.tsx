@@ -78,7 +78,7 @@ export function PostCard({ post, t }: { post: PostSummary; t: BlogCopy }) {
 export function FeaturedPost({ post, t }: { post: PostSummary; t: BlogCopy }) {
   return (
     <Link href={post.href} className="group block rounded-3xl outline-offset-4">
-      <Cover post={post} sizes="(min-width: 1024px) 540px, 92vw" chip={false} className="rounded-3xl" />
+      <Cover post={post} sizes="(min-width: 1024px) 760px, 92vw" chip={false} className="rounded-3xl" />
       <div className="mt-6 px-1">
         <PostMeta post={post} t={t} />
         <h3 className="mt-4 font-sans text-[clamp(1.5rem,2.1vw,2rem)] leading-tight font-semibold normal-case text-ink">

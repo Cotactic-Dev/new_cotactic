@@ -9,8 +9,8 @@ import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 import { CompactPost, FeaturedPost } from "./cards";
 
-const PER_PAGE = 15; // 1 lead + 6 tiles beside it + 8 cards (2 rows of 4)
-const SIDE = 6;
+const PER_PAGE = 13; // 1 lead + 4 cards beside it (2 x 2) + 8 cards (2 rows of 4)
+const SIDE = 4;
 
 /**
  * Filter by category and page through the list in place (no navigation, like the old site's AJAX filter).
@@ -80,11 +80,11 @@ export function PostList({ posts, categories, t, initial = "" }: { posts: PostSu
           {first ? (
             <>
               <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-                <div className={side.length ? "lg:col-span-5" : "lg:col-span-12"}>
+                <div className={side.length ? "lg:col-span-6" : "lg:col-span-12"}>
                   <FeaturedPost post={first} t={t} />
                 </div>
                 {side.length > 0 && (
-                  <ul className="grid grid-cols-2 content-start gap-x-4 gap-y-7 sm:grid-cols-3 lg:col-span-7">
+                  <ul className="grid grid-cols-2 content-start gap-x-5 gap-y-10 lg:col-span-6">
                     {side.map((post, i) => (
                       <motion.li
                         key={post.id}
@@ -92,7 +92,7 @@ export function PostList({ posts, categories, t, initial = "" }: { posts: PostSu
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.08 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
                       >
-                        <CompactPost post={post} small />
+                        <CompactPost post={post} />
                       </motion.li>
                     ))}
                   </ul>
