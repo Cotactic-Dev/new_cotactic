@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, ChevronLeft, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ShieldCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { site } from "@/content/site";
@@ -152,18 +152,32 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
           go(0);
         }}
       >
-        {!first && (
-          <div aria-hidden className="mb-5 flex items-center gap-3">
-            <div className="flex flex-1 gap-1.5">
-              {form.steps.map((s, i) => (
-                <span key={s.title} className="h-1 flex-1 overflow-hidden rounded-full bg-white/15">
-                  <span className={cn("block h-full origin-left rounded-full bg-gold transition-transform duration-500 ease-[var(--ease-expo)]", i <= step ? "scale-x-100" : "scale-x-0")} />
+        {/* Stepper: numbered dots joined by a gold line that fills as the visitor moves on. */}
+        <div className="mb-6">
+          <p className="sr-only">{form.stepLabel.replace("{n}", String(step + 1)).replace("{total}", String(total))}</p>
+          <ol aria-hidden className="flex items-center">
+            {form.steps.map((s, i) => (
+              <li key={s.title} className={cn("flex items-center", i < total - 1 && "flex-1")}>
+                <span className="flex items-center gap-2.5">
+                  <span
+                    className={cn(
+                      "grid size-8 shrink-0 place-items-center rounded-full border text-xs font-semibold tabular-nums transition-colors duration-300",
+                      i < step ? "border-gold bg-gold text-navy" : i === step ? "border-gold text-gold" : "border-white/20 text-white/40",
+                    )}
+                  >
+                    {i < step ? <Check className="size-4" strokeWidth={3} /> : i + 1}
+                  </span>
+                  <span className={cn("hidden text-xs whitespace-nowrap transition-colors sm:inline", i === step ? "text-white" : "text-white/45")}>{s.title}</span>
                 </span>
-              ))}
-            </div>
-            <span className="shrink-0 text-xs text-fog tabular-nums">{form.stepLabel.replace("{n}", String(step + 1)).replace("{total}", String(total))}</span>
-          </div>
-        )}
+                {i < total - 1 && (
+                  <span className="mx-3 h-px flex-1 overflow-hidden bg-white/15">
+                    <span className={cn("block h-full origin-left bg-gold transition-transform duration-500 ease-[var(--ease-expo)]", i < step ? "scale-x-100" : "scale-x-0")} />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <AnimatePresence mode="wait" initial={false} custom={direction}>
           <motion.fieldset
@@ -174,23 +188,40 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="min-w-0"
           >
-            <legend ref={legend} tabIndex={-1} className={cn("font-sans font-semibold outline-none", first ? "sr-only" : "mb-4 text-lg")}>
-              {form.steps[step].title}
+            <legend ref={legend} tabIndex={-1} className="mb-4 font-sans text-lg font-semibold outline-none sm:text-xl">
+              {first ? questions[0].label : form.steps[step].title}
             </legend>
 
             {first ? (
-              // Step 1: the goal select and the button share one white pill (button drops below on phones).
-              <div className="relative">
-                <Field q={questions[0]} value={answers[questions[0].key] ?? ""} error={errors[questions[0].key]} onChange={(v) => set(questions[0].key, v)} pill />
-                <button type="submit" className={cn(goldButton, "mt-3 h-12 w-full sm:absolute sm:top-1.5 sm:right-1.5 sm:mt-0 sm:w-auto sm:px-7")}>
-                  {form.start}
-                </button>
+              // Step 1: one tap on a goal picks it and moves on (buttons, not radios, so arrow keys never advance).
+              <div className="grid gap-2.5 sm:grid-cols-3">
+                {questions[0].choices?.map((choice, i) => (
+                  <button
+                    key={choice}
+                    type="button"
+                    onClick={() => { set(questions[0].key, choice); go(1); }}
+                    className={cn(
+                      "group/goal flex min-h-28 cursor-pointer flex-col justify-between gap-4 rounded-2xl border p-4 text-left transition-colors duration-300",
+                      answers[questions[0].key] === choice ? "border-gold bg-gold text-navy" : "border-white/15 bg-white/[0.04] hover:border-gold hover:bg-gold hover:text-navy",
+                    )}
+                  >
+                    <span className="text-xs font-semibold tabular-nums opacity-60">0{i + 1}</span>
+                    <span className="flex items-end justify-between gap-3 text-base leading-snug font-semibold">
+                      {choice}
+                      <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform duration-300 group-hover/goal:translate-x-1" strokeWidth={2.25} />
+                    </span>
+                  </button>
+                ))}
               </div>
             ) : (
               <div className={cn("grid gap-2.5", last && "sm:grid-cols-2")}>
-                {questions.map((q) => (
-                  <Field key={q.key} q={q} value={answers[q.key] ?? ""} error={errors[q.key]} onChange={(v) => set(q.key, v)} />
-                ))}
+                {questions.map((q) =>
+                  q.type === "choice" && (q.choices?.length ?? 0) <= 4 ? (
+                    <Tiles key={q.key} q={q} value={answers[q.key] ?? ""} error={errors[q.key]} onChange={(v) => set(q.key, v)} />
+                  ) : (
+                    <Field key={q.key} q={q} value={answers[q.key] ?? ""} error={errors[q.key]} onChange={(v) => set(q.key, v)} />
+                  ),
+                )}
               </div>
             )}
 
@@ -252,6 +283,46 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
     </div>
       </motion.div>
     </div>
+  );
+}
+
+/** A short choice (up to 4 options) as a row of tappable tiles: native radios, so arrow keys and forms work. */
+function Tiles({ q, value, error, onChange }: { q: LeadQuestion; value: string; error?: string; onChange: (value: string) => void }) {
+  const id = `lead-${q.key}`;
+  return (
+    <fieldset className="min-w-0" aria-describedby={error ? `${id}-error` : undefined}>
+      <legend className="mb-2 text-sm text-white/80">
+        {q.label}
+        {q.required && <span aria-hidden className="ml-0.5 text-red-400">*</span>}
+      </legend>
+      <div className={cn("grid gap-2", (q.choices?.length ?? 0) > 2 ? "grid-cols-2" : "grid-cols-2 sm:max-w-xs")}>
+        {q.choices?.map((choice, i) => (
+          <label
+            key={choice}
+            className={cn(
+              "relative flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-2.5 text-sm leading-snug transition-colors has-focus-visible:ring-2 has-focus-visible:ring-gold",
+              value === choice ? "border-gold bg-gold font-semibold text-navy" : "border-white/15 bg-white/[0.04] text-white hover:border-white/40",
+              error && value !== choice && "border-red-400/70",
+            )}
+          >
+            <input
+              id={i === 0 ? id : undefined}
+              type="radio"
+              name={q.key}
+              value={choice}
+              checked={value === choice}
+              onChange={() => onChange(choice)}
+              className="sr-only"
+            />
+            <span aria-hidden className={cn("grid size-4 shrink-0 place-items-center rounded-full border", value === choice ? "border-navy" : "border-white/40")}>
+              {value === choice && <span className="size-2 rounded-full bg-navy" />}
+            </span>
+            {choice}
+          </label>
+        ))}
+      </div>
+      {error && <p id={`${id}-error`} className="mt-1 ml-2 text-[11px] text-red-300">{error}</p>}
+    </fieldset>
   );
 }
 
