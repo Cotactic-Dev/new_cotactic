@@ -134,7 +134,7 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
         transition={{ duration: reduced ? 0 : MOVE, ease: [0.65, 0, 0.35, 1] }}
         className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-start-1"
       >
-    <div className="min-w-0 rounded-xl bg-navy p-5 text-sm text-white shadow-2xl shadow-navy/25 sm:p-8">
+    <div className="min-w-0 rounded-xl bg-navy p-5 text-sm text-white shadow-2xl shadow-navy/25 sm:px-7 sm:py-6">
       <form
         noValidate
         onSubmit={(event) => {
@@ -153,7 +153,7 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
         }}
       >
         {/* Stepper: numbered dots joined by a gold line that fills as the visitor moves on. */}
-        <div className="mb-6">
+        <div className="mb-5">
           <p className="sr-only">{form.stepLabel.replace("{n}", String(step + 1)).replace("{total}", String(total))}</p>
           <ol aria-hidden className="flex items-center">
             {form.steps.map((s, i) => (
@@ -188,7 +188,7 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="min-w-0"
           >
-            <legend ref={legend} tabIndex={-1} className="mb-4 font-sans text-lg font-semibold outline-none sm:text-xl">
+            <legend ref={legend} tabIndex={-1} className="mb-3 font-sans text-lg font-semibold outline-none">
               {first ? questions[0].label : form.steps[step].title}
             </legend>
 
@@ -214,12 +214,14 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
                 ))}
               </div>
             ) : (
-              <div className={cn("grid gap-2.5", last && "sm:grid-cols-2")}>
-                {questions.map((q) =>
+              // Two columns from sm up so the longest step still fits one screen: the service picker and the
+              // tile questions take a full row, selects and text fields pair up.
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                {questions.map((q, i) =>
                   q.type === "choice" && (q.choices?.length ?? 0) <= 4 ? (
                     <Tiles key={q.key} q={q} value={answers[q.key] ?? ""} error={errors[q.key]} onChange={(v) => set(q.key, v)} />
                   ) : (
-                    <Field key={q.key} q={q} value={answers[q.key] ?? ""} error={errors[q.key]} onChange={(v) => set(q.key, v)} />
+                    <Field key={q.key} q={q} value={answers[q.key] ?? ""} error={errors[q.key]} onChange={(v) => set(q.key, v)} wide={!last && i === 0} />
                   ),
                 )}
               </div>
@@ -249,7 +251,7 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
         </AnimatePresence>
 
         {!first && (
-          <div className="mt-3 flex items-center gap-2.5">
+          <div className="mt-4 flex items-center gap-2.5">
             <button
               type="button"
               aria-label={form.back}
@@ -290,17 +292,21 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
 function Tiles({ q, value, error, onChange }: { q: LeadQuestion; value: string; error?: string; onChange: (value: string) => void }) {
   const id = `lead-${q.key}`;
   return (
-    <fieldset className="min-w-0" aria-describedby={error ? `${id}-error` : undefined}>
-      <legend className="mb-2 text-sm text-white/80">
-        {q.label}
-        {q.required && <span aria-hidden className="ml-0.5 text-red-400">*</span>}
+    <fieldset className="min-w-0 sm:col-span-2" aria-describedby={error ? `${id}-error` : undefined}>
+      <legend className="mb-1.5 flex w-full items-baseline justify-between gap-3 text-sm text-white/80">
+        <span>
+          {q.label}
+          {q.required && <span aria-hidden className="ml-0.5 text-red-400">*</span>}
+        </span>
+        {/* Error on the label line, so an error never makes the form taller. */}
+        {error && <span id={`${id}-error`} className="shrink-0 text-[11px] text-red-300">{error}</span>}
       </legend>
-      <div className={cn("grid gap-2", (q.choices?.length ?? 0) > 2 ? "grid-cols-2" : "grid-cols-2 sm:max-w-xs")}>
+      <div className={cn("grid grid-cols-2 gap-2", (q.choices?.length ?? 0) > 2 && "sm:grid-cols-4")}>
         {q.choices?.map((choice, i) => (
           <label
             key={choice}
             className={cn(
-              "relative flex min-h-12 cursor-pointer items-center gap-2.5 rounded-xl border px-4 py-2.5 text-sm leading-snug transition-colors has-focus-visible:ring-2 has-focus-visible:ring-gold",
+              "relative flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2 text-sm leading-snug transition-colors has-focus-visible:ring-2 has-focus-visible:ring-gold",
               value === choice ? "border-gold bg-gold font-semibold text-navy" : "border-white/15 bg-white/[0.04] text-white hover:border-white/40",
               error && value !== choice && "border-red-400/70",
             )}
@@ -321,7 +327,6 @@ function Tiles({ q, value, error, onChange }: { q: LeadQuestion; value: string; 
           </label>
         ))}
       </div>
-      {error && <p id={`${id}-error`} className="mt-1 ml-2 text-[11px] text-red-300">{error}</p>}
     </fieldset>
   );
 }
@@ -330,13 +335,13 @@ function Tiles({ q, value, error, onChange }: { q: LeadQuestion; value: string; 
  * White card with a floating label (plugin style): the label sits in the middle as a placeholder and moves to
  * the top once the field has a value or focus. `pill` = the rounded step-1 bar with room for the button.
  */
-function Field({ q, value, error, onChange, pill = false }: { q: LeadQuestion; value: string; error?: string; onChange: (value: string) => void; pill?: boolean }) {
+function Field({ q, value, error, onChange, pill = false, wide = false }: { q: LeadQuestion; value: string; error?: string; onChange: (value: string) => void; pill?: boolean; wide?: boolean }) {
   const id = `lead-${q.key}`;
   const invalid = error ? true : undefined;
   const described = error ? `${id}-error` : undefined;
   const filled = value !== "";
   const box = cn(
-    "group relative h-[60px] bg-white text-navy transition-shadow focus-within:ring-2 focus-within:ring-gold",
+    "group relative h-[52px] bg-white text-navy transition-shadow focus-within:ring-2 focus-within:ring-gold",
     pill ? "rounded-full sm:pr-52" : "rounded-2xl",
     error && "ring-2 ring-red-500 focus-within:ring-red-500",
   );
@@ -344,14 +349,14 @@ function Field({ q, value, error, onChange, pill = false }: { q: LeadQuestion; v
   const label = cn(
     "pointer-events-none absolute left-5 text-[#838486] transition-all duration-150",
     q.type === "choice"
-      ? filled ? "top-2 text-xs" : "top-1/2 -translate-y-1/2 text-base"
-      : "top-1/2 -translate-y-1/2 text-base peer-focus:top-2 peer-focus:translate-y-0 peer-focus:text-xs peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs",
+      ? filled ? "top-1.5 text-xs" : "top-1/2 -translate-y-1/2 text-base"
+      : "top-1/2 -translate-y-1/2 text-base peer-focus:top-1.5 peer-focus:translate-y-0 peer-focus:text-xs peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:text-xs",
     pill && filled && "sr-only",
   );
   const field = "peer absolute inset-0 size-full rounded-[inherit] bg-transparent px-5 text-base text-navy outline-none";
 
   return (
-    <div className="min-w-0">
+    <div className={cn("min-w-0", wide && "sm:col-span-2")}>
       <div className={box}>
         {q.type === "choice" ? (
           <>
@@ -361,7 +366,7 @@ function Field({ q, value, error, onChange, pill = false }: { q: LeadQuestion; v
               aria-invalid={invalid}
               aria-describedby={described}
               onChange={(e) => onChange(e.target.value)}
-              className={cn(field, "cursor-pointer appearance-none pr-12", filled && !pill ? "pt-5" : "", !filled && "text-transparent")}
+              className={cn(field, "cursor-pointer appearance-none pr-12", filled && !pill ? "pt-4" : "", !filled && "text-transparent")}
             >
               <option value="" disabled hidden />
               {q.choices?.map((choice) => <option key={choice} value={choice} className="text-navy">{choice}</option>)}
@@ -379,15 +384,21 @@ function Field({ q, value, error, onChange, pill = false }: { q: LeadQuestion; v
             aria-invalid={invalid}
             aria-describedby={described}
             onChange={(e) => onChange(e.target.value)}
-            className={cn(field, "pt-5 font-semibold")}
+            className={cn(field, "pt-4 font-semibold")}
           />
         )}
         <label htmlFor={id} className={label}>
           {q.label}
           {q.required && <span aria-hidden className="ml-0.5 text-red-500">*</span>}
         </label>
+        {/* Selects: the (short) error sits inside the card so it never adds height to step 2. */}
+        {error && q.type === "choice" && (
+          <span id={`${id}-error`} className={cn("pointer-events-none absolute top-1.5 right-11 text-[11px] text-red-600", pill && "sm:right-60")}>
+            {error}
+          </span>
+        )}
       </div>
-      {error && <p id={`${id}-error`} className="mt-1 ml-2 text-[11px] text-red-300">{error}</p>}
+      {error && q.type !== "choice" && <p id={`${id}-error`} className="mt-1 ml-2 text-[11px] leading-tight text-red-300">{error}</p>}
     </div>
   );
 }
