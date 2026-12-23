@@ -199,21 +199,21 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
 
             {first ? (
               // Step 1: one tap on a goal picks it and moves on (buttons, not radios, so arrow keys never advance).
-              <div className="grid gap-3 sm:grid-cols-3">
+              <div className="grid gap-2.5">
                 {questions[0].choices?.map((choice, i) => (
                   <button
                     key={choice}
                     type="button"
                     onClick={() => { set(questions[0].key, choice); go(1); }}
                     className={cn(
-                      "group/goal flex cursor-pointer items-center gap-3.5 rounded-2xl p-3.5 text-left text-navy shadow-lg shadow-black/20 transition-[translate,background-color,box-shadow] duration-300 ease-[var(--ease-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:min-h-36 sm:flex-col sm:items-start sm:justify-between sm:p-5 hover:-translate-y-1 hover:bg-gold hover:shadow-gold/30",
+                      "group/goal flex cursor-pointer items-center gap-3.5 rounded-2xl p-3.5 text-left text-navy shadow-lg shadow-black/20 transition-[translate,background-color,box-shadow] duration-300 ease-[var(--ease-expo)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:px-5 hover:-translate-y-0.5 hover:bg-gold hover:shadow-gold/30",
                       answers[questions[0].key] === choice ? "bg-gold" : "bg-white",
                     )}
                   >
                     <span className="grid size-11 shrink-0 place-items-center rounded-full bg-navy text-gold transition-transform duration-300 group-hover/goal:scale-110">
                       {(() => { const Icon = GOAL_ICONS[i] ?? Send; return <Icon aria-hidden className="size-5" strokeWidth={2} />; })()}
                     </span>
-                    <span className="flex flex-1 items-center justify-between gap-3 self-stretch text-base leading-snug font-semibold sm:items-end sm:text-lg">
+                    <span className="flex min-w-0 flex-1 items-center justify-between gap-3 text-base leading-snug font-semibold whitespace-nowrap sm:text-lg">
                       {choice}
                       <ArrowRight aria-hidden className="size-5 shrink-0 transition-transform duration-300 group-hover/goal:translate-x-1" strokeWidth={2.25} />
                     </span>
