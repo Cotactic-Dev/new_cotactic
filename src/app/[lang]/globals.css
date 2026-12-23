@@ -245,6 +245,22 @@
 }
 
 /* Gold ring pulse on the lead-form buttons (hover), as in the cotactic-form plugin. */
+/* Lead form, step 1: a white light runs round the navy card's edge. */
+@property --lead-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.lead-border {
+  background: conic-gradient(from var(--lead-angle), #163e71 0deg, #ffffff 30deg, #163e71 70deg, #163e71 360deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lead-border { animation: lead-spin 4s linear infinite; }
+}
+@keyframes lead-spin {
+  to { --lead-angle: 360deg; }
+}
+
 @keyframes ctf-pulse {
   0% { box-shadow: 0 0 0 0 rgb(254 211 18 / 0.7); }
   70% { box-shadow: 0 0 0 12px rgb(254 211 18 / 0); }
