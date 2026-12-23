@@ -37,7 +37,7 @@ export function ContactStage({ marquee, children }: { marquee: ReactNode; childr
   return (
     <motion.div
       ref={panel}
-      className="group/contact relative flex flex-col overflow-x-clip bg-gold text-navy focus-within:[clip-path:none]! lg:min-h-svh"
+      className="group/contact relative flex flex-col overflow-x-clip bg-gold text-navy focus-within:[clip-path:none]! has-[[data-lead-focus=true]]:min-h-svh lg:min-h-svh"
       style={reduced ? undefined : { clipPath }}
     >
       {marquee}

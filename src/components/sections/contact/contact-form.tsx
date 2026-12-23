@@ -104,9 +104,10 @@ export function ContactForm({ form, intro }: { form: Form; intro: ReactNode }) {
         setShift(left + width / 2 - (own.left + own.width / 2));
       }
       setCentered(true);
-      // Keep the form in view (phones: the intro above it has just collapsed).
-      const top = grid.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * 0.4) window.scrollBy({ top: top - 72, behavior: reduced ? "auto" : "smooth" });
+      // Bring the whole contact section to the top so the form fills the screen on its own.
+      const section = grid.closest("section") ?? grid;
+      const top = section.getBoundingClientRect().top;
+      if (Math.abs(top) > 2) window.scrollBy({ top, behavior: reduced ? "auto" : "smooth" });
     }, reduced ? 0 : FADE * 1000);
     return () => window.clearTimeout(timer);
   }, [first, centered, reduced]);
