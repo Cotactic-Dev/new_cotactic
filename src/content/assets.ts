@@ -124,6 +124,29 @@ export const serviceImages = {
   consultant: { src: "/images/services/consultant.webp", width: 830, height: 618 },
 };
 
+/** SEO service page (Cotactic's own images from cotactic.com/our-services/seo/). */
+const seoImg = (name: string, width: number, height: number, alt = "") => ({ src: `/images/seo/${name}.webp`, alt, width, height });
+export const seoPage = {
+  clients: [
+    seoImg("client-1", 84, 84, "Winnerlight"), seoImg("client-2", 123, 69), seoImg("client-3", 82, 82, "Siamchai"), seoImg("client-4", 121, 89),
+    seoImg("client-5", 197, 67), seoImg("client-6", 362, 80, "Drive Sure"), seoImg("client-7", 118, 80, "Navella"), seoImg("client-8", 330, 80, "LH Bank"),
+    seoImg("client-9", 312, 80, "Frog Genius"), seoImg("client-10", 215, 80, "DuangLive"), seoImg("client-11", 169, 42, "Siamchai Tent"),
+    seoImg("client-12", 85, 80), seoImg("client-13", 115, 115, "KJL"),
+  ],
+  /** One per case, same order as the copy: logo + Average Position chart. */
+  cases: [
+    { logo: seoImg("case-kjl-logo", 115, 115, "KJL"), chart: seoImg("case-g5437", 698, 400) },
+    { logo: seoImg("case-ctek-logo", 115, 115, "CTEK"), chart: seoImg("case-g5437-2", 698, 400) },
+    { logo: seoImg("case-logo-1", 76, 76, "Winnerlight"), chart: seoImg("case-winnerlight-rank", 698, 400) },
+    { logo: seoImg("case-siamchai-logo", 115, 115, "Siamchai"), chart: seoImg("case-siamchai-rank", 698, 400) },
+    { logo: seoImg("case-drivecar-logo", 115, 115, "Drive Car Rental"), chart: seoImg("case-drivecar-rank", 698, 400) },
+  ],
+  industries: ["consumer", "realestate", "beauty", "education", "auto", "travel", "gadget", "food", "other"].map((n) => seoImg(`ind-${n}`, 120, 120)),
+  services: ["on-page", "off-page", "report", "technical", "audit", "e-commerce", "local", "cro", "ai"].map((n) => seoImg(`svc-${n}`, 1000, 1000)),
+  steps: [1, 2, 3, 4, 5].map((n) => seoImg(`step-${n}`, 121, 121)),
+  prepare: seoImg("prepare", 1134, 806),
+};
+
 /** Hero tunnel: Cotactic website-template screenshots (dark / luxury mood), 16:10 at height 720. */
 export const tunnelImages = [
   { src: "/images/tunnel/w01.webp", width: 1152, height: 720 },

@@ -5,7 +5,10 @@ import { FloatingContact } from "@/components/sections/floating-contact";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteNav } from "@/components/sections/site-nav";
 import { ServiceHero, ServiceOutline } from "@/components/services/detail";
+import { SeoHero } from "@/components/services/seo/hero";
+import { SeoSections } from "@/components/services/seo/seo-page";
 import { getHome, getServicePage, hasLocale, localePath, locales } from "@/content";
+import { getPosts, summarise } from "@/lib/wp";
 
 export const dynamicParams = false;
 
@@ -49,15 +52,36 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/o
     <>
       <SiteNav t={nav} services={home.platforms} page={`/our-services/${slug}/`} {...p} />
       <main className="relative z-10 bg-navy">
-        <ServiceHero
-          back={{ label: t.back, href: localePath(lang, "/our-services/") }}
-          eyebrow={service.title}
-          heading={page.heading}
-          body={service.body}
-          image={service.image}
-          cta={home.nav.cta.label}
-        />
-        <ServiceOutline label={t.structure} placeholder={t.placeholder} sections={page.sections} />
+        {page.content ? (
+          <>
+            <SeoHero
+              back={{ label: t.back, href: localePath(lang, "/our-services/") }}
+              eyebrow={service.title}
+              heading={page.heading}
+              body={page.content.sub}
+              image={service.image}
+              cta={home.nav.cta.label}
+              metrics={[0, 1, 3].map((i) => ({ name: page.content!.cases.items[i].name, ...page.content!.cases.items[i].metrics[0] }))}
+            />
+            <SeoSections
+              t={page.content}
+              posts={(await getPosts(lang, { category: "seo" })).slice(0, 4).map((post) => summarise(post, lang))}
+              blogHref={localePath(lang, "/blog/category/seo/")}
+            />
+          </>
+        ) : (
+          <>
+            <ServiceHero
+              back={{ label: t.back, href: localePath(lang, "/our-services/") }}
+              eyebrow={service.title}
+              heading={page.heading}
+              body={service.body}
+              image={service.image}
+              cta={home.nav.cta.label}
+            />
+            <ServiceOutline label={t.structure} placeholder={t.placeholder} sections={page.sections} />
+          </>
+        )}
         <Contact t={home.contact} {...p} />
       </main>
       <SiteFooter t={home.footer} {...p} />

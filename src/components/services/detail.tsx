@@ -16,8 +16,7 @@ export function ServiceHero({
   cta: string;
 }) {
   return (
-    <section aria-labelledby="service-title" className="relative isolate overflow-hidden bg-navy text-white">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(rgb(255_255_255/.05)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.05)_1px,transparent_1px)] bg-size-[64px_64px] mask-[radial-gradient(ellipse_at_30%_40%,#000_10%,transparent_65%)]" />
+    <section aria-labelledby="service-title" className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#041936_0%,#163E71_100%)] text-white">
       <div className="container-page grid items-center gap-10 pt-36 pb-20 lg:grid-cols-12 lg:pt-44 lg:pb-28">
         <div className="lg:col-span-7">
           <Reveal>

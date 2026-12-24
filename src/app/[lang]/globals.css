@@ -261,6 +261,12 @@
   to { --lead-angle: 360deg; }
 }
 
+/* SEO page hero: result cards drift gently around the mascot. */
+@keyframes seo-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
 @keyframes ctf-pulse {
   0% { box-shadow: 0 0 0 0 rgb(254 211 18 / 0.7); }
   70% { box-shadow: 0 0 0 12px rgb(254 211 18 / 0); }

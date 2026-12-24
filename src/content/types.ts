@@ -225,7 +225,30 @@ export type ServiceDetail = {
   back: string;
   structure: string;
   placeholder: string;
-  pages: Record<string, { service: number; heading: string; sections: string[] }>;
+  pages: Record<string, { service: number; heading: string; sections: string[]; content?: SeoContent }>;
+};
+
+type Stat = { value: string; label: string };
+type ArticleLink = { label: string; href: string };
+
+/** Full content of the SEO service page (live cotactic.com wording, docs/scrape/SEO.md). Images: assets `seoPage`. */
+export type SeoContent = {
+  sub: string;
+  clients: string;
+  cases: { heading: string; prev: string; next: string; chart: string; items: { name: string; tagline: string; body: string; metrics: Stat[] }[] };
+  industries: { heading: string; intro: string; result: string; items: { name: string; body: string; highlight: Stat; stats: Stat[] }[] };
+  services: { heading: string; more: string; cta: string; items: { title: string; body: string; href: string }[] };
+  reasons: { heading: string; cta: string; items: { title: string; body: string; link: ArticleLink }[] };
+  pricing: {
+    heading: string; cta: string; popular: string; included: string; excluded: string;
+    packages: { name: string; term: string; popular: boolean; rows: { text: string; ok: boolean }[] }[];
+  };
+  eeat: { heading: string; body: string; items: string[]; cta: string };
+  process: { heading: string; cta: string; items: { title: string; body: string; link: ArticleLink }[] };
+  measure: { heading: string; body: string; items: { title: string; body: string; metrics: string[] }[] };
+  prepare: { heading: string; body: string; items: string[]; cta: string };
+  insights: { heading: string; more: string };
+  faq: { heading: string; items: { title: string; body: string }[] };
 };
 
 /** Blog chrome (the articles themselves come from WordPress, see src/lib/wp.ts). `{n}` is replaced. */
