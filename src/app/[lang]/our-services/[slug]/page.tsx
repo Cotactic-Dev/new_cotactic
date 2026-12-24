@@ -67,6 +67,8 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/o
               t={page.content}
               posts={(await getPosts(lang, { category: "seo" })).slice(0, 4).map((post) => summarise(post, lang))}
               blogHref={localePath(lang, "/blog/category/seo/")}
+              // The cotactic-form plugin's SEO questions, asked while the free check runs.
+              questions={home.contact.form.steps.flatMap((s) => s.questions).filter((q) => q.key === "avg_order_value" || q.key === "seo_monthly_budget")}
             />
           </>
         ) : (

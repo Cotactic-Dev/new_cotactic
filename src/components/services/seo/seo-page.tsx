@@ -6,7 +6,7 @@ import { Accordion } from "@/components/sections/faq/accordion";
 import { Reveal } from "@/components/shared/reveal";
 import { Marquee } from "@/components/ui/marquee";
 import { seoPage } from "@/content/assets";
-import type { SeoContent } from "@/content/types";
+import type { LeadQuestion, SeoContent } from "@/content/types";
 import type { PostSummary } from "@/lib/blog-format";
 import { cn } from "@/lib/utils";
 import { SeoCases } from "./cases";
@@ -17,7 +17,7 @@ import { ArticleLink, SeoHeading } from "./parts";
 import { SeoServicesRail } from "./services-rail";
 
 /** Everything between the hero and the contact section of /our-services/seo/ (live cotactic.com content). */
-export function SeoSections({ t, posts, blogHref }: { t: SeoContent; posts: PostSummary[]; blogHref: string }) {
+export function SeoSections({ t, posts, blogHref, questions }: { t: SeoContent; posts: PostSummary[]; blogHref: string; questions: LeadQuestion[] }) {
   const arrows = { prev: t.cases.prev, next: t.cases.next };
   return (
     <>
@@ -37,7 +37,7 @@ export function SeoSections({ t, posts, blogHref }: { t: SeoContent; posts: Post
 
       {/* Free SEO check (mockup: sample result, clearly labelled). */}
       <section aria-labelledby="seo-check-title" className="bg-mist pb-20 text-ink lg:pb-28">
-        <div className="container-page"><Reveal><SeoChecker t={t.checker} /></Reveal></div>
+        <div className="container-page"><Reveal><SeoChecker t={t.checker} questions={questions} /></Reveal></div>
       </section>
 
       {/* Case results: slider. */}

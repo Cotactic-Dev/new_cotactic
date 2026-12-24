@@ -3,7 +3,7 @@
 import { AlertTriangle, ArrowRight, CheckCircle2, Globe, Loader2, RotateCcw, Search } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import type { SeoContent } from "@/content/types";
+import type { LeadQuestion, SeoContent } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,7 @@ type Phase = "idle" | "checking" | "done";
 
 /** Mockup sample result, shown whatever URL is entered (and labelled as a sample). Issues per category. */
 const SAMPLE = { score: 68, issues: [3, 2, 1, 0] };
-const STEP_MS = 900;
+const STEP_MS = 1600; // mockup pace; the real check takes 10-30 s, which the questions fill
 
 /** "example.com", "www.example.com/page", "https://…" → hostname, or "" when it is not a plausible site address. */
 function hostOf(value: string) {
@@ -30,27 +30,44 @@ function hostOf(value: string) {
  * Free SEO check, MOCKUP. The flow is real (validate the URL → step through the four categories → result), but no
  * site is fetched: the result is a fixed sample with a visible "sample" notice. The real audit (PageSpeed Insights
  * + our own on-page / AI-readiness checks + lead capture) replaces `run` later.
+ *
+ * While the check runs the visitor answers short qualifying questions (the cotactic-form plugin's SEO questions),
+ * one tap each or "skip"; the result appears once both the check and the questions are done. Later the URL +
+ * answers go to the lead API as soon as the questions end, before any contact details.
  */
-export function SeoChecker({ t }: { t: Copy }) {
+export function SeoChecker({ t, questions }: { t: Copy; questions: LeadQuestion[] }) {
   const [value, setValue] = useState("");
   const [host, setHost] = useState("");
   const [error, setError] = useState(false);
   const [phase, setPhase] = useState<Phase>("idle");
   const [step, setStep] = useState(0);
+  const [checked, setChecked] = useState(false);
+  const [asked, setAsked] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   const reduced = usePrefersReducedMotion();
   const input = useRef<HTMLInputElement>(null);
   const result = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (phase !== "checking") return;
-    const last = step >= t.categories.length;
-    const timer = window.setTimeout(() => (last ? setPhase("done") : setStep((s) => s + 1)), last ? 300 : reduced ? 150 : STEP_MS);
+    if (step >= t.categories.length) return;
+    const timer = window.setTimeout(() => {
+      if (step + 1 >= t.categories.length) setChecked(true);
+      setStep(step + 1);
+    }, reduced ? 150 : STEP_MS);
     return () => window.clearTimeout(timer);
   }, [phase, step, t.categories.length, reduced]);
 
+  const view: Phase = phase === "checking" && checked && asked >= questions.length ? "done" : phase;
+
   useEffect(() => {
-    if (phase === "done") result.current?.focus({ preventScroll: true });
-  }, [phase]);
+    if (view === "done") result.current?.focus({ preventScroll: true });
+  }, [view]);
+
+  const answer = (key: string, choice: string | null) => {
+    if (choice) setAnswers((a) => ({ ...a, [key]: choice }));
+    setAsked((n) => n + 1);
+  };
 
   const run = (event: React.FormEvent) => {
     event.preventDefault();
@@ -63,6 +80,9 @@ export function SeoChecker({ t }: { t: Copy }) {
     setError(false);
     setHost(h);
     setStep(0);
+    setChecked(false);
+    setAsked(0);
+    setAnswers({});
     setPhase("checking");
   };
 
@@ -80,7 +100,7 @@ export function SeoChecker({ t }: { t: Copy }) {
       <div aria-hidden className="absolute -top-24 -right-24 size-80 rounded-full bg-gold/15 blur-[90px]" />
 
       <AnimatePresence mode="wait" initial={false}>
-        {phase === "idle" && (
+        {view === "idle" && (
           <motion.div key="idle" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4 }} className="relative mx-auto max-w-3xl text-center">
             <p className="eyebrow mb-4 text-gold">{t.eyebrow}</p>
             <h2 id="seo-check-title" className="text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.25] text-balance text-white">{t.heading}</h2>
@@ -114,28 +134,74 @@ export function SeoChecker({ t }: { t: Copy }) {
           </motion.div>
         )}
 
-        {phase === "checking" && (
-          <motion.div key="checking" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4 }} className="relative mx-auto max-w-xl">
+        {view === "checking" && (
+          <motion.div key="checking" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4 }} className="relative grid gap-8 lg:grid-cols-12 lg:gap-12">
             <h2 id="seo-check-title" className="sr-only">{t.heading}</h2>
-            <p role="status" className="flex items-center justify-center gap-3 text-center text-lg font-semibold">
-              <Globe aria-hidden className="size-5 text-gold" />
-              {t.checking.replace("{url}", host)}
-            </p>
-            <div aria-hidden className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/10">
-              <motion.div className="h-full rounded-full bg-gold" initial={{ width: "4%" }} animate={{ width: `${Math.max(4, (step / t.categories.length) * 100)}%` }} transition={{ duration: 0.5 }} />
+            {/* Progress of the (mock) check. */}
+            <div className="lg:col-span-5">
+              <p role="status" className="flex items-center gap-3 font-semibold sm:text-lg">
+                <Globe aria-hidden className="size-5 shrink-0 text-gold" />
+                <span className="[overflow-wrap:anywhere]">{t.checking.replace("{url}", host)}</span>
+              </p>
+              <div aria-hidden className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <motion.div className="h-full rounded-full bg-gold" initial={{ width: "4%" }} animate={{ width: `${Math.max(4, (step / t.categories.length) * 100)}%` }} transition={{ duration: 0.5 }} />
+              </div>
+              <ol className="mt-6 hidden gap-2 lg:grid">
+                {t.categories.map((c, i) => (
+                  <li key={c} className={cn("flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition-colors", i < step ? "bg-white/[0.06]" : i === step ? "bg-white/[0.03]" : "text-white/40")}>
+                    {i < step ? <CheckCircle2 aria-hidden className="size-4 shrink-0 text-gold" /> : i === step ? <Loader2 aria-hidden className="size-4 shrink-0 animate-spin" /> : <span aria-hidden className="size-4 shrink-0 rounded-full border border-white/25" />}
+                    {c}
+                  </li>
+                ))}
+              </ol>
             </div>
-            <ol className="mt-8 grid gap-3">
-              {t.categories.map((c, i) => (
-                <li key={c} className={cn("flex items-center gap-3 rounded-2xl border px-5 py-4 transition-colors", i < step ? "border-gold/40 bg-white/[0.06]" : i === step ? "border-white/25" : "border-line-dark text-white/40")}>
-                  {i < step ? <CheckCircle2 aria-hidden className="size-5 text-gold" /> : i === step ? <Loader2 aria-hidden className="size-5 animate-spin text-white" /> : <span aria-hidden className="size-5 rounded-full border border-white/25" />}
-                  {c}
-                </li>
-              ))}
-            </ol>
+
+            {/* Qualifying questions while waiting, one at a time. */}
+            <div className="rounded-[24px] bg-white p-5 text-navy sm:p-7 lg:col-span-7">
+              <AnimatePresence mode="wait" initial={false}>
+                {asked < questions.length ? (
+                  <motion.fieldset
+                    key={questions[asked].key}
+                    initial={reduced ? { opacity: 0 } : { opacity: 0, x: 24 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={reduced ? { opacity: 0 } : { opacity: 0, x: -24 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    className="min-w-0"
+                  >
+                    <p className="text-sm text-stone">{t.questionsIntro}</p>
+                    <div className="mt-4 flex items-baseline justify-between gap-4">
+                      <legend className="text-lg font-semibold sm:text-xl">{questions[asked].label}</legend>
+                      <span className="shrink-0 text-xs text-stone tabular-nums">{t.questionCount.replace("{n}", String(asked + 1)).replace("{total}", String(questions.length))}</span>
+                    </div>
+                    <div className="mt-5 grid grid-cols-2 gap-2">
+                      {questions[asked].choices?.map((choice) => (
+                        <button
+                          key={choice}
+                          type="button"
+                          onClick={() => answer(questions[asked].key, choice)}
+                          className={cn(
+                            "min-h-12 cursor-pointer rounded-xl border px-3 py-2 text-left text-[13px] leading-snug sm:text-sm transition-colors hover:border-navy hover:bg-gold/30",
+                            answers[questions[asked].key] === choice ? "border-navy bg-gold" : "border-line",
+                          )}
+                        >
+                          {choice}
+                        </button>
+                      ))}
+                    </div>
+                    <button type="button" onClick={() => answer(questions[asked].key, null)} className="mt-4 cursor-pointer text-sm text-stone underline underline-offset-4 hover:text-navy">{t.skip}</button>
+                  </motion.fieldset>
+                ) : (
+                  <motion.p key="wait" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex min-h-48 items-center justify-center gap-3 text-center font-semibold">
+                    <Loader2 aria-hidden className="size-5 animate-spin text-navy" />
+                    {t.waiting}
+                  </motion.p>
+                )}
+              </AnimatePresence>
+            </div>
           </motion.div>
         )}
 
-        {phase === "done" && (
+        {view === "done" && (
           <motion.div key="done" ref={result} tabIndex={-1} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.5 }} className="relative outline-none">
             <h2 id="seo-check-title" className="sr-only">{t.heading}</h2>
             <p className="mb-8 flex items-start gap-2.5 rounded-2xl bg-gold px-5 py-3 text-sm font-semibold text-navy">

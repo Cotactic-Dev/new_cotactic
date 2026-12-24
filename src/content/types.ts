@@ -238,6 +238,7 @@ export type SeoContent = {
     eyebrow: string; heading: string; body: string; label: string; placeholder: string; start: string; invalid: string;
     promises: string[]; checking: string; categories: string[]; score: string; issues: string; pass: string;
     sample: string; findingsTitle: string; findings: string[]; cta: string; again: string;
+    questionsIntro: string; questionCount: string; skip: string; waiting: string;
   };
   sub: string;
   clients: string;
