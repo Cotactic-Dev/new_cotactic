@@ -35,11 +35,11 @@ export function WpWorks({ t, images, cta }: { t: Copy; images: { logo: Img; shot
   const [current, rest] = counter.split(" / ");
 
   return (
-    <div>
+    <div className="lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
       {/* Counter + arrows. */}
       <div className="flex items-end justify-between gap-6">
         <p className="font-display leading-none tabular-nums" aria-live="polite" aria-atomic>
-          <span className="text-[clamp(3.5rem,8vw,6.5rem)] text-white/90">{current}</span>
+          <span className="text-[clamp(3.5rem,8vw,6.5rem)] text-white/90 lg:text-[clamp(3rem,7svh,5rem)]">{current}</span>
           {rest && <span className="ml-1 text-[clamp(1.25rem,2.4vw,2rem)] text-fog">/{rest}</span>}
         </p>
         <div className="flex gap-3 pb-2">
@@ -53,7 +53,7 @@ export function WpWorks({ t, images, cta }: { t: Copy; images: { logo: Img; shot
       </div>
 
       {/* Panels, stacked in one grid cell (fixed screenshot box so the height never jumps). */}
-      <div className="mt-8 grid border-t border-line-dark pt-10">
+      <div className="mt-8 grid border-t border-line-dark pt-10 lg:mt-5 lg:min-h-0 lg:flex-1 lg:grid-rows-[minmax(0,1fr)] lg:pt-6">
         {t.items.map((item, i) => {
           const active = i === index;
           const img = images[i];
@@ -66,20 +66,20 @@ export function WpWorks({ t, images, cta }: { t: Copy; images: { logo: Img; shot
               aria-hidden={!active}
               inert={!active}
               className={cn(
-                "col-start-1 row-start-1 grid gap-8 transition-[opacity,translate] duration-700 ease-[var(--ease-expo)] lg:grid-cols-12 lg:items-center lg:gap-12",
+                "col-start-1 row-start-1 grid gap-8 transition-[opacity,translate] duration-700 ease-[var(--ease-expo)] lg:min-h-0 lg:grid-cols-12 lg:items-center lg:gap-12",
                 active ? "opacity-100" : "pointer-events-none translate-y-4 opacity-0 motion-reduce:translate-y-0",
               )}
             >
               <div className="lg:col-span-4">
-                <span className="grid size-16 place-items-center overflow-hidden rounded-2xl bg-white p-2">
+                <span className="grid size-16 place-items-center overflow-hidden rounded-2xl bg-white p-2 lg:[@media(max-height:760px)]:hidden">
                   <Image {...img.logo} alt={img.logo.alt} sizes="64px" className="max-h-full w-auto object-contain" />
                 </span>
-                <p className="mt-6 text-sm text-fog">{item.company}</p>
+                <p className="mt-6 text-sm text-fog lg:[@media(max-height:760px)]:mt-0">{item.company}</p>
                 <h3 className="mt-2 font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.3] text-white">{item.title}</h3>
-                <a href="#contact" tabIndex={active ? undefined : -1} className="btn-cotactic mt-8">{cta}</a>
+                <a href="#contact" tabIndex={active ? undefined : -1} className="btn-cotactic mt-8 lg:[@media(max-height:760px)]:mt-5">{cta}</a>
               </div>
-              <div className="lg:col-span-8">
-                <div className="relative aspect-[1756/1280] w-full">
+              <div className="lg:col-span-8 lg:h-full lg:min-h-0">
+                <div className="relative aspect-[1756/1280] w-full lg:aspect-auto lg:h-full">
                   <Image
                     {...img.shot}
                     alt=""
@@ -97,7 +97,7 @@ export function WpWorks({ t, images, cta }: { t: Copy; images: { logo: Img; shot
       </div>
 
       {/* Logo strip = tabs. */}
-      <div role="tablist" aria-label={t.heading} onKeyDown={onKey} className="mt-10 flex flex-wrap gap-2.5">
+      <div role="tablist" aria-label={t.heading} onKeyDown={onKey} className="mt-10 flex flex-wrap gap-2.5 lg:mt-6">
         {t.items.map((item, i) => {
           const active = i === index;
           return (

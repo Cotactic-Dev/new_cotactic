@@ -139,10 +139,11 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
       </section>
 
       {/* Website showcase. */}
-      <section aria-labelledby="wp-works-title" className="bg-navy-2 py-20 text-white lg:py-28">
-        <div className="container-page">
+      {/* lg+: exactly one viewport tall (min 40rem); the screenshot takes whatever height is left. */}
+      <section aria-labelledby="wp-works-title" className="bg-navy-2 py-20 text-white lg:flex lg:h-svh lg:min-h-[40rem] lg:flex-col lg:pt-28 lg:pb-10">
+        <div className="container-page lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
           <WpHeading id="wp-works-title" heading={t.works.heading} />
-          <div className="mt-10"><WpWorks t={t.works} images={img.works} cta={t.works.cta} /></div>
+          <div className="mt-10 lg:mt-4 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"><WpWorks t={t.works} images={img.works} cta={t.works.cta} /></div>
         </div>
       </section>
 
