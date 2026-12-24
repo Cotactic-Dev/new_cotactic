@@ -184,7 +184,6 @@ export const wordpressPage = {
   hero: wpImg("hero", 1046, 962, "มาสคอต Cotactic กับหน้าเว็บไซต์ WordPress"),
   what: wpImg("what", 780, 706, "WordPress คือ"),
   pro: wpImg("pro", 780, 706, "Cotactic มืออาชีพรับทำเว็บไซต์ WordPress"),
-  up: wpImg("up", 61, 60),
   /** Pairs with `wordpress.services.items`. */
   services: [
     wpImg("svc-wordpress", 161, 161), wpImg("svc-ecommerce", 161, 161), wpImg("svc-redesign", 160, 161),
