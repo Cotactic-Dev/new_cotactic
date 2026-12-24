@@ -47,7 +47,10 @@ export function SeoServicesRail({ t, images, labels }: { t: Copy; images: Img[];
       </div>
       <ul
         ref={rail}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-[max(1.25rem,calc((100vw-1320px)/2+2.5rem))] pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        // Inset = the page container's left edge, so the first card lines up with the heading; scroll-padding
+        // makes snapping respect it. pt/-mt give the hover lift room (the rail clips vertically).
+        style={{ "--inset": "max(var(--pad), calc((100vw - 1320px) / 2 + var(--pad)))" } as React.CSSProperties}
+        className="-mt-3 flex snap-x snap-mandatory scroll-px-(--inset) gap-5 overflow-x-auto scroll-smooth px-(--inset) pt-3 pb-6 [scrollbar-width:none] [--pad:1.25rem] lg:[--pad:2.5rem] [&::-webkit-scrollbar]:hidden"
       >
         {t.items.map((s, i) => (
           <li key={s.title} className="w-[78vw] max-w-[22rem] shrink-0 snap-start sm:w-[22rem]">
