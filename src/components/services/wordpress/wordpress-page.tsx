@@ -106,7 +106,7 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
       </Panel>
 
       {/* Stat strip: navy with gold brush strokes (values all from the live copy). */}
-      <section aria-label={t.what.stat.label} className="relative isolate overflow-clip bg-navy py-14 text-white lg:py-16">
+      <section aria-label={t.what.stat.label} className="relative isolate overflow-clip bg-navy pt-16 pb-4 text-white lg:pt-20">
         <ul className="container-page grid gap-10 text-center sm:grid-cols-3">
           {stats.map((s, i) => (
             <li key={s.value}>
@@ -121,11 +121,12 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
         </ul>
       </section>
 
-      {/* Gold wave ribbon with the words sliding along it (between the navy stat strip and the navy services band). */}
-      <WaveRibbon words={marquee} separator="●" background="var(--paper)" />
+      {/* Gold wave ribbon with the words sliding along it, on navy so stat strip → wave → services read as one dark
+          stretch; lg height follows the wave's real extent (~24vw) so the ribbon is never cut at the band edges. */}
+      <WaveRibbon words={marquee} separator="●" background="var(--navy)" className="lg:h-[max(229px,22vw)]" />
 
       {/* Services: tilted cards on a gold panel, then the dark CTA bar. */}
-      <Panel tone="dark" aria-labelledby="wp-services-title">
+      <Panel tone="dark" aria-labelledby="wp-services-title" className="pt-6! lg:pt-4!">
         <GridLines />
         <div className="container-page">
           <WpHeading id="wp-services-title" heading={t.services.heading} accent />
