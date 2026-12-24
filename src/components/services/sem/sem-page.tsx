@@ -103,7 +103,7 @@ export function SemSections({ t, seoHref }: { t: SemContent; seoHref: string }) 
 
       {/* Why Cotactic: scroll dial (stacked list below lg / reduced motion). */}
       <section aria-labelledby="sem-why-title" className="relative overflow-clip bg-navy text-white">
-        <SemWhyWheel t={t.why} counter={t.wheel.counter} />
+        <SemWhyWheel t={t.why} cta={t.intro.cta} />
       </section>
 
       {/* Channels. */}

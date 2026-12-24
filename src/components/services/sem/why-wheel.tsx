@@ -1,102 +1,66 @@
-"use client";
-
-import { useState, useSyncExternalStore } from "react";
+import { ArrowUpRight, LayoutTemplate, Search, Target, UsersRound } from "lucide-react";
 import { SeoHeading } from "@/components/services/seo/parts";
+import { Reveal } from "@/components/shared/reveal";
 import type { SemContent } from "@/content/types";
 import { cn } from "@/lib/utils";
-import { WHEEL_PANELS } from "./wheel-panels";
-
-type Props = { t: SemContent["why"]; counter: string };
-
-const query = "(min-width: 64rem)";
-function subscribe(onChange: () => void) {
-  const media = window.matchMedia(query);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
-}
 
 const pad = (n: number) => String(n).padStart(2, "0");
+/** One large line icon per item (team, keyword, bidding, landing page), cropped by the card's corner. */
+const ICONS = [UsersRound, Search, Target, LayoutTemplate];
+
+/** Grid slots (lg): row 1 = 01, 02, gold CTA; row 2 shifted one column right = 03, 04. */
+const SLOTS = ["lg:col-start-1 lg:row-start-1", "lg:col-start-2 lg:row-start-1", "lg:col-start-2 lg:row-start-2", "lg:col-start-3 lg:row-start-2"];
 
 /**
- * "ทำไมต้อง COTACTIC" (lg+): four cards in a row; the one under the pointer / focused / tapped widens to show its
- * body and an abstract UI panel, the others narrow to number + title. Scrolling is never touched. Below lg: stacked
- * cards with everything visible. Reduced motion: the widening is instant.
+ * "ทำไมต้อง COTACTIC": staggered card grid on a faint blueprint grid. Each card: number + title at the top, body at
+ * the bottom left, a large gold line icon cropped by the bottom-right corner (turns/lifts on hover). A gold card closes
+ * the first row and links to the contact form. One column below lg.
  */
-export function SemWhyWheel(props: Props) {
-  const wide = useSyncExternalStore(subscribe, () => window.matchMedia(query).matches, () => false);
-  return wide ? <Expanding {...props} /> : <Stacked {...props} />;
-}
-
-function Expanding({ t }: Props) {
-  const [active, setActive] = useState(0);
-  const Panels = WHEEL_PANELS;
+export function SemWhyWheel({ t, cta }: { t: SemContent["why"]; cta: string }) {
   return (
-    <div className="container-page py-20 lg:py-28">
-      <SeoHeading id="sem-why-title" heading={t.heading} />
-      <div className="mt-12 flex h-[clamp(26rem,64svh,32rem)] gap-4">
-        {t.items.map((item, i) => {
-          const on = i === active;
-          const Panel = Panels[i];
-          return (
-            <div
-              key={item.title}
-              onPointerEnter={() => setActive(i)}
-              className={cn(
-                "relative flex min-w-0 flex-col overflow-hidden rounded-[28px] border p-7 transition-[flex-grow,background-color,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-                on ? "grow-[3.4] border-gold/40 bg-white/[0.07]" : "grow border-line-dark bg-white/[0.03] hover:bg-white/[0.05]",
-              )}
-              style={{ flexBasis: 0 }}
+    <div className="relative">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)] opacity-60"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px)",
+          backgroundSize: "60px 60px",
+        }}
+      />
+      <div className="container-page relative py-20 lg:py-28">
+        <SeoHeading id="sem-why-title" heading={t.heading} />
+        <div className="mt-12 grid gap-5 lg:grid-cols-3 lg:grid-rows-[repeat(2,minmax(17rem,auto))]">
+          {t.items.map((item, i) => {
+            const Icon = ICONS[i];
+            return (
+              <Reveal key={item.title} delay={i * 0.06} className={SLOTS[i]}>
+                <article className="group relative flex h-full min-h-[17rem] flex-col overflow-hidden rounded-[28px] border border-line-dark bg-white/[0.05] p-7 transition-[translate,background-color] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:bg-white/[0.08] sm:p-8">
+                  <span aria-hidden className="font-display text-sm text-gold tabular-nums">{pad(i + 1)}</span>
+                  <h3 className="relative z-10 mt-2 max-w-[16ch] text-[clamp(1.5rem,2vw,1.875rem)] leading-tight text-balance text-white">{item.title}</h3>
+                  <p className="relative z-10 mt-auto max-w-[56%] pt-8 text-sm leading-relaxed text-pretty text-fog">{item.body}</p>
+                  <Icon
+                    aria-hidden
+                    strokeWidth={1.25}
+                    className="absolute -right-8 -bottom-8 size-40 rotate-[-12deg] text-gold/90 drop-shadow-[0_10px_30px_rgba(254,211,18,0.25)] transition-[translate,rotate] duration-700 ease-[var(--ease-expo)] group-hover:-translate-x-2 group-hover:-translate-y-2 group-hover:rotate-0 xl:size-44"
+                  />
+                </article>
+              </Reveal>
+            );
+          })}
+          <Reveal delay={0.12} className="lg:col-start-3 lg:row-start-1">
+            <a
+              href="#contact"
+              className="group flex h-full min-h-[17rem] flex-col justify-between rounded-[28px] bg-gold p-7 text-navy transition-transform duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 sm:p-8"
             >
-              <h3 className="min-w-0">
-                <button
-                  type="button"
-                  aria-expanded={on}
-                  aria-controls={`sem-why-${i}`}
-                  onClick={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  className="flex w-full cursor-pointer flex-col items-start gap-4 text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none [&:focus-visible]:after:rounded-[28px] [&:focus-visible]:after:outline-2 [&:focus-visible]:after:outline-gold"
-                >
-                  <span aria-hidden className={cn("font-display text-5xl tabular-nums transition-colors duration-500", on ? "text-gold" : "text-white/30")}>{pad(i + 1)}</span>
-                  <span className={cn("leading-tight text-balance text-white transition-[font-size] duration-500", on ? "text-[clamp(1.5rem,2.2vw,2rem)]" : "text-lg")}>{item.title}</span>
-                </button>
-              </h3>
-              <div
-                id={`sem-why-${i}`}
-                aria-hidden={!on}
-                className={cn(
-                  "mt-auto grid grid-cols-[minmax(0,1fr)_minmax(0,17rem)] items-end gap-6 transition-[opacity,translate] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
-                  on ? "translate-y-0 opacity-100 delay-200 duration-500" : "pointer-events-none translate-y-4 opacity-0 duration-200",
-                )}
-              >
-                <p className="w-[min(32ch,100%)] min-w-[24ch] leading-relaxed text-pretty text-fog">{item.body}</p>
-                <div aria-hidden className="w-68 [&>div]:aspect-[4/3.6]"><Panel /></div>
-              </div>
-            </div>
-          );
-        })}
+              <span className="grid size-12 place-items-center rounded-full bg-navy text-gold transition-transform duration-500 ease-[var(--ease-expo)] group-hover:rotate-45">
+                <ArrowUpRight aria-hidden className="size-5" />
+              </span>
+              <span className={cn("max-w-[14ch] font-display text-[clamp(1.5rem,2.2vw,2.125rem)] leading-tight text-balance")}>{cta}</span>
+            </a>
+          </Reveal>
+        </div>
       </div>
-    </div>
-  );
-}
-
-function Stacked({ t }: Props) {
-  const Panels = WHEEL_PANELS;
-  return (
-    <div className="container-page py-20 lg:py-28">
-      <SeoHeading id="sem-why-title" heading={t.heading} />
-      <ol className="mt-12 grid gap-6 sm:grid-cols-2">
-        {t.items.map((item, i) => {
-          const Panel = Panels[i];
-          return (
-            <li key={item.title} className="rounded-[28px] border border-line-dark bg-white/[0.03] p-6 sm:p-8">
-              <span aria-hidden className="font-display text-3xl text-gold tabular-nums">{pad(i + 1)}</span>
-              <h3 className="mt-3 text-2xl leading-tight text-balance text-white">{item.title}</h3>
-              <p className="mt-3 leading-relaxed text-pretty text-fog">{item.body}</p>
-              <div aria-hidden className="mx-auto mt-6 max-w-sm"><Panel /></div>
-            </li>
-          );
-        })}
-      </ol>
     </div>
   );
 }

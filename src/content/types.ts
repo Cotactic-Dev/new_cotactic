@@ -283,7 +283,7 @@ type TitledText = { title: string; body: string };
 
 /**
  * Full content of the SEM / Google Ads page (live wording from the WordPress site, docs/scrape/SEM.md). Images: assets
- * `semPage`. `why` items pair with the wheel (01-04); `benefits` items pair with `semPage.benefits` icons.
+ * `semPage`. `why` items are the staggered cards (01-04); `benefits` items pair with `semPage.benefits` icons.
  */
 export type SemContent = {
   sub: string;
@@ -303,6 +303,4 @@ export type SemContent = {
   /** Cross-link banner to the SEO page; href is a site path (build with localePath). */
   seo: { text: string; href: string };
   clients: { heading: string };
-  /** "{n} / {total}" */
-  wheel: { counter: string };
 };
