@@ -9,6 +9,8 @@ import { ServiceHero, ServiceOutline } from "@/components/services/detail";
 import { SemHero, SemSections } from "@/components/services/sem/sem-page";
 import { SeoHero } from "@/components/services/seo/hero";
 import { SeoSections } from "@/components/services/seo/seo-page";
+import { WpHero } from "@/components/services/wordpress/hero";
+import { WordpressSections } from "@/components/services/wordpress/wordpress-page";
 import { getHome, getServicePage, hasLocale, localePath, locales } from "@/content";
 import { getPosts, summarise } from "@/lib/wp";
 
@@ -84,6 +86,18 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/o
               cta={home.nav.cta.label}
             />
             <SemSections t={page.sem} seoHref={localePath(lang, page.sem.seo.href)} />
+            <Testimonials t={home.testimonials} {...p} />
+          </>
+        ) : page.wordpress ? (
+          <>
+            <WpHero
+              back={{ label: t.back, href: localePath(lang, "/our-services/") }}
+              eyebrow={service.title}
+              heading={page.heading}
+              t={page.wordpress}
+              cta={home.nav.cta.label}
+            />
+            <WordpressSections t={page.wordpress} cta={home.nav.cta.label} />
             <Testimonials t={home.testimonials} {...p} />
           </>
         ) : (
