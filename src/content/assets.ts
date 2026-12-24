@@ -148,6 +148,36 @@ export const seoPage = {
 };
 
 /** Hero tunnel: Cotactic website-template screenshots (dark / luxury mood), 16:10 at height 720. */
+const semImg = (name: string, width: number, height: number, alt = "") => ({ src: `/images/sem/${name}.webp`, alt, width, height });
+/** SEM / Google Ads page images (Cotactic's own, from the WordPress site). */
+export const semPage = {
+  hero: semImg("hero", 500, 500, "มาสคอต Cotactic กับหน้าค้นหา Google"),
+  intro: semImg("intro", 1000, 1000, "บริการ SEM สร้างผลลัพธ์จากโฆษณา Google"),
+  up: semImg("up", 30, 30),
+  press: [
+    semImg("press-matichon-weekly", 411, 62, "มติชนสุดสัปดาห์"),
+    semImg("press-prachachat", 301, 60, "ประชาชาติธุรกิจ"),
+    semImg("press-khaosod", 265, 80, "ข่าวสด"),
+    semImg("press-post-today", 260, 100, "Post Today"),
+  ],
+  industries: [semImg("ind-finance", 60, 60), semImg("ind-realestate", 60, 60), semImg("ind-auto", 60, 60), semImg("ind-other", 60, 61)],
+  benefits: [semImg("why-1", 60, 60), semImg("why-2", 60, 60), semImg("why-3", 60, 60), semImg("why-4", 60, 60)],
+  channels: [
+    semImg("pf-facebook", 137, 136, "Facebook"),
+    semImg("pf-instagram", 137, 136, "Instagram"),
+    semImg("pf-google-ads", 96, 96, "Google Ads"),
+    semImg("pf-linkedin", 137, 136, "LinkedIn"),
+    semImg("pf-line", 512, 512, "LINE"),
+    semImg("pf-x", 96, 96, "X"),
+    semImg("pf-youtube", 96, 96, "YouTube"),
+    semImg("pf-tiktok", 96, 96, "TikTok"),
+  ],
+  clients: [
+    ["LPN"], ["Live Healthy"], ["Elephant Go Go (Hop-On Hop-Off)"], ["National Car Rental"], ["Holiday Inn Express"], ["Pimalai"],
+    ["Jetts Fitness"], ["BAM"], ["Siamchai"], ["The Next Tycoon"], ["AIRA"], ["SMT"],
+  ].map(([alt], i) => semImg(`client-${i + 1}`, 110, 110, alt)),
+};
+
 export const tunnelImages = [
   { src: "/images/tunnel/w01.webp", width: 1152, height: 720 },
   { src: "/images/tunnel/w02.webp", width: 1152, height: 720 },

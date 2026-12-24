@@ -225,7 +225,7 @@ export type ServiceDetail = {
   back: string;
   structure: string;
   placeholder: string;
-  pages: Record<string, { service: number; heading: string; sections: string[]; content?: SeoContent }>;
+  pages: Record<string, { service: number; heading: string; sections: string[]; content?: SeoContent; sem?: SemContent }>;
 };
 
 type Stat = { value: string; label: string };
@@ -278,3 +278,31 @@ export type LeadQuestion = {
   when?: { field: string; values: string[] };
 };
 export type LeadStep = { title: string; questions: LeadQuestion[] };
+
+type TitledText = { title: string; body: string };
+
+/**
+ * Full content of the SEM / Google Ads page (live wording from the WordPress site, docs/scrape/SEM.md). Images: assets
+ * `semPage`. `why` items pair with the wheel (01-04); `benefits` items pair with `semPage.benefits` icons.
+ */
+export type SemContent = {
+  sub: string;
+  /** Ad formats named in the live description; shown as tags in the hero (no figures). */
+  formats: string[];
+  why: { heading: string; items: TitledText[] };
+  channels: { heading: string; sub: string; services: string[] };
+  intro: {
+    heading: string;
+    body: string;
+    serviceTitle: string;
+    serviceBody: string;
+    industries: { name: string; label: string; body: string }[];
+    cta: string;
+  };
+  benefits: { heading: string; items: TitledText[] };
+  /** Cross-link banner to the SEO page; href is a site path (build with localePath). */
+  seo: { text: string; href: string };
+  clients: { heading: string };
+  /** "{n} / {total}" */
+  wheel: { counter: string };
+};

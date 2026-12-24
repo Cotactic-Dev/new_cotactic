@@ -4,7 +4,9 @@ import { Contact } from "@/components/sections/contact";
 import { FloatingContact } from "@/components/sections/floating-contact";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { SiteNav } from "@/components/sections/site-nav";
+import { Testimonials } from "@/components/sections/testimonials";
 import { ServiceHero, ServiceOutline } from "@/components/services/detail";
+import { SemHero, SemSections } from "@/components/services/sem/sem-page";
 import { SeoHero } from "@/components/services/seo/hero";
 import { SeoSections } from "@/components/services/seo/seo-page";
 import { getHome, getServicePage, hasLocale, localePath, locales } from "@/content";
@@ -70,6 +72,19 @@ export default async function ServiceDetailPage({ params }: PageProps<"/[lang]/o
               // The cotactic-form plugin's SEO questions, asked while the free check runs.
               questions={home.contact.form.steps.flatMap((s) => s.questions).filter((q) => q.key === "avg_order_value" || q.key === "seo_monthly_budget")}
             />
+          </>
+        ) : page.sem ? (
+          <>
+            <SemHero
+              back={{ label: t.back, href: localePath(lang, "/our-services/") }}
+              eyebrow={service.title}
+              heading={page.heading}
+              body={page.sem.sub}
+              formats={page.sem.formats}
+              cta={home.nav.cta.label}
+            />
+            <SemSections t={page.sem} seoHref={localePath(lang, page.sem.seo.href)} />
+            <Testimonials t={home.testimonials} {...p} />
           </>
         ) : (
           <>
