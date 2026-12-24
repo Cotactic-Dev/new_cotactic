@@ -18,7 +18,7 @@ function CtaBand({ text, cta }: { text: string; cta: string }) {
     <Reveal className="mt-14">
       <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[28px] border border-line-dark bg-navy-2 p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
         <div aria-hidden className="absolute -top-24 -left-16 -z-10 size-72 rounded-full bg-gold/15 blur-[90px]" />
-        <p className="max-w-[22ch] font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.3] text-white">{text}</p>
+        <p className="max-w-[22ch] text-balance font-display text-[clamp(1.5rem,2.8vw,2.25rem)] leading-[1.3] text-white">{text}</p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <a href={site.phone.href} className="inline-flex items-center gap-2 text-white transition-colors hover:text-gold">
             <Phone aria-hidden className="size-4" />
@@ -127,7 +127,7 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
           {t.good.items.map((g, i) => (
             <li key={g.title}>
               <Reveal delay={0.04 * (i % 3)} className="h-full">
-                <article className="group h-full rounded-[24px] border border-line bg-white p-7 transition-[translate,box-shadow] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1 hover:shadow-xl hover:shadow-navy/10">
+                <article className="group h-full rounded-[24px] border border-line bg-white p-7 transition-[translate] duration-500 ease-[var(--ease-expo)] hover:-translate-y-1">
                   <Image {...img.good[i]} alt="" sizes="48px" className="size-12 rounded-xl transition-transform duration-500 group-hover:scale-110" />
                   <h3 className="mt-6 text-lg font-semibold text-ink">{g.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-stone">{g.body}</p>
@@ -155,13 +155,14 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
               <WpHeading id="wp-functions-title" heading={t.functions.heading} tone="light" accent />
             </div>
           </div>
-          <ol className="relative grid gap-6 lg:col-span-7 lg:gap-10">
+          <div className="relative lg:col-span-7">
             <span aria-hidden className="absolute top-6 bottom-6 left-1/2 w-px bg-line" />
+            <ol className="relative grid gap-6 lg:gap-10">
             {t.functions.items.map((f, i) => {
               const tone = ["bg-gold text-ink", "bg-navy text-white", "bg-white text-ink border border-line", "bg-navy-2 text-white"][i % 4];
               const sub = i % 4 === 0 ? "text-ink/75" : i % 4 === 2 ? "text-stone" : "text-fog";
               return (
-                <li key={f.title} className="lg:sticky" style={{ top: `calc(8rem + ${i * 1.25}rem)` }}>
+                <li key={f.title} className="lg:motion-safe:sticky" style={{ top: `calc(8rem + ${i * 1.25}rem)` }}>
                   <Reveal>
                     <article className={cn("relative flex flex-col gap-5 rounded-[24px] p-7 shadow-xl sm:flex-row shadow-navy/10 sm:p-8", tone)}>
                       <Image {...img.functions[i]} alt="" sizes="56px" className="size-14 shrink-0 rounded-2xl" />
@@ -174,7 +175,8 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
                 </li>
               );
             })}
-          </ol>
+            </ol>
+          </div>
         </div>
       </section>
 
@@ -267,7 +269,7 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
                         <li key={tm.value + (tm.label ?? "")} className="flex items-start gap-2.5 rounded-2xl bg-gold-soft px-3.5 py-2.5 text-sm leading-snug">
                           <Clock aria-hidden className="mt-0.5 size-4 shrink-0 text-gold" />
                           <span>
-                            {tm.label && <span className="block text-fog">{tm.label}</span>}
+                            {tm.label && <span className="block text-white/80">{tm.label}</span>}
                             <span className="text-white">{tm.value}</span>
                           </span>
                         </li>

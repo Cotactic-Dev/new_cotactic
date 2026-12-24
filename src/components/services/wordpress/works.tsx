@@ -113,7 +113,7 @@ export function WpWorks({ t, images, cta }: { t: Copy; images: { logo: Img; shot
               tabIndex={active ? 0 : -1}
               onClick={() => go(i)}
               className={cn(
-                "grid size-14 cursor-pointer place-items-center rounded-2xl bg-white p-2 transition-[opacity,transform,box-shadow] duration-300",
+                "grid size-14 cursor-pointer place-items-center rounded-2xl bg-white p-2 transition-[opacity,translate] duration-300",
                 active ? "opacity-100 ring-2 ring-gold ring-offset-2 ring-offset-navy-2" : "opacity-45 hover:-translate-y-0.5 hover:opacity-100",
               )}
             >

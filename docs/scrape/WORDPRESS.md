@@ -93,6 +93,7 @@ Steps list (8 items) and the Basic / Standard / Business plan list are kept as l
   All-caps WORDPRESS in headings set as "WordPress".
 - `info@localhost` / `http://localhost:8045/` (Docker copy artefacts) → `info@cotactic.com` / `cotactic.com` (live values).
 - "9 ปี" → `{years}` (pro intro, its first item title + body, last FAQ answer).
+- Invisible word joiners (U+2060) inside เต็มรูป|แบบ (hero sub), การใช้|งาน (function title) and ข้อ|ตกลง (step 4 time) so the browser cannot break those words mid-word.
 
 ## Flagged, NOT changed
 - FAQ says a WordPress site takes "1–45 วัน", but the process steps add up to roughly 8–10 weeks for a 10-page site.
