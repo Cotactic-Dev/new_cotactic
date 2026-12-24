@@ -32,6 +32,9 @@ let navigatingUntil = 0;
 const startNavigation = () => { navigatingUntil = performance.now() + 4000; };
 const endNavigation = () => { navigatingUntil = 0; };
 
+/** True while an anchor link glide is in progress (stepped sections must let it pass). */
+export const isAnchorGliding = () => performance.now() < navigatingUntil;
+
 let holdTimer: number | undefined;
 /** Hold the page for `ms` (default 500), then let it scroll again. Re-calling restarts the hold. */
 export function holdScrollFor(ms = 500) {
@@ -39,6 +42,21 @@ export function holdScrollFor(ms = 500) {
   window.clearTimeout(holdTimer);
   holdScroll(true);
   holdTimer = window.setTimeout(() => holdScroll(false), ms);
+}
+
+/**
+ * Glide the page to `y` (px from the top) — used by stepped sections to settle on a step once the user stops
+ * scrolling. Never fights an anchor glide in progress. Returns false when it did nothing.
+ */
+export function glideTo(y: number, onComplete: () => void, duration = 0.7) {
+  if (performance.now() < navigatingUntil) return false;
+  if (instance) {
+    instance.scrollTo(y, { duration, easing: (t) => 1 - Math.pow(1 - t, 3), onComplete });
+  } else {
+    window.scrollTo({ top: y, behavior: "smooth" });
+    window.setTimeout(onComplete, duration * 1000 + 150);
+  }
+  return true;
 }
 
 /**
