@@ -2,7 +2,7 @@ import { ArrowUpRight, Clock, Phone } from "lucide-react";
 import Image from "next/image";
 import { Accordion } from "@/components/sections/faq/accordion";
 import { Reveal } from "@/components/shared/reveal";
-import { Marquee } from "@/components/ui/marquee";
+import { WaveRibbon } from "@/components/shared/wave-ribbon";
 import { NumberRoll } from "@/components/text-fx/number-roll";
 import { semPage, wordpressPage as img } from "@/content/assets";
 import { site } from "@/content/site";
@@ -15,8 +15,8 @@ import { WpWorks } from "./works";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Card styles from the decorear court page (Cotactic CI, full-bleed bands): a navy stat strip, a huge outlined
- * marquee, tilted white service cards, a dark tabbed feature panel and numbered cards with the number in the corner.
+ * Card styles from the decorear court page (Cotactic CI, full-bleed bands): a navy stat strip, a gold wave
+ * ribbon (WaveRibbon), tilted white service cards, a dark tabbed feature panel and numbered cards with the number in the corner.
  */
 function Panel({ tone = "light", className, children, ...rest }: React.ComponentProps<"section"> & { tone?: "light" | "dark" | "gold" }) {
   return (
@@ -121,17 +121,8 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
         </ul>
       </section>
 
-      {/* Huge outlined marquee. */}
-      <div aria-hidden className="overflow-hidden bg-paper py-10 lg:py-14">
-        <Marquee repeat={4} className="[--duration:38s] [--gap:3rem]">
-          {marquee.map((w) => (
-            <span key={w} className="flex items-center gap-12 font-display text-[clamp(4rem,10vw,9rem)] leading-none text-transparent uppercase [-webkit-text-stroke:1.5px_var(--color-navy)]">
-              {w}
-              <span className="size-[0.35em] rounded-full bg-gold" />
-            </span>
-          ))}
-        </Marquee>
-      </div>
+      {/* Gold wave ribbon with the words sliding along it (between the navy stat strip and the navy services band). */}
+      <WaveRibbon words={marquee} separator="●" background="var(--paper)" />
 
       {/* Services: tilted cards on a gold panel, then the dark CTA bar. */}
       <Panel tone="dark" aria-labelledby="wp-services-title">
