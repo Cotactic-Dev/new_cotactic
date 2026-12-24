@@ -10,6 +10,7 @@ import type { SeoContent } from "@/content/types";
 import type { PostSummary } from "@/lib/blog-format";
 import { cn } from "@/lib/utils";
 import { SeoCases } from "./cases";
+import { SeoChecker } from "./checker";
 import { SeoIndustries } from "./industries";
 import { SeoMeasure } from "./measure";
 import { ArticleLink, SeoHeading } from "./parts";
@@ -32,6 +33,11 @@ export function SeoSections({ t, posts, blogHref }: { t: SeoContent; posts: Post
             </span>
           ))}
         </Marquee>
+      </section>
+
+      {/* Free SEO check (mockup: sample result, clearly labelled). */}
+      <section aria-labelledby="seo-check-title" className="bg-mist pb-20 text-ink lg:pb-28">
+        <div className="container-page"><Reveal><SeoChecker t={t.checker} /></Reveal></div>
       </section>
 
       {/* Case results: slider. */}

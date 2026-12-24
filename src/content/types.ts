@@ -233,6 +233,12 @@ type ArticleLink = { label: string; href: string };
 
 /** Full content of the SEO service page (live cotactic.com wording, docs/scrape/SEO.md). Images: assets `seoPage`. */
 export type SeoContent = {
+  /** Free SEO check (mockup: sample result, no real audit yet). Draft copy, not from the live site. */
+  checker: {
+    eyebrow: string; heading: string; body: string; label: string; placeholder: string; start: string; invalid: string;
+    promises: string[]; checking: string; categories: string[]; score: string; issues: string; pass: string;
+    sample: string; findingsTitle: string; findings: string[]; cta: string; again: string;
+  };
   sub: string;
   clients: string;
   cases: { heading: string; prev: string; next: string; chart: string; items: { name: string; tagline: string; body: string; metrics: Stat[] }[] };
