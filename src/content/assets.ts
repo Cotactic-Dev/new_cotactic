@@ -178,6 +178,38 @@ export const semPage = {
   ].map(([alt], i) => semImg(`client-${i + 1}`, 110, 110, alt)),
 };
 
+/** WordPress website service page images (Cotactic's own, from the WordPress site; docs/scrape/WORDPRESS.md). */
+const wpImg = (name: string, width: number, height: number, alt = "") => ({ src: `/images/wordpress/${name}.webp`, alt, width, height });
+export const wordpressPage = {
+  hero: wpImg("hero", 1046, 962, "มาสคอต Cotactic กับหน้าเว็บไซต์ WordPress"),
+  what: wpImg("what", 780, 706, "WordPress คือ"),
+  pro: wpImg("pro", 780, 706, "Cotactic มืออาชีพรับทำเว็บไซต์ WordPress"),
+  up: wpImg("up", 61, 60),
+  /** Pairs with `wordpress.services.items`. */
+  services: [
+    wpImg("svc-wordpress", 161, 161), wpImg("svc-ecommerce", 161, 161), wpImg("svc-redesign", 160, 161),
+    wpImg("svc-speed", 400, 400), wpImg("svc-marketing", 400, 400), wpImg("svc-maintenance", 160, 161),
+  ],
+  good: [1, 2, 3, 4, 5, 6, 7, 8].map((n) => wpImg(`good-${n}`, 120, 121)),
+  /** Pairs with `wordpress.works.items`: logo + website screenshot (transparent composites). */
+  works: [
+    { logo: wpImg("work-winnerlight-logo", 100, 100, "Winlight"), shot: wpImg("work-winnerlight", 1756, 1280) },
+    { logo: wpImg("work-kjl-logo", 100, 100, "KJL"), shot: wpImg("work-kjl", 1756, 1280) },
+    { logo: wpImg("work-khk-logo", 100, 100, "KHK Shoes"), shot: wpImg("work-khk", 1756, 1280) },
+    { logo: wpImg("work-freshour-logo", 100, 100, "Freshour"), shot: wpImg("work-freshour", 1756, 1280) },
+    { logo: wpImg("work-drivesure-logo", 100, 100, "Drive Sure"), shot: wpImg("work-drivesure", 1756, 1280) },
+    { logo: wpImg("work-wings-logo", 36, 26, "Wings Infinity"), shot: wpImg("work-wings", 878, 780) },
+    { logo: wpImg("work-aira-logo", 138, 67, "AIRA"), shot: wpImg("work-aira", 878, 640) },
+    { logo: wpImg("client-6", 110, 110, "Right Invites"), shot: wpImg("work-rightinvites", 879, 640) },
+    { logo: wpImg("client-5", 110, 110, "Grene"), shot: wpImg("work-grene", 878, 640) },
+  ],
+  /** Live reuses the e-commerce icon for Lead Generation (4th). */
+  functions: [wpImg("fn-1", 61, 61), wpImg("fn-2", 61, 61), wpImg("fn-3", 61, 61), wpImg("fn-3", 61, 61)],
+  trust: [1, 2, 3, 4].map((n) => wpImg(`trust-${n}`, 60, 61)),
+  clients: ["PSS — Pattana Supply Service", "Best Express", "Evrynet", "Cogistics", "Grene", "Right Invites"].map((alt, i) => wpImg(`client-${i + 1}`, 110, 110, alt)),
+  steps: [1, 2, 3, 4].map((n) => wpImg(`step-${n}`, 121, 121)),
+};
+
 export const tunnelImages = [
   { src: "/images/tunnel/w01.webp", width: 1152, height: 720 },
   { src: "/images/tunnel/w02.webp", width: 1152, height: 720 },

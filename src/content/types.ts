@@ -225,7 +225,7 @@ export type ServiceDetail = {
   back: string;
   structure: string;
   placeholder: string;
-  pages: Record<string, { service: number; heading: string; sections: string[]; content?: SeoContent; sem?: SemContent }>;
+  pages: Record<string, { service: number; heading: string; sections: string[]; content?: SeoContent; sem?: SemContent; wordpress?: WordpressContent }>;
 };
 
 type Stat = { value: string; label: string };
@@ -305,4 +305,29 @@ export type SemContent = {
   clients: { heading: string };
   /** "{n} / {total}" */
   wheel: { counter: string };
+};
+
+/**
+ * Full content of the WordPress website service page (live wording from the WordPress site, docs/scrape/WORDPRESS.md).
+ * Images: assets `wordpressPage`; item arrays pair by index with its icon/image arrays. Two-part headings are
+ * [lead, tail] (tail set in a muted tone). `\n` in FAQ answers = line break.
+ */
+export type WordpressContent = {
+  sub: string;
+  /** Line under the h1 + the chips built from it (live copy). */
+  tagline: string;
+  badges: string[];
+  price: { label: string; value: string };
+  press: string;
+  what: { heading: string; body: string[]; stat: { prefix: string; value: number; suffix: string; label: string; source: { label: string; href: string } } };
+  services: { heading: [string, string]; items: TitledText[]; cta: string };
+  good: { heading: [string, string]; items: TitledText[] };
+  /** "{n}" / "{total}" in counter. */
+  works: { heading: string; counter: string; prev: string; next: string; items: { company: string; title: string }[]; cta: string };
+  functions: { heading: [string, string]; items: TitledText[] };
+  pro: { heading: [string, string]; body: string; items: TitledText[]; cta: string };
+  trust: { heading: [string, string]; items: TitledText[] };
+  clients: { heading: string };
+  process: { heading: string; items: { title: string; body: string; time: { label?: string; value: string }[] }[] };
+  faq: { heading: [string, string]; items: TitledText[] };
 };
