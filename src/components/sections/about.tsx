@@ -1,4 +1,3 @@
-import { Building2, Magnet, Megaphone } from "lucide-react";
 import Image from "next/image";
 import { ButtonLink } from "@/components/shared/button-link";
 import { Section } from "@/components/shared/section";
@@ -6,10 +5,8 @@ import { InlinePlatformPills } from "@/components/text-fx/inline-photos";
 import { Marquee } from "@/components/ui/marquee";
 import type { SectionProps } from "@/content/types";
 import { AboutBadge } from "./about/badge";
-import { Reveal } from "@/components/shared/reveal";
 
-/** Icons for the three highlights, in order (Brand Awareness, Lead Generation, B2B Marketing). */
-const HIGHLIGHT_ICONS = [Megaphone, Magnet, Building2];
+import { Reveal } from "@/components/shared/reveal";
 
 export function About({ t, locale }: SectionProps<"about">) {
   const logos = t.media.map((logo) => (
@@ -39,25 +36,17 @@ export function About({ t, locale }: SectionProps<"about">) {
           </Reveal>
           <Reveal delay={0.1}><p className="mt-8 text-lg leading-relaxed text-stone">{t.paragraphs[0]}</p></Reveal>
           <Reveal delay={0.18}>
-          {/* Highlights as tiles: index, icon chip and label; hover turns the tile navy and the chip gold. */}
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3">
-            {t.highlights.map((label, i) => {
-              const Icon = HIGHLIGHT_ICONS[i % HIGHLIGHT_ICONS.length];
-              return (
-                <li
-                  key={label}
-                  className="group relative flex items-center gap-4 overflow-hidden rounded-2xl bg-white p-4 ring-1 ring-line transition-colors duration-500 hover:bg-navy hover:text-white sm:flex-col sm:items-start sm:gap-8 sm:p-5"
-                >
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-mist text-navy transition-[background-color,transform] duration-500 group-hover:-rotate-12 group-hover:bg-gold">
-                    <Icon aria-hidden className="size-5" />
-                  </span>
-                  <span className="font-display text-lg leading-tight lg:text-xl">{label}</span>
-                  <span aria-hidden className="absolute top-4 right-5 font-display text-xs tracking-[0.2em] text-stone tabular-nums transition-colors duration-500 group-hover:text-gold">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </li>
-              );
-            })}
+          {/* Highlights as editorial rows: a gold fill sweeps in from the left on hover and the label slides along. */}
+          <ul className="mt-8 border-t border-line">
+            {t.highlights.map((label, i) => (
+              <li key={label} className="group relative overflow-hidden border-b border-line">
+                <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-gold transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-x-100" />
+                <div className="relative flex items-baseline gap-5 px-1 py-4 transition-[padding] duration-500 ease-[var(--ease-expo)] group-hover:px-5 sm:gap-8">
+                  <span className="w-8 shrink-0 text-sm text-stone tabular-nums transition-colors group-hover:text-navy">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-[1.75rem] leading-tight sm:text-[2.25rem] lg:text-[2.75rem]">{label}</span>
+                </div>
+              </li>
+            ))}
           </ul>
           </Reveal>
           <Reveal delay={0.26}><ButtonLink href={t.cta.href} className="mt-10">{t.cta.label}</ButtonLink></Reveal>
