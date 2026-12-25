@@ -3,47 +3,26 @@ import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { OutlineFill } from "@/components/text-fx/outline-fill";
-import { serviceImages, team } from "@/content/assets";
+import { serviceImages } from "@/content/assets";
 import type { SectionProps } from "@/content/types";
 import { cn } from "@/lib/utils";
 
-/** Fanned team photos beside the statement ("an agency that works like your own team"). */
-const PHOTOS = [
-  { img: team.office, className: "left-0 top-6 w-[62%] -rotate-6 z-10" },
-  { img: team.kitchen, className: "right-0 top-0 w-[58%] rotate-[5deg] z-20" },
-  { img: team.villa, className: "left-[14%] bottom-0 w-[70%] -rotate-1 z-30" },
-];
 const TILT = ["lg:-rotate-2", "lg:rotate-1 lg:translate-y-6", "lg:-rotate-1"];
 
 /**
- * Why Cotactic: the scroll-filled statement next to a fan of real team photos, then the three reasons as
+ * Why Cotactic: the scroll-filled statement, then the three reasons as
  * tilted white cards with big corner numbers, and a navy closing card with the mascot at its laptop.
  */
 export function Beliefs({ t, locale }: SectionProps<"beliefs">) {
   return (
     <Section id="why" aria-labelledby="why-title" className="overflow-x-clip bg-paper py-18 text-ink lg:py-32">
-      <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
-        <div className="@container lg:col-span-7">
-          <OutlineFill
-            lines={t.statement}
-            className={locale === "th"
-              ? "text-[min(16cqw,clamp(3rem,7.5vw,7.5rem))] leading-[1.2]"
-              : "text-[min(12cqw,clamp(3rem,7.5vw,7.5rem))] leading-[0.95] uppercase"}
-          />
-        </div>
-        <Reveal className="relative mx-auto aspect-[5/4] w-full max-w-[34rem] lg:col-span-5">
-          {PHOTOS.map(({ img, className }) => (
-            <div
-              key={img.src}
-              className={cn(
-                "absolute rounded-[20px] bg-white p-2 shadow-[0_24px_60px_-20px_rgb(4_25_54/0.45)] transition-transform duration-500 hover:z-40 hover:rotate-0 hover:scale-[1.04]",
-                className,
-              )}
-            >
-              <Image src={img.src} width={img.width} height={img.height} alt="" sizes="(min-width: 1024px) 22rem, 70vw" className="aspect-[4/3] w-full rounded-[14px] object-cover" />
-            </div>
-          ))}
-        </Reveal>
+      <div className="@container">
+        <OutlineFill
+          lines={t.statement}
+          className={locale === "th"
+            ? "text-[min(13cqw,clamp(3rem,9vw,8.5rem))] leading-[1.2]"
+            : "text-[min(10cqw,clamp(3rem,9vw,8.5rem))] leading-[0.95] uppercase"}
+        />
       </div>
 
       <SectionHeading
