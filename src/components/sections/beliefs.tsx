@@ -54,7 +54,6 @@ export function Beliefs({ t, locale }: SectionProps<"beliefs">) {
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span aria-hidden className="block h-1 w-10 rounded-full bg-gold" />
                 <h3 className="relative mt-16 text-2xl text-balance lg:mt-24 lg:text-[1.75rem]">{title}</h3>
                 <p className="relative mt-2 text-stone">{body}</p>
               </div>
