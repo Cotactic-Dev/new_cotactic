@@ -44,7 +44,7 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
         <div
           className={cn(
             s.mascot,
-            "pointer-events-none absolute top-1/2 max-sm:top-[54%] left-1/2 z-10 w-[min(60svh,35rem)] [translate:calc(-50%+var(--px,0)*-8px)_calc(min(68svh,40rem)*0.6-100%+var(--py,0)*-6px)] max-sm:w-[37svh] max-sm:[translate:-50%_calc(42svh*0.6-100%)]",
+            "pointer-events-none absolute top-1/2 max-sm:top-[54%] left-1/2 z-10 w-[min(60svh,35rem)] [translate:calc(-50%+var(--px,0)*-8px)_calc(min(68svh,40rem)*0.45-100%+var(--py,0)*-6px)] max-sm:w-[37svh] max-sm:[translate:-50%_calc(42svh*0.6-100%)]",
           )}
         >
           <Image src={heroMascot.src} width={heroMascot.width} height={heroMascot.height} alt="" priority sizes="(min-width: 640px) 29rem, 70vw" className="h-auto w-full drop-shadow-[0_30px_40px_rgb(0_0_0/0.45)]" />
