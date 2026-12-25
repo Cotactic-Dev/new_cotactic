@@ -23,14 +23,14 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
   return (
     <Section id="top" aria-labelledby="top-title" contained={false} padded={false} className="bg-navy text-white">
       <div className="relative isolate flex h-svh min-h-[36rem] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(55%_60%_at_50%_48%,#163E71_0%,#041936_72%)]">
-        {/* Thin rings around the oval (outside it, since the oval itself is clip-path animated). */}
-        <div aria-hidden className={cn(s.fade, "absolute top-1/2 left-1/2 -z-10 aspect-[3/4.2] h-[calc(min(68svh,40rem)+1.75rem)] -translate-x-1/2 -translate-y-[46%] rounded-full border border-gold/35 max-sm:h-[calc(52svh+1.75rem)]")} />
-        <div aria-hidden className={cn(s.fade, "absolute top-1/2 left-1/2 -z-10 aspect-[3/4.2] h-[calc(min(68svh,40rem)+4.5rem)] -translate-x-1/2 -translate-y-[46%] rounded-full border border-white/10 max-sm:h-[calc(52svh+4.5rem)]")} />
+        {/* Behind the oval: a soft halo and a ghost oval tilted off-axis (no outlines). */}
+        <div aria-hidden className={cn(s.fade, "absolute top-1/2 left-1/2 -z-20 size-[min(90svh,52rem)] -translate-x-1/2 -translate-y-[46%] rounded-full bg-[radial-gradient(closest-side,rgb(22_62_113/0.9),rgb(22_62_113/0.35)_55%,transparent)] blur-2xl")} />
+        <div aria-hidden className={cn(s.fade, "absolute top-1/2 left-1/2 -z-10 aspect-[3/4.2] h-[min(68svh,40rem)] -translate-x-[38%] -translate-y-[44%] rotate-[9deg] rounded-full bg-[linear-gradient(160deg,rgb(199_210_219/0.16),rgb(22_62_113/0.25)_45%,transparent_85%)] max-sm:h-[52svh]")} />
         {/* Oval picture. */}
         <div
           className={cn(
             s.oval,
-            "absolute top-1/2 left-1/2 -z-10 aspect-[3/4.2] h-[min(68svh,40rem)] -translate-x-1/2 -translate-y-[46%] overflow-hidden rounded-full bg-navy-2 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.6)] max-sm:h-[52svh]",
+            "absolute top-1/2 left-1/2 -z-10 aspect-[3/4.2] h-[min(68svh,40rem)] -translate-x-1/2 -translate-y-[46%] overflow-hidden rounded-full bg-navy-2 shadow-[0_50px_120px_-30px_rgb(0_0_0/0.75)] max-sm:h-[52svh]",
           )}
         >
           <Image
@@ -43,11 +43,12 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
             className="size-full object-cover object-[49%_50%]"
           />
           <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(4_25_54/0.45)_100%)]" />
+          <div aria-hidden className="absolute inset-0 rounded-full shadow-[inset_0_2px_0_rgb(255_255_255/0.18),inset_0_-40px_80px_-20px_rgb(4_25_54/0.6)]" />
         </div>
 
         <h1
           id="top-title"
-          className="pointer-events-none mt-[4svh] font-display text-[clamp(2.5rem,11vw,9.5rem)] leading-[0.92] uppercase [text-shadow:0_4px_40px_rgb(4_25_54/0.35)]"
+          className="pointer-events-none mt-[4svh] font-display text-[clamp(2.5rem,11vw,9.5rem)] leading-[0.92] uppercase [text-shadow:0_2px_4px_rgb(4_25_54/0.55),0_6px_24px_rgb(4_25_54/0.65),0_12px_60px_rgb(0_0_0/0.45)]"
         >
           {words.map((w, i) => (
             <span key={i} className={s.line} style={{ "--i": i, "--to": SHIFT[Math.min(i, SHIFT.length - 1)] } as CSSProperties}>
