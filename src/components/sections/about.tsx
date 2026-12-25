@@ -5,6 +5,7 @@ import { InlinePlatformPills } from "@/components/text-fx/inline-photos";
 import { Marquee } from "@/components/ui/marquee";
 import type { SectionProps } from "@/content/types";
 import { AboutBadge } from "./about/badge";
+import { StickerChips } from "./about/sticker-chips";
 
 import { Reveal } from "@/components/shared/reveal";
 
@@ -36,18 +37,7 @@ export function About({ t, locale }: SectionProps<"about">) {
           </Reveal>
           <Reveal delay={0.1}><p className="mt-8 text-lg leading-relaxed text-stone">{t.paragraphs[0]}</p></Reveal>
           <Reveal delay={0.18}>
-          {/* Highlights as editorial rows: a gold fill sweeps in from the left on hover and the label slides along. */}
-          <ul className="mt-8 border-t border-line">
-            {t.highlights.map((label, i) => (
-              <li key={label} className="group relative overflow-hidden border-b border-line">
-                <span aria-hidden className="absolute inset-0 origin-left scale-x-0 bg-gold transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-x-100" />
-                <div className="relative flex items-baseline gap-5 px-1 py-4 transition-[padding] duration-500 ease-[var(--ease-expo)] group-hover:px-5 sm:gap-8">
-                  <span className="w-8 shrink-0 text-sm text-stone tabular-nums transition-colors group-hover:text-navy">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-display text-[1.75rem] leading-tight sm:text-[2.25rem] lg:text-[2.75rem]">{label}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <StickerChips labels={t.highlights} className="mt-8 mb-4" />
           </Reveal>
           <Reveal delay={0.26}><ButtonLink href={t.cta.href} className="mt-10">{t.cta.label}</ButtonLink></Reveal>
         </div>
