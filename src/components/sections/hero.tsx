@@ -61,7 +61,7 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
 
         <h1
           id="top-title"
-          className="pointer-events-none mt-[4svh] font-display max-sm:absolute max-sm:top-[13%] max-sm:left-10 max-sm:mt-0 text-[clamp(2.5rem,11vw,9.5rem)] leading-[0.92] uppercase [text-shadow:0_2px_4px_rgb(4_25_54/0.55),0_6px_24px_rgb(4_25_54/0.65),0_12px_60px_rgb(0_0_0/0.45)]"
+          className="pointer-events-none mt-[4svh] font-display max-sm:absolute max-sm:top-[13%] max-sm:left-[3.5rem] max-sm:mt-0 text-[clamp(2.5rem,11vw,9.5rem)] leading-[0.92] uppercase"
         >
           {words.map((w, i) => (
             <span key={i} className={cn(s.line, "relative", i === last ? "z-20" : "z-0")} style={{ "--i": i, "--to": SHIFT[Math.min(i, SHIFT.length - 1)] } as CSSProperties}>

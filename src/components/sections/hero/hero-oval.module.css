@@ -34,13 +34,22 @@
   transform: translateX(var(--to));
   animation: line-shift 1.2s cubic-bezier(0.76, 0, 0.24, 1) calc(1.05s + var(--i) * 0.07s) both;
 }
+/* The mask only cuts along the bottom while the word rises, then opens fully so the shadow is never
+   clipped into a box (iOS Safari showed hard-edged dark rectangles with overflow: clip). */
 .mask {
   display: block;
-  overflow: clip;
   padding-block: 0.04em;
+  clip-path: inset(-1em);
+  animation: mask-cut 0.9s step-end calc(0.25s + var(--i) * 0.09s) both;
 }
+@keyframes mask-cut {
+  from { clip-path: inset(-1em -1em 0 -1em); }
+  to { clip-path: inset(-1em); }
+}
+/* Shadow follows what is painted (fill, or just the stroke on the outlined word), never a filled box. */
 .word {
   display: block;
+  filter: drop-shadow(0 2px 3px rgb(4 25 54 / 0.7)) drop-shadow(0 8px 18px rgb(0 0 0 / 0.45));
   animation: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i) * 0.09s) both;
 }
 @keyframes line-shift {
@@ -74,6 +83,7 @@
   .mascot,
   .float,
   .line,
+  .mask,
   .word,
   .fade,
   .spin {
