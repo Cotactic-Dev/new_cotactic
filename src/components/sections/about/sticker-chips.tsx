@@ -21,8 +21,8 @@ export function StickerChips({ labels, className }: { labels: string[]; classNam
     <ul className={cn("grid grid-cols-2 items-center gap-x-1.5 gap-y-2 sm:flex sm:flex-wrap sm:gap-0", className)}>
       {labels.map((label, i) => {
         const look = LOOK[i % LOOK.length];
-        // Phones: the first two split the row, the third sits below at its own width.
-        const cell = i < 2 ? "text-center" : "col-span-2 w-fit";
+        // Phones: the first two split the row, the third sits centred below at its own width.
+        const cell = i < 2 ? "text-center" : "col-span-2 w-fit justify-self-center";
         return (
           <motion.li
             key={label}
