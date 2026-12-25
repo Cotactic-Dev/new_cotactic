@@ -2,6 +2,7 @@
 
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 let instance: Lenis | null = null;
@@ -51,6 +52,33 @@ export function holdScrollFor(ms = 500) {
  * - autoToggle pauses Lenis while the page sets `overflow: hidden` (e.g. the mobile menu).
  */
 export function SmoothScroll() {
+  const pathname = usePathname();
+
+  // Client-side page change (e.g. the nav logo): Lenis keeps animating towards the old page's scroll target,
+  // so the new page could open halfway down. Jump to the top (or to the hash target) at once.
+  useEffect(() => {
+    if (window.location.hash) return;
+    instance?.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  // A link to the page already open (no hash), such as the logo on the home page: glide back to the top.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(link instanceof HTMLAnchorElement) || link.target === "_blank") return;
+      const url = new URL(link.href, window.location.href);
+      const here = (p: string) => p.replace(/\/$/, "");
+      if (url.origin !== window.location.origin || url.hash || here(url.pathname) !== here(window.location.pathname)) return;
+      event.preventDefault();
+      if (instance) instance.scrollTo(0, { force: true });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lenis: Lenis | null = null;
