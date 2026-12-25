@@ -18,9 +18,11 @@ const LOOK = [
 export function StickerChips({ labels, className }: { labels: string[]; className?: string }) {
   const reduce = usePrefersReducedMotion();
   return (
-    <ul className={cn("flex flex-wrap items-center gap-x-1 gap-y-1.5 sm:gap-0", className)}>
+    <ul className={cn("grid grid-cols-2 items-center gap-x-1.5 gap-y-2 sm:flex sm:flex-wrap sm:gap-0", className)}>
       {labels.map((label, i) => {
         const look = LOOK[i % LOOK.length];
+        // Phones: the first two split the row, the third sits below at its own width.
+        const cell = i < 2 ? "text-center" : "col-span-2 w-fit";
         return (
           <motion.li
             key={label}
@@ -31,7 +33,8 @@ export function StickerChips({ labels, className }: { labels: string[]; classNam
             transition={{ type: "spring", stiffness: 380, damping: 18, delay: reduce ? 0 : i * 0.12 }}
             style={{ rotate: look.rotate }}
             className={cn(
-              "relative cursor-default rounded-full px-4 py-2.5 font-display text-[0.8125rem] leading-none uppercase shadow-[0_14px_30px_-12px_rgb(4_25_54/0.5)] sm:px-8 sm:py-4 sm:text-2xl lg:text-[1.75rem]",
+              "relative cursor-default rounded-full px-3 py-3 font-display text-sm leading-none whitespace-nowrap uppercase shadow-[0_14px_30px_-12px_rgb(4_25_54/0.5)] sm:px-8 sm:py-4 sm:text-2xl lg:text-[1.75rem]",
+              cell,
               look.className,
             )}
           >
