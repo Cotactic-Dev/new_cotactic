@@ -120,6 +120,16 @@
   &:hover {
     animation: btn-pulse 1.5s infinite;
   }
+  /* Phones: content buttons grow to the full row; two side by side share it equally (they wrap when the
+     labels do not fit). Opt out with .btn-auto. */
+  @media (width < 40rem) {
+    &:not(.btn-auto) {
+      flex: 1 1 0%;
+      width: 100%;
+      min-width: max-content;
+      padding-inline: 1rem;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     &:hover { animation: none; }
   }
@@ -285,3 +295,4 @@
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
 }
+
