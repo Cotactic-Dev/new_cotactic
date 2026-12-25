@@ -1,61 +1,91 @@
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import Image from "next/image";
+import type { CSSProperties } from "react";
 import { Section } from "@/components/shared/section";
 import { heroPhoto } from "@/content/assets";
 import type { SectionProps } from "@/content/types";
-import { MascotSlices, type SliceFit } from "./hero/mascot-slices";
+import { cn } from "@/lib/utils";
+import s from "./hero/hero-oval.module.css";
 
-// The big mascot is ≈49% across the artwork. Desktop: artwork 92% of the hero height, bottom-aligned, mascot
-// centred (head clear of the nav, headline over its lower half). Phones: upper part of the screen, text below.
-const DESKTOP: SliceFit = { height: 0.92, focusX: 0.49, targetX: 0.5 };
-const MOBILE: SliceFit = { height: 0.5, focusX: 0.49, targetX: 0.5, top: 0.1 };
+/** Final sideways position of each headline line (first word left, later words further right). */
+const SHIFT = ["clamp(-9rem,-9vw,-1rem)", "clamp(0.5rem,3vw,3rem)", "clamp(3rem,15vw,15rem)"];
 
 /**
- * Home hero: full-screen navy stage, the Cotactic mascot artwork redrawn as rippling horizontal slices
- * (slit-scan, follows the pointer), and the headline set large bottom-left with its
- * last word outlined. Previous hero (Three.js review tunnel) is kept in ./hero-tunnel.tsx.
+ * Home hero: navy stage, the Cotactic mascot in a tall oval at the centre, the headline set huge across it.
+ * On load (CSS only) the oval opens from a slit, each word rises out of a mask with the lines stacked flush
+ * left, then the lines glide sideways to staggered positions around the oval. Reduced motion: final layout.
+ * Earlier heroes are kept in ./hero-slices.tsx (slit-scan mascot) and ./hero-tunnel.tsx (Three.js tunnel).
  */
 export function Hero({ t, locale }: SectionProps<"hero">) {
   const words = t.h1.trim().split(/\s+/);
-  const tail = words.length > 1 ? words.pop()! : "";
-  const lead = words.join(" ");
+  const last = words.length - 1;
 
   return (
     <Section id="top" aria-labelledby="top-title" contained={false} padded={false} className="bg-navy text-white">
-      <div className="relative isolate flex h-svh min-h-[36rem] flex-col justify-end overflow-hidden bg-navy pb-[clamp(2.5rem,8svh,5rem)]">
-        <MascotSlices
-          src={heroPhoto.src}
-          width={heroPhoto.width}
-          height={heroPhoto.height}
-          desktop={DESKTOP}
-          mobile={MOBILE}
-          className="absolute inset-0 -z-20"
-        />
-        {/* Legibility: navy wash from the left (desktop) and from the bottom (all sizes). */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(4_25_54/0.7)_0%,rgb(4_25_54/0.25)_30%,transparent_50%)] max-lg:hidden" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,#041936_0%,rgb(4_25_54/0.85)_22%,transparent_55%)] max-lg:bg-[linear-gradient(0deg,#041936_0%,#041936_38%,transparent_62%)]" />
-        {/* Soften the artwork's top edge into the navy. */}
-        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-[22%] bg-[linear-gradient(180deg,#041936_0%,transparent_100%)]" />
-        <div className="container-page relative">
-          <p className="eyebrow text-gold!">Cotactic Media</p>
-          <h1 id="top-title" className="mt-4 font-display text-[clamp(2.5rem,min(7vw,11svh),7.5rem)] leading-[0.95] uppercase">
-            {lead}
-            {tail && (
-              <>
-                {" "}
-                <span className="text-transparent [-webkit-text-stroke:1.5px_var(--color-white)] lg:[-webkit-text-stroke-width:2px]">{tail}</span>
-              </>
-            )}
-          </h1>
-          <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between lg:mt-8">
-            <p lang={locale} className="max-w-[38ch] text-balance text-white/80 lg:text-lg">{t.sub}</p>
-            <a
-              href={t.cta.href}
-              className="group inline-flex w-fit items-center gap-2 border-b border-gold pb-1.5 font-display text-sm tracking-[0.14em] text-white uppercase transition-colors hover:text-gold lg:text-base"
-            >
-              {t.cta.label}
-              <ArrowDownRight aria-hidden className="size-4 text-gold transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-            </a>
-          </div>
+      <div className="relative isolate flex h-svh min-h-[36rem] flex-col items-center justify-center overflow-hidden bg-[radial-gradient(55%_60%_at_50%_48%,#163E71_0%,#041936_72%)]">
+        {/* Thin rings around the oval (outside it, since the oval itself is clip-path animated). */}
+        <div aria-hidden className={cn(s.fade, "absolute top-1/2 left-1/2 -z-10 aspect-[3/4.2] h-[calc(min(68svh,40rem)+1.75rem)] -translate-x-1/2 -translate-y-[46%] rounded-full border border-gold/35 max-sm:h-[calc(52svh+1.75rem)]")} />
+        <div aria-hidden className={cn(s.fade, "absolute top-1/2 left-1/2 -z-10 aspect-[3/4.2] h-[calc(min(68svh,40rem)+4.5rem)] -translate-x-1/2 -translate-y-[46%] rounded-full border border-white/10 max-sm:h-[calc(52svh+4.5rem)]")} />
+        {/* Oval picture. */}
+        <div
+          className={cn(
+            s.oval,
+            "absolute top-1/2 left-1/2 -z-10 aspect-[3/4.2] h-[min(68svh,40rem)] -translate-x-1/2 -translate-y-[46%] overflow-hidden rounded-full bg-navy-2 shadow-[0_40px_120px_-20px_rgb(0_0_0/0.6)] max-sm:h-[52svh]",
+          )}
+        >
+          <Image
+            src={heroPhoto.src}
+            width={heroPhoto.width}
+            height={heroPhoto.height}
+            alt=""
+            priority
+            sizes="(min-width: 640px) 30rem, 70vw"
+            className="size-full object-cover object-[49%_50%]"
+          />
+          <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(4_25_54/0.45)_100%)]" />
+        </div>
+
+        <h1
+          id="top-title"
+          className="pointer-events-none mt-[4svh] font-display text-[clamp(2.5rem,11vw,9.5rem)] leading-[0.92] uppercase [text-shadow:0_4px_40px_rgb(4_25_54/0.35)]"
+        >
+          {words.map((w, i) => (
+            <span key={i} className={s.line} style={{ "--i": i, "--to": SHIFT[Math.min(i, SHIFT.length - 1)] } as CSSProperties}>
+              <span className={s.mask}>
+                <span
+                  className={cn(
+                    s.word,
+                    i === last && last > 0 && "text-transparent [-webkit-text-stroke:1.5px_var(--color-white)] lg:[-webkit-text-stroke-width:2px]",
+                  )}
+                >
+                  {w}
+                </span>
+              </span>
+              {i < last && " "}
+            </span>
+          ))}
+        </h1>
+
+        {/* Bottom bar: sub left, circular CTA right. */}
+        <div className={cn(s.fade, "container-page absolute inset-x-0 bottom-[clamp(1.5rem,5svh,3rem)] flex items-end justify-between gap-6")}>
+          <p lang={locale} className="max-w-[30ch] text-sm text-balance text-white/80 lg:text-base">{t.sub}</p>
+          <a
+            href={t.cta.href}
+            aria-label={t.cta.label}
+            className="group relative grid size-28 shrink-0 place-items-center rounded-full text-white transition-colors hover:text-gold lg:size-32"
+          >
+            <svg aria-hidden viewBox="0 0 100 100" className={cn(s.spin, "absolute inset-0 size-full")}>
+              <defs>
+                <path id="hero-cta-ring" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
+              </defs>
+              <text className="fill-current text-[9.5px] tracking-[0.18em]">
+                <textPath href="#hero-cta-ring">{`${t.cta.label} • ${t.cta.label} • `}</textPath>
+              </text>
+            </svg>
+            <span className="grid size-11 place-items-center rounded-full bg-gold text-navy transition-transform duration-300 group-hover:scale-110">
+              <ArrowDown aria-hidden className="size-5" />
+            </span>
+          </a>
         </div>
       </div>
     </Section>

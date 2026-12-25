@@ -1,0 +1,77 @@
+/* Home hero intro: CSS-only so it starts as soon as the stylesheet lands (no JS, no hydration wait). */
+
+/* Oval picture: opens from a thin horizontal slit, the image settles from a slight zoom, then breathes. */
+.oval {
+  animation: oval-open 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.oval img {
+  animation:
+    oval-zoom 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both,
+    oval-breathe 9s ease-in-out 2s infinite alternate;
+}
+@keyframes oval-open {
+  from { clip-path: inset(48% 0% 48% 0% round 999px); }
+  to { clip-path: inset(0% 0% 0% 0% round 999px); }
+}
+@keyframes oval-zoom {
+  from { transform: scale(1.25); }
+  to { transform: scale(1.04); }
+}
+@keyframes oval-breathe {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.12); }
+}
+
+/* Headline: each line rises out of its own mask, all stacked flush left; then the lines glide sideways to
+   staggered positions (--to), so the words end up spread around the oval. */
+.line {
+  display: block;
+  width: fit-content;
+  transform: translateX(var(--to));
+  animation: line-shift 1.2s cubic-bezier(0.76, 0, 0.24, 1) calc(1.05s + var(--i) * 0.07s) both;
+}
+.mask {
+  display: block;
+  overflow: clip;
+  padding-block: 0.04em;
+}
+.word {
+  display: block;
+  animation: word-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.25s + var(--i) * 0.09s) both;
+}
+@keyframes line-shift {
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--to)); }
+}
+@keyframes word-rise {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+
+/* Supporting copy and the CTA badge fade up after the headline lands. */
+.fade {
+  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.9s both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(1rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Circular CTA label turns slowly. */
+.spin {
+  animation: spin 18s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oval,
+  .oval img,
+  .line,
+  .word,
+  .fade,
+  .spin {
+    animation: none;
+  }
+}
