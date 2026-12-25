@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import Image from "next/image";
-import { createRef, useEffect, useMemo, useState, type RefObject } from "react";
+import { createRef, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { cn } from "@/lib/utils";
 
 type Pic = { src: string; alt: string; width: number; height: number };
@@ -22,11 +22,9 @@ const LAYER_BG = ["bg-navy-2", "bg-[#163E71]", "bg-paper", "bg-gold"];
 export function StickyFeatures({
   items,
   visuals,
-  icons,
 }: {
   items: { title: string; body: string }[];
   visuals: Visual[];
-  icons: Pic[];
 }) {
   const [active, setActive] = useState(0);
   const heads = useMemo(() => items.map(() => createRef<HTMLHeadingElement>()), [items]);
@@ -52,12 +50,8 @@ export function StickyFeatures({
             className="lg:flex lg:min-h-[80svh] lg:flex-col lg:justify-center"
           >
             <Frame visual={visuals[i]} className={cn("mb-8 aspect-[4/3] lg:hidden", LAYER_BG[i % LAYER_BG.length])} />
-            <div className="flex items-center gap-4">
-              <span className="font-display text-sm tracking-[0.2em] text-gold">{pad(i + 1)}</span>
-              <span aria-hidden className="h-px w-16 bg-gold/60" />
-              <Image src={icons[i].src} alt="" width={icons[i].width} height={icons[i].height} className="size-9 rounded-xl" />
-            </div>
-            <h3 ref={heads[i]} className="mt-6 text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.25] text-balance text-white">{it.title}</h3>
+            <StepNumber n={i + 1} total={items.length} />
+            <h3 ref={heads[i]} className="mt-4 text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.25] text-balance text-white">{it.title}</h3>
             <p className="mt-5 max-w-[46ch] leading-relaxed text-white/75 lg:text-lg">{it.body}</p>
           </li>
         ))}
@@ -80,6 +74,31 @@ export function StickyFeatures({
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * Big step number: an outlined numeral whose gold fill rises from the bottom as it scrolls up through the
+ * viewport (same wipe as the pinned pictures), with "/ 04" and a rule that draws out beside it.
+ */
+function StepNumber({ n, total }: { n: number; total: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.95", "start 0.45"] });
+  const clipPath = useTransform(scrollYProgress, (p) => `inset(${(1 - p) * 100}% 0% 0% 0%)`);
+  const y = useTransform(scrollYProgress, [0, 1], ["18%", "0%"]);
+  const rule = useTransform(scrollYProgress, [0.3, 1], [0, 1]);
+  const num = pad(n);
+  return (
+    <div ref={ref} className="flex items-end gap-4">
+      <motion.span style={{ y }} className="relative block font-display text-[clamp(4.5rem,9vw,8rem)] leading-[0.85] tabular-nums">
+        <span className="text-transparent [-webkit-text-stroke:1.5px_rgb(254_211_18/0.55)]">{num}</span>
+        <motion.span aria-hidden style={{ clipPath }} className="absolute inset-0 text-gold">{num}</motion.span>
+      </motion.span>
+      <span className="mb-2 flex items-center gap-3 font-display text-sm tracking-[0.2em] text-white/50">
+        / {pad(total)}
+        <motion.span aria-hidden style={{ scaleX: rule }} className="block h-px w-16 origin-left bg-gold/60" />
+      </span>
     </div>
   );
 }

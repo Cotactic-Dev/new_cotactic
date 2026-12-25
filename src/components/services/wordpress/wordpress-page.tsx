@@ -209,7 +209,7 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
         <div className="container-page">
           <WpHeading id="wp-functions-title" heading={t.functions.heading} accent />
           <div className="mt-12 lg:mt-0">
-            <StickyFeatures items={t.functions.items} visuals={img.functionVisuals} icons={img.functions} />
+            <StickyFeatures items={t.functions.items} visuals={img.functionVisuals} />
           </div>
         </div>
       </Panel>
