@@ -204,6 +204,13 @@ export const wordpressPage = {
   ],
   /** Live reuses the e-commerce icon for Lead Generation (4th). */
   functions: [wpImg("fn-1", 61, 61), wpImg("fn-2", 61, 61), wpImg("fn-3", 61, 61), wpImg("fn-3", 61, 61)],
+  /** Pictures for the sticky "functions" list (own artwork + a site we built); swap for dedicated art when it exists. */
+  functionVisuals: [
+    { ...wpImg("pro", 780, 706), fit: "contain" as const },
+    { ...wpImg("what", 780, 706), fit: "contain" as const },
+    { ...wpImg("work-khk", 1756, 1280), fit: "screen" as const },
+    { ...wpImg("hero", 1046, 962), fit: "contain" as const },
+  ],
   trust: [1, 2, 3, 4].map((n) => wpImg(`trust-${n}`, 60, 61)),
   clients: ["PSS — Pattana Supply Service", "Best Express", "Evrynet", "Cogistics", "Grene", "Right Invites"].map((alt, i) => wpImg(`client-${i + 1}`, 110, 110, alt)),
   steps: [1, 2, 3, 4].map((n) => wpImg(`step-${n}`, 121, 121)),

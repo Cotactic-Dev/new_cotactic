@@ -8,7 +8,7 @@ import { semPage, wordpressPage as img } from "@/content/assets";
 import { site } from "@/content/site";
 import type { WordpressContent } from "@/content/types";
 import { cn } from "@/lib/utils";
-import { FeatureTabs } from "./feature-tabs";
+import { StickyFeatures } from "./sticky-features";
 import { GridLines, WpHeading } from "./parts";
 import { WpWorks } from "./works";
 
@@ -16,7 +16,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
  * Card styles from the decorear court page (Cotactic CI, full-bleed bands): a navy stat strip, a gold wave
- * ribbon (WaveRibbon), tilted white service cards, a dark tabbed feature panel and numbered cards with the number in the corner.
+ * ribbon (WaveRibbon), tilted white service cards, a dark sticky feature list (picture pinned right, swaps with the copy) and numbered cards with the number in the corner.
  */
 function Panel({ tone = "light", className, children, ...rest }: React.ComponentProps<"section"> & { tone?: "light" | "dark" | "gold" }) {
   return (
@@ -39,17 +39,35 @@ function Panel({ tone = "light", className, children, ...rest }: React.Component
 /** Dark rounded CTA bar: live CTA line + phone + contact button. */
 function CtaBand({ text, cta, className }: { text: string; cta: string; className?: string }) {
   return (
-    <Reveal className={className}>
-      <div className="relative isolate flex flex-col gap-6 overflow-hidden rounded-[28px] bg-navy p-7 text-white sm:p-9 lg:flex-row lg:items-center lg:justify-between">
-        <div aria-hidden className="absolute -top-24 -left-16 -z-10 size-72 rounded-full bg-gold/20 blur-[90px]" />
-        <p className="max-w-[24ch] font-display text-[clamp(1.375rem,2.6vw,2rem)] leading-[1.3] text-balance">{text}</p>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <a href={site.phone.href} className="inline-flex items-center gap-2 transition-colors hover:text-gold">
-            <Phone aria-hidden className="size-4" />
-            <span className="tabular-nums">{site.phone.display}</span>
-          </a>
-          <a href="#contact" className="btn-cotactic">{cta}</a>
+    <Reveal className={cn("pt-16 sm:pt-20", className)}>
+      <div className="group relative isolate rounded-[32px] bg-gold text-navy">
+        {/* Decorative outlined brand word, clipped to the card. */}
+        <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden rounded-[32px] [mask-image:linear-gradient(90deg,transparent_25%,black_70%)] max-lg:hidden">
+          <span className="absolute -right-6 -bottom-[0.32em] font-display text-[clamp(5rem,13vw,11rem)] leading-none whitespace-nowrap text-transparent uppercase opacity-20 [-webkit-text-stroke:1.5px_var(--navy)]">
+            WordPress
+          </span>
         </div>
+        <div className="grid items-end gap-8 p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:gap-12 lg:p-12 lg:pr-[min(30rem,38%)]">
+          <div>
+            <p className="max-w-[18ch] font-display text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.2] text-balance">{text}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#contact" className="btn-ink">{cta}<ArrowUpRight aria-hidden className="size-4" /></a>
+              <a href={site.phone.href} className="inline-flex items-center gap-2 rounded-full border border-navy/30 px-5 py-3 font-medium transition-colors hover:border-navy hover:bg-navy hover:text-white">
+                <Phone aria-hidden className="size-4" />
+                <span className="tabular-nums">{site.phone.display}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+        {/* Mascot artwork breaking out of the top edge (desktop), tilted like the service cards. */}
+        <Image
+          src="/images/services/wordpress.webp"
+          alt=""
+          width={520}
+          height={328}
+          sizes="(min-width: 1024px) 28rem, 0px"
+          className="pointer-events-none absolute right-8 bottom-4 w-[min(30rem,38%)] -rotate-3 drop-shadow-[0_24px_40px_rgb(4_25_54/0.35)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-0 max-lg:hidden"
+        />
       </div>
     </Reveal>
   );
@@ -148,7 +166,7 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
               </li>
             ))}
           </ul>
-          <CtaBand text={t.services.cta} cta={cta} className="mt-14 [&>div]:bg-navy-2 [&>div]:ring-1 [&>div]:ring-line-dark" />
+          <CtaBand text={t.services.cta} cta={cta} className="mt-6" />
         </div>
       </Panel>
 
@@ -188,13 +206,11 @@ export function WordpressSections({ t, cta }: { t: WordpressContent; cta: string
 
       {/* Functions: dark tabbed feature panel. */}
       <Panel tone="dark" aria-labelledby="wp-functions-title">
-        <div className="container-page grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
-            <WpHeading id="wp-functions-title" heading={t.functions.heading} accent />
+        <div className="container-page">
+          <WpHeading id="wp-functions-title" heading={t.functions.heading} accent />
+          <div className="mt-12 lg:mt-0">
+            <StickyFeatures items={t.functions.items} visuals={img.functionVisuals} icons={img.functions} />
           </div>
-          <Reveal delay={0.1} className="lg:col-span-8">
-            <FeatureTabs items={t.functions.items} icons={img.functions} label={t.functions.heading.join(" ")} />
-          </Reveal>
         </div>
       </Panel>
 
