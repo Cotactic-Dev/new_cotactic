@@ -6,23 +6,29 @@ import { OutlineFill } from "@/components/text-fx/outline-fill";
 import { serviceImages } from "@/content/assets";
 import type { SectionProps } from "@/content/types";
 import { cn } from "@/lib/utils";
+import { BeliefsMark } from "./beliefs-mark";
 
 const TILT = ["lg:-rotate-2", "lg:rotate-1 lg:translate-y-6", "lg:-rotate-1"];
 
 /**
- * Why Cotactic: the scroll-filled statement, then the three reasons as
+ * Why Cotactic: the scroll-filled statement beside the glass Cotactic mark turning with the scroll, then the three reasons as
  * tilted white cards with big corner numbers, and a navy closing card with the mascot at its laptop.
  */
 export function Beliefs({ t, locale }: SectionProps<"beliefs">) {
   return (
     <Section id="why" aria-labelledby="why-title" className="overflow-x-clip bg-paper py-18 text-ink lg:py-32">
-      <div className="@container">
-        <OutlineFill
-          lines={t.statement}
-          className={locale === "th"
-            ? "text-[min(13cqw,clamp(3rem,9vw,8.5rem))] leading-[1.2]"
-            : "text-[min(10cqw,clamp(3rem,9vw,8.5rem))] leading-[0.95] uppercase"}
-        />
+      <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="@container lg:col-span-7">
+          <OutlineFill
+            lines={t.statement}
+            className={locale === "th"
+              ? "text-[min(16cqw,clamp(3rem,7.5vw,7.5rem))] leading-[1.2]"
+              : "text-[min(12cqw,clamp(3rem,7.5vw,7.5rem))] leading-[0.95] uppercase"}
+          />
+        </div>
+        <div className="max-lg:mx-auto max-lg:w-[70%] lg:col-span-5">
+          <BeliefsMark />
+        </div>
       </div>
 
       <SectionHeading
