@@ -81,12 +81,12 @@ export function Hero({ t, locale }: SectionProps<"hero">) {
         </h1>
 
         {/* Bottom bar: sub left, circular CTA right. */}
-        <div className={cn(s.fade, "container-page absolute inset-x-0 bottom-[clamp(1.5rem,5svh,3rem)] flex items-end justify-between gap-6")}>
+        <div className={cn(s.fade, "container-page absolute inset-x-0 bottom-[clamp(1.5rem,5svh,3rem)] flex max-lg:bottom-[calc(5.25rem+env(safe-area-inset-bottom))] items-end justify-between gap-6")}>
           <p lang={locale} className="max-w-[30ch] text-sm text-balance text-white/80 lg:text-base">{t.sub}</p>
           <a
             href={t.cta.href}
             aria-label={t.cta.label}
-            className="group relative grid size-28 shrink-0 place-items-center rounded-full text-white transition-colors hover:text-gold lg:size-32"
+            className="group relative grid size-28 shrink-0 max-lg:hidden place-items-center rounded-full text-white transition-colors hover:text-gold lg:size-32"
           >
             <svg aria-hidden viewBox="0 0 100 100" className={cn(s.spin, "absolute inset-0 size-full")}>
               <defs>

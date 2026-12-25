@@ -50,7 +50,12 @@
       },
       "langLabel": "เปลี่ยนภาษา",
       "menuLabel": "เปิดเมนู",
-      "closeLabel": "ปิดเมนู"
+      "closeLabel": "ปิดเมนู",
+      "tabs": {
+        "label": "เมนูหลัก",
+        "home": "หน้าแรก",
+        "more": "เพิ่มเติม"
+      }
     },
     "hero": {
       "h1": "Digital Marketing Agency",

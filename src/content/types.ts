@@ -42,6 +42,8 @@ export type Home = {
     langLabel: string; // aria-label for the TH/EN switch
     menuLabel: string;
     closeLabel: string;
+    /** Mobile bottom tab bar: nav landmark label and the two tabs that are not nav links. */
+    tabs: { label: string; home: string; more: string };
   };
   hero: {
     h1: string;

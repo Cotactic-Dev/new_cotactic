@@ -5,6 +5,7 @@ import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Home } from "@/content/types";
 import { usePrefersReducedMotion } from "@/lib/use-reduced-motion";
+import { OPEN_MENU_EVENT } from "./tab-bar";
 
 export function NavHeader({ children }: { children: ReactNode }) {
   const header = useRef<HTMLElement>(null);
@@ -37,6 +38,16 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
   const [open, setOpen] = useState(false);
   const reduce = usePrefersReducedMotion();
 
+  // Opened by the bottom tab bar's "more" tab.
+  useEffect(() => {
+    const show = () => {
+      dialog.current?.showModal();
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_MENU_EVENT, show);
+    return () => window.removeEventListener(OPEN_MENU_EVENT, show);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
@@ -63,7 +74,7 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
           dialog.current?.showModal();
           setOpen(true);
         }}
-        className="grid size-11 place-items-center rounded-full bg-white/10 shadow-[inset_1px_1px_0_rgb(255_255_255/.35)]"
+        className="hidden"
       >
         <Menu aria-hidden />
       </button>
@@ -71,7 +82,7 @@ export function MobileMenu({ t, children }: { t: Home["nav"]; children: ReactNod
         id="mobile-menu"
         ref={dialog}
         aria-label={t.menuLabel}
-        className="fixed inset-x-2 top-22 bottom-auto mx-auto mt-0 max-h-[calc(100dvh-6.5rem)] w-auto max-w-none overflow-y-auto overscroll-contain rounded-xl bg-navy/70 text-white shadow-[inset_1px_1px_0_rgb(255_255_255/.35),0_20px_60px_rgb(0_0_0/.3)] backdrop-blur-[22px] backdrop-saturate-[1.8] backdrop:bg-navy/25 md:inset-x-4"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(20rem,86vw)] max-w-none overflow-y-auto overscroll-contain bg-navy/95 pb-[env(safe-area-inset-bottom)] text-white shadow-[inset_1px_0_0_rgb(255_255_255/.15),-20px_0_60px_rgb(0_0_0/.35)] backdrop-blur-[22px] backdrop:bg-black/50 open:motion-safe:animate-[drawer-in_.35s_cubic-bezier(.16,1,.3,1)]"
         onClose={() => {
           setOpen(false);
           button.current?.focus({ preventScroll: true });

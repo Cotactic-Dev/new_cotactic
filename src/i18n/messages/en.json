@@ -50,7 +50,12 @@
       },
       "langLabel": "Change language",
       "menuLabel": "Open menu",
-      "closeLabel": "Close menu"
+      "closeLabel": "Close menu",
+      "tabs": {
+        "label": "Main menu",
+        "home": "Home",
+        "more": "More"
+      }
     },
     "hero": {
       "h1": "Digital Marketing Agency",

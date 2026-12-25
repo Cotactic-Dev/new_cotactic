@@ -91,7 +91,7 @@ export function ContactMenu({ t, locale }: SectionProps<"floating">) {
         lang={locale}
         inert={!visible}
         className={cn(
-          "fixed right-5 bottom-5 z-40 flex flex-col-reverse items-end gap-3 lg:right-10 lg:bottom-8",
+          "fixed right-5 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 flex flex-col-reverse items-end gap-3 lg:right-10 lg:bottom-8",
           "motion-safe:transition-[translate,opacity] motion-safe:duration-350 motion-safe:ease-[var(--ease-expo)]",
           !visible && "pointer-events-none opacity-0 motion-safe:translate-y-4",
         )}

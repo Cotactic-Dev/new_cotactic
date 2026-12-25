@@ -6,6 +6,7 @@ import { logoWhite } from "@/content/assets";
 import type { Home, SectionProps } from "@/content/types";
 import { NavHeader, MobileMenu } from "./site-nav/navigation";
 import { ServicesMenu } from "./site-nav/services-menu";
+import { TabBar } from "./site-nav/tab-bar";
 
 /** `page` = path after the locale (e.g. "/about-us/"), so the language switch stays on the same page. */
 export function SiteNav({ t, locale, services, page = "/" }: SectionProps<"nav"> & { services: Home["platforms"]; page?: string }) {
@@ -27,6 +28,7 @@ export function SiteNav({ t, locale, services, page = "/" }: SectionProps<"nav">
   const cta = <ButtonLink href={t.cta.href} className="min-h-10 px-5 text-[0.9375rem]!">{t.cta.label}</ButtonLink>;
 
   return (
+    <>
     <NavHeader>
       <Link href={localePath(locale)} className="justify-self-start">
         <Image {...logoWhite} alt={logoWhite.alt} preload sizes="126px" className="h-7 w-auto" />
@@ -48,7 +50,18 @@ export function SiteNav({ t, locale, services, page = "/" }: SectionProps<"nav">
         {languages}
         {cta}
       </div>
+      <div className="ml-auto lg:hidden">{languages}</div>
       <MobileMenu t={t}>{languages}{cta}</MobileMenu>
     </NavHeader>
+    <TabBar
+      label={t.tabs.label}
+      homeHref={localePath(locale)}
+      homeLabel={t.tabs.home}
+      services={t.links.find((l) => l.menu) ?? t.links[0]}
+      blog={t.links[t.links.length - 1]}
+      cta={t.cta}
+      moreLabel={t.tabs.more}
+    />
+    </>
   );
 }
