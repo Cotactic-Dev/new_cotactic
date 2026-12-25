@@ -57,14 +57,24 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
     };
   }, [open]);
 
+  // Hover intent: a short delay before opening (passing over the nav does not pop it open), a longer one
+  // before closing (a diagonal move from the trigger to the panel does not drop it). Click opens at once.
+  const openTimer = useRef<number | undefined>(undefined);
   const show = () => {
     window.clearTimeout(closeTimer.current);
-    setOpen(true);
+    if (open) return;
+    window.clearTimeout(openTimer.current);
+    openTimer.current = window.setTimeout(() => setOpen(true), 90);
   };
   const hide = () => {
+    window.clearTimeout(openTimer.current);
     window.clearTimeout(closeTimer.current);
-    closeTimer.current = window.setTimeout(() => setOpen(false), 160);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 280);
   };
+  useEffect(() => () => {
+    window.clearTimeout(openTimer.current);
+    window.clearTimeout(closeTimer.current);
+  }, []);
 
   const items = copy.items.map((index) => services.services[index]).filter(Boolean);
   const featured = items[pick] ?? items[0];
@@ -81,10 +91,13 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
           onPointerLeave={hide}
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
+          // Once closing, the panel ignores the pointer, so moving back over it cannot revive a half-closed menu.
+          exit={reduce ? { opacity: 0, pointerEvents: "none", transition: { duration: 0.12 } } : { opacity: 0, y: -8, scale: 0.99, pointerEvents: "none", transition: { duration: 0.2, ease } }}
           transition={{ duration: reduce ? 0.15 : 0.45, ease }}
           className="fixed inset-x-4 top-[5.25rem] z-[60] mx-auto hidden max-w-[1200px] origin-top rounded-xl bg-paper p-6 text-ink shadow-[0_30px_80px_rgb(4_25_54/.35)] lg:block"
         >
+          {/* Invisible bridge over the gap up to the nav pill, so the pointer never "leaves" on the way down. */}
+          <div aria-hidden className="absolute inset-x-0 -top-7 h-7" />
           <div className="grid grid-cols-[17rem_1fr_19rem] gap-6">
             {/* Services: hover or focus previews, click opens the service page. */}
             <ol className="flex flex-col">
@@ -198,7 +211,11 @@ export function ServicesMenu({ label, href, copy, services }: Props) {
           aria-expanded={open}
           aria-controls={panelId}
           aria-label={label}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            window.clearTimeout(openTimer.current);
+            window.clearTimeout(closeTimer.current);
+            setOpen((value) => !value);
+          }}
           className="-m-1 grid p-1"
         >
           <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
