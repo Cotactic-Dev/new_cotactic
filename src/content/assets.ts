@@ -4,6 +4,9 @@ import type { Img } from "./types";
 export const logoWhite: Img = { src: "/images/brand/cotactic-logo-white.webp", alt: "Cotactic Media", width: 725, height: 161 };
 
 export const heroPhoto = { src: "/images/hero/mascot.webp", width: 2560, height: 1440 };
+/** Home hero: mascot on a beanbag (transparent) and the glass Cotactic mark (transparent), both Cotactic's own art. */
+export const heroMascot = { src: "/images/hero/mascot-beanbag.webp", width: 1200, height: 1145 };
+export const heroLogoGlass = { src: "/images/hero/logo-glass.webp", width: 1400, height: 1152 };
 
 export const team = {
   hero: { src: "/images/team/team-hero.webp", width: 2400, height: 1544 },
